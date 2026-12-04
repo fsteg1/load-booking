@@ -1,0 +1,53 @@
+{
+  "updated": "2026-12-04",
+  "events": [
+    {
+      "title": "jung & laut Festival",
+      "date": "2027-01-22",
+      "location": "Landkreis Freising",
+      "region": "Oberbayern/Freising + Umgebung",
+      "priority": 1,
+      "genre": "Jugendfestival / junge Bands",
+      "status": "verifiziert",
+      "deadline": null,
+      "source": "https://www.tourismus-kreis-freising.de/veranstaltungen/5.-jung-laut-festival-74eb901ac1",
+      "notes": "Fünfte Auflage des Jugendfestivals; junge Bands können auftreten."
+    },
+    {
+      "title": "Running for the Best — Finale",
+      "date": "2027-01-30",
+      "location": "Feierwerk / Kranhalle, München",
+      "region": "Oberbayern/Freising + Umgebung",
+      "priority": 1,
+      "genre": "Newcomer-Contest / Rock, Metal, Pop u. a.",
+      "status": "verifiziert",
+      "deadline": "Bewerbungsfrist 2026 bereits vorbei",
+      "source": "https://kjr-ml.de/16-newcomer-vier-vorrunden/",
+      "notes": "Finale des Newcomer-Contests des KJR München-Land."
+    },
+    {
+      "title": "OBEN OHNE Open Air",
+      "date": "2027-07-24",
+      "location": "Königsplatz, München",
+      "region": "Oberbayern/Freising + Umgebung",
+      "priority": 1,
+      "genre": "Jugendfestival / Pop, Indie u. a.",
+      "status": "verifiziert",
+      "deadline": null,
+      "source": "https://kjr-ml.de/fachthemen/jugendkultur-musik-medien/oben-ohne-open-air/",
+      "notes": "Non-Profit-Festival der Kreisjugendringe München-Stadt und München-Land."
+    },
+    {
+      "title": "ConFront Bandcontest 2027",
+      "date": "2027-01-16",
+      "location": "Fronte79, Ingolstadt",
+      "region": "Bayern / angrenzende Region",
+      "priority": 2,
+      "genre": "Nachwuchsbandcontest",
+      "status": "verifiziert",
+      "deadline": null,
+      "source": "https://sjr-in.de/einrichtungen/fronte-jugendkulturzentrum/confront-bandcontest-2027/",
+      "notes": "Nachwuchsbandwettbewerb für den Großraum Ingolstadt."
+    }
+  ]
+}
