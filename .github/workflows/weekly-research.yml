@@ -12,6 +12,19 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
       - name: Run research script
         run: |
-          echo "Research placeholder"
+          python research.py
+
+      - name: Commit updated opportunities
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add opportunities.json
+          git diff --cached --quiet || git commit -m "Update opportunities"
+          git push
