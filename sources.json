@@ -14,13 +14,6 @@
     "keywords": ["band", "festival", "konzert", "jugend", "kultur", "bewerbung", "open call"]
   },
   {
-    "name": "Stadt Freising Kultur",
-    "url": "https://www.freising.de/kultur/",
-    "region": "Oberbayern/Freising",
-    "priority": 1,
-    "keywords": ["band", "festival", "konzert", "jugend", "kultur", "bewerbung", "open call"]
-  },
-  {
     "name": "Jugendkulturwerk München",
     "url": "https://www.jkw-muenchen.de/",
     "region": "München/Oberbayern",
