@@ -50,31 +50,28 @@ def research_source(source):
     results = []
     for link in parser.links:
         text = link.lower()
-        if any(word in text for word in source["keywords"]):
-            if any(word in text for word in [
-                "bandcontest",
-                "bandwettbewerb",
-                "open-call",
-                "opencall",
-                "bewerbung",
-                "festival",
-                "konzert",
-                "live",
-                "metal",
-                "rock"
-            ]):
-                results.append({
-                    "title": source["name"],
-                    "date": None,
-                    "location": None,
-                    "region": source.get("region", "Unbekannt"),
-                    "priority": source.get("priority", 3),
-                    "genre": "Rock / Metal / junge Bands",
-                    "status": "offen",
-                    "deadline": None,
-                    "source": link,
-                    "notes": "Automatisch gefundener Link. Bitte manuell prüfen."
-                })
+        if any(word in text for word in [
+            "bandcontest",
+            "bandwettbewerb",
+            "open-call",
+            "opencall",
+            "bewerbung",
+            "festival",
+            "metal",
+            "rock"
+        ]):
+            results.append({
+                "title": source["name"],
+                "date": None,
+                "location": None,
+                "region": source.get("region", "Unbekannt"),
+                "priority": source.get("priority", 3),
+                "genre": "Rock / Metal / junge Bands",
+                "status": "offen",
+                "deadline": None,
+                "source": link,
+                "notes": "Automatisch gefundener Link. Bitte manuell prüfen."
+            })
     return results
 
 def main():
