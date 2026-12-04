@@ -63,7 +63,53 @@ nav .ico{font-size:20px}
   margin: 0 0 16px 0;
   font-size: 22px;
 }
+<section class="filters" aria-label="Events filtern">
+  <div class="filter-row">
+    <label for="region-filter">Region</label>
+    <select id="region-filter">
+      <option value="">Alle Regionen</option>
+      <option value="oberbayern">Oberbayern / Freising</option>
+      <option value="bayern">Bayern</option>
+      <option value="oesterreich">Österreich</option>
+      <option value="deutschland">Übriges Deutschland</option>
+    </select>
+  </div>
 
+  <div class="filter-row">
+    <label for="category-filter">Kategorie</label>
+    <select id="category-filter">
+      <option value="">Alle Kategorien</option>
+      <option value="jugendzentrum">Jugendzentrum</option>
+      <option value="festival">Festival</option>
+      <option value="bandcontest">Bandcontest</option>
+      <option value="kulturamt">Kulturamt</option>
+    </select>
+  </div>
+
+  <div class="filter-row">
+    <label for="genre-filter">Genre</label>
+    <select id="genre-filter">
+      <option value="">Alle Genres</option>
+      <option value="rock">Rock</option>
+      <option value="metal">Metal</option>
+      <option value="punk">Punk</option>
+      <option value="indie">Indie</option>
+      <option value="alternative">Alternative</option>
+    </select>
+  </div>
+
+  <div class="filter-row">
+    <label for="status-filter">Status</label>
+    <select id="status-filter">
+      <option value="">Alle Status</option>
+      <option value="open">Offene Bewerbung</option>
+      <option value="closed">Frist abgelaufen</option>
+      <option value="unknown">Unklar</option>
+    </select>
+  </div>
+
+  <button id="reset-filters" type="button">Filter zurücksetzen</button>
+</section>
 #opportunities-list {
   list-style: none;
   margin: 0;
