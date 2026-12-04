@@ -49,5 +49,42 @@
       "source": "https://sjr-in.de/einrichtungen/fronte-jugendkulturzentrum/confront-bandcontest-2027/",
       "notes": "Nachwuchsbandwettbewerb für den Großraum Ingolstadt."
     }
+    ,
+    {
+      "title": "DiaTon – Förderpreis Dialekt und Musik 2027",
+      "date": "2027-04-03",
+      "location": "Kleines Theater Haar",
+      "region": "Oberbayern/Freising + Umgebung",
+      "priority": 1,
+      "genre": "Rock, Pop, Jazz, Elektro mit oberbayerischem Dialekt",
+      "status": "verifiziert",
+      "deadline": "2026-12-01",
+      "source": "https://www.bezirk-oberbayern.de/Heimat/Zentrum-f%C3%BCr-Volksmusik-Literatur-und-Popularmusik/DiaTon-F%C3%B6rderpreis-f%C3%BCr-Dialekt-und-Musik/",
+      "notes": "Förderpreis für junge Musikerinnen und Musiker mit Dialekt."
+    },
+    {
+      "title": "Böbing Open Air 2027",
+      "date": "2027-08-06",
+      "location": "Böbing, Oberbayern",
+      "region": "Oberbayern/Freising + Umgebung",
+      "priority": 1,
+      "genre": "Rock, Punk, Metal, Indie",
+      "status": "verifiziert",
+      "deadline": "2026-12-15",
+      "source": "https://www.iseshimaart.com/de/post/boebing-open-air-2027-regionale-bands-gage-de",
+      "notes": "6 bezahlte Festivalauftritte für Bands aus ca. 100 km Umkreis."
+    },
+    {
+      "title": "Local Heroes Bayern 2027",
+      "date": "2027-01-01",
+      "location": "Bayern / bundesweit",
+      "region": "Bayern / bundesweit",
+      "priority": 2,
+      "genre": "Metal, Hip-Hop, Indie, Pop, elektronische Musik",
+      "status": "verifiziert",
+      "deadline": "2026-12-26",
+      "source": "https://www.local-heroes.de/blog/local-heroes-bayern-2027-eure-musik-gehort-auf-diese-buhne",
+      "notes": "Nachwuchswettbewerb für Bands, Duos und Solo-Acts."
+    }
   ]
 }
