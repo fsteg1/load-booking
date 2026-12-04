@@ -487,4 +487,54 @@ list.appendChild(card);
     );
   });
 </script>
+<script>
+  const regionFilter = document.getElementById('region-filter');
+  const categoryFilter = document.getElementById('category-filter');
+  const genreFilter = document.getElementById('genre-filter');
+  const statusFilter = document.getElementById('status-filter');
+  const resetFilters = document.getElementById('reset-filters');
+
+  function normalizeText(value) {
+    return String(value || '').toLowerCase();
+  }
+
+  function applyFilters() {
+    const region = regionFilter.value;
+    const category = categoryFilter.value;
+    const genre = genreFilter.value;
+    const status = statusFilter.value;
+
+    const filteredEvents = allEvents.filter(event => {
+      const eventText = [
+        event.region,
+        event.category,
+        event.genre,
+        event.status,
+        event.title,
+        event.description
+      ].map(normalizeText).join(' ');
+
+      const regionOk = !region || eventText.includes(region);
+      const categoryOk = !category || eventText.includes(category);
+      const genreOk = !genre || eventText.includes(genre);
+      const statusOk = !status || eventText.includes(status);
+
+      return regionOk && categoryOk && genreOk && statusOk;
+    });
+
+    renderEvents(filteredEvents);
+  }
+
+  [regionFilter, categoryFilter, genreFilter, statusFilter].forEach(filter => {
+    filter.addEventListener('change', applyFilters);
+  });
+
+  resetFilters.addEventListener('click', () => {
+    regionFilter.value = '';
+    categoryFilter.value = '';
+    genreFilter.value = '';
+    statusFilter.value = '';
+    applyFilters();
+  });
+</script>
 </body></html>
