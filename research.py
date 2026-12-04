@@ -36,6 +36,19 @@ def fetch(url):
     with urlopen(request, timeout=30) as response:
         return response.read().decode("utf-8", errors="ignore")
 
+def is_relevant(link):
+    text = link.lower()
+    return any(word in text for word in [
+        "bandcontest",
+        "bandwettbewerb",
+        "open-call",
+        "opencall",
+        "bewerbung",
+        "festival",
+        "metal",
+        "rock"
+    ])
+
 def research_source(source):
     print(f"Checking: {source['name']}")
     try:
@@ -49,17 +62,7 @@ def research_source(source):
 
     results = []
     for link in parser.links:
-        text = link.lower()
-        if any(word in text for word in [
-            "bandcontest",
-            "bandwettbewerb",
-            "open-call",
-            "opencall",
-            "bewerbung",
-            "festival",
-            "metal",
-            "rock"
-        ]):
+        if is_relevant(link):
             results.append({
                 "title": source["name"],
                 "date": None,
@@ -79,6 +82,21 @@ def main():
     data = load_json(DATA_FILE, {"updated": None, "events": []})
 
     events = data.get("events", [])
+
+    # Remove old, unwanted entries
+    events = [
+        event for event in events
+        if event.get("title") not in [
+            "Bayerischer Jugendring",
+            "Stadt Freising Kultur",
+            "Kreisjugendring Oberbayern",
+            "Kulturamt München",
+            "Kulturamt Ingolstadt",
+            "Kulturamt Augsburg",
+            "Kulturamt Nürnberg"
+        ]
+    ]
+
     known_sources = {event.get("source") for event in events if event.get("source")}
 
     for source in sources:
