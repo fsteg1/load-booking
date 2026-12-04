@@ -84,6 +84,18 @@
       "deadline": "2026-12-26",
       "source": "https://www.local-heroes.de/blog/local-heroes-bayern-2027-eure-musik-gehort-auf-diese-buhne",
       "notes": "Nachwuchswettbewerb für Bands, Duos und Solo-Acts."
+    },
+    {
+      "title": "Stadt Freising Kultur",
+      "date": null,
+      "location": null,
+      "region": "Unbekannt",
+      "priority": 1,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": null,
+      "source": "https://musikschule.freising.de",
+      "notes": "Automatisch gefundener Link. Bitte manuell prüfen."
     }
   ],
   "last_updated": "2026-12-04T17:30:32.545124+00:00",
