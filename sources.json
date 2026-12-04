@@ -1,23 +1,72 @@
 [
   {
-    "name": "Landratsamt Freising Kultur",
-    "url": "https://www.landkreis-freising.de/buergerservice/leben-im-landkreis/kultur.html",
-    "keywords": ["band", "musik", "konzert", "festival", "bewerbung"],
+    "name": "Kreisjugendring Oberbayern",
+    "url": "https://www.kjr-obb.de/",
+    "region": "Oberbayern",
     "priority": 1,
-    "category": "Kulturamt"
+    "keywords": ["band", "bandcontest", "festival", "jugend", "konzert", "bewerbung", "open call"]
+  },
+  {
+    "name": "Landkreis Freising Kultur",
+    "url": "https://www.landkreis-freising.de/kultur/",
+    "region": "Oberbayern/Freising",
+    "priority": 1,
+    "keywords": ["band", "festival", "konzert", "jugend", "kultur", "bewerbung", "open call"]
   },
   {
     "name": "Stadt Freising Kultur",
     "url": "https://www.freising.de/kultur/",
-    "keywords": ["band", "musik", "konzert", "festival", "bewerbung"],
+    "region": "Oberbayern/Freising",
     "priority": 1,
-    "category": "Kulturamt"
+    "keywords": ["band", "festival", "konzert", "jugend", "kultur", "bewerbung", "open call"]
   },
   {
-    "name": "Jugendkulturwerk Freising",
-    "url": "https://www.jugendkulturwerk.de/",
-    "keywords": ["band", "musik", "konzert", "festival", "bewerbung"],
+    "name": "Jugendkulturwerk München",
+    "url": "https://www.jkw-muenchen.de/",
+    "region": "München/Oberbayern",
     "priority": 1,
-    "category": "Jugendzentrum"
+    "keywords": ["band", "festival", "konzert", "jugend", "open call", "bewerbung"]
+  },
+  {
+    "name": "Kulturamt München",
+    "url": "https://www.muenchen.de/rathaus/aktuelles/kultur.html",
+    "region": "München/Oberbayern",
+    "priority": 1,
+    "keywords": ["band", "festival", "konzert", "kultur", "bewerbung", "open call"]
+  },
+  {
+    "name": "Bayerischer Jugendring",
+    "url": "https://www.bjr.de/",
+    "region": "Bayern",
+    "priority": 2,
+    "keywords": ["band", "festival", "konzert", "jugend", "bewerbung", "open call"]
+  },
+  {
+    "name": "Bayerisches Staatsministerium für Wissenschaft und Kunst",
+    "url": "https://www.stmwk.bayern.de/",
+    "region": "Bayern",
+    "priority": 2,
+    "keywords": ["band", "festival", "konzert", "kultur", "bewerbung", "open call"]
+  },
+  {
+    "name": "Kulturamt Ingolstadt",
+    "url": "https://www.ingolstadt.de/kultur/",
+    "region": "Oberbayern/Ingolstadt",
+    "priority": 2,
+    "keywords": ["band", "festival", "konzert", "jugend", "bewerbung", "open call"]
+  },
+  {
+    "name": "Kulturamt Augsburg",
+    "url": "https://www.augsburg.de/kultur/",
+    "region": "Bayern/Augsburg",
+    "priority": 2,
+    "keywords": ["band", "festival", "konzert", "jugend", "bewerbung", "open call"]
+  },
+  {
+    "name": "Kulturamt Nürnberg",
+    "url": "https://www.nuernberg.de/kultur/",
+    "region": "Bayern/Nürnberg",
+    "priority": 2,
+    "keywords": ["band", "festival", "konzert", "jugend", "bewerbung", "open call"]
   }
 ]
