@@ -219,26 +219,4 @@ fetch("opportunities.json")
     list.appendChild(li);
   });
 </script>
-<section id="opportunities">
-  <h2>Opportunities</h2>
-  <ul id="opportunities-list"></ul>
-</section>
-<script>
-fetch("opportunities.json")
-  .then(response => response.json())
-  .then(data => {
-    const list = document.getElementById("opportunities-list");
-    data.events.forEach(ev => {
-      const li = document.createElement("li");
-      li.textContent =
-        ev.title + " — " +
-        ev.date + " — " +
-        ev.location + " — " +
-        "Prio " + ev.priority + " — " +
-        ev.status;
-      list.appendChild(li);
-    });
-  })
-  .catch(err => console.error(err));
-</script>
 </body></html>
