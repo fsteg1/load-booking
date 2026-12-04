@@ -200,23 +200,29 @@ fetch("opportunities.json")
   })
   .then(data => {
     const list = document.getElementById("opportunities-list");
+    if (!list) {
+      document.body.insertAdjacentHTML(
+        "beforeend",
+        "<p>Fehler: opportunities-list nicht gefunden.</p>"
+      );
+      return;
+    }
     data.events.forEach(ev => {
       const li = document.createElement("li");
-      li.innerHTML =
-        `<strong>${ev.title}</strong><br>` +
-        `${ev.date} — ${ev.location}<br>` +
-        `Prio ${ev.priority} — ${ev.genre}<br>` +
-        `Status: ${ev.status}<br>` +
-        (ev.deadline ? `Frist: ${ev.deadline}<br>` : "") +
-        `<a href="${ev.source}" target="_blank">Quelle öffnen</a>`;
+      li.textContent =
+        ev.title + " — " +
+        ev.date + " — " +
+        ev.location + " — " +
+        "Prio " + ev.priority + " — " +
+        ev.status;
       list.appendChild(li);
     });
   })
   .catch(err => {
-    const list = document.getElementById("opportunities-list");
-    const li = document.createElement("li");
-    li.textContent = "Fehler beim Laden: " + err.message;
-    list.appendChild(li);
+    document.body.insertAdjacentHTML(
+      "beforeend",
+      "<p>Fehler: " + err.message + "</p>"
+    );
   });
 </script>
 </body></html>
