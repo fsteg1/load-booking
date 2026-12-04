@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Landratsamt Freising Kultur",
+    "url": "https://www.landkreis-freising.de/buergerservice/leben-im-landkreis/kultur.html",
+    "keywords": ["band", "musik", "konzert", "festival", "bewerbung"],
+    "priority": 1,
+    "category": "Kulturamt"
+  },
+  {
+    "name": "Stadt Freising Kultur",
+    "url": "https://www.freising.de/kultur/",
+    "keywords": ["band", "musik", "konzert", "festival", "bewerbung"],
+    "priority": 1,
+    "category": "Kulturamt"
+  },
+  {
+    "name": "Jugendkulturwerk Freising",
+    "url": "https://www.jugendkulturwerk.de/",
+    "keywords": ["band", "musik", "konzert", "festival", "bewerbung"],
+    "priority": 1,
+    "category": "Jugendzentrum"
+  }
+]
