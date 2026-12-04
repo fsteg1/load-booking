@@ -488,7 +488,9 @@ list.appendChild(card);
   });
 </script>
 <script>
-  console.log('Filter-Script geladen');
+
+</script>
+<script>
   const regionFilter = document.getElementById('region-filter');
   const categoryFilter = document.getElementById('category-filter');
   const genreFilter = document.getElementById('genre-filter');
@@ -500,30 +502,21 @@ list.appendChild(card);
   }
 
   function applyFilters() {
-    const region = regionFilter.value;
-    const category = categoryFilter.value;
-    const genre = genreFilter.value;
-    const status = statusFilter.value;
+    const region = normalizeText(regionFilter.value);
+    const category = normalizeText(categoryFilter.value);
+    const genre = normalizeText(genreFilter.value);
+    const status = normalizeText(statusFilter.value);
 
-    const filteredEvents = allEvents.filter(event => {
-      const eventText = [
-        event.region,
-        event.category,
-        event.genre,
-        event.status,
-        event.title,
-        event.description
-      ].map(normalizeText).join(' ');
+    document.querySelectorAll('.event-card').forEach(card => {
+      const text = normalizeText(card.textContent);
 
-      const regionOk = !region || eventText.includes(region);
-      const categoryOk = !category || eventText.includes(category);
-      const genreOk = !genre || eventText.includes(genre);
-      const statusOk = !status || eventText.includes(status);
+      const regionOk = !region || text.includes(region);
+      const categoryOk = !category || text.includes(category);
+      const genreOk = !genre || text.includes(genre);
+      const statusOk = !status || text.includes(status);
 
-      return regionOk && categoryOk && genreOk && statusOk;
+      card.style.display = regionOk && categoryOk && genreOk && statusOk ? '' : 'none';
     });
-
-    renderEvents(filteredEvents);
   }
 
   [regionFilter, categoryFilter, genreFilter, statusFilter].forEach(filter => {
