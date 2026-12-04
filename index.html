@@ -304,7 +304,16 @@ fetch("opportunities.json")
       );
       return;
     }
-    data.events.forEach(ev => {
+    const today = new Date().toISOString().slice(0, 10);
+
+const openEvents = data.events
+  .filter(ev => !ev.deadline || ev.deadline >= today)
+  .sort((a, b) => {
+    if (a.priority !== b.priority) return a.priority - b.priority;
+    return a.date.localeCompare(b.date);
+  });
+
+openEvents.forEach(ev => {
     const card = document.createElement("div");
 card.className = "event-card";
 
