@@ -219,4 +219,12 @@ fetch("opportunities.json")
     list.appendChild(li);
   });
 </script>
+  <script>
+fetch("opportunities.json")
+  .then(response => response.json())
+  .then(data => {
+    console.log(data.events);
+  })
+  .catch(err => console.error(err));
+  </script>
 </body></html>
