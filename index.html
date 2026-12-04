@@ -185,4 +185,38 @@ document.getElementById('regions').innerHTML=Object.entries(regions).map(([r,xs]
 document.getElementById('contacts').innerHTML=DATA.map(x=>{const mail=mailOf(x);const link=linkOf(x);return `<div class="cal"><div class="day">${x.cat==='jugend'?'JUZ':x.cat==='prio1'?'P1':'P2'}</div><div class="info"><b>${x.name}</b><br>${placeLink(x)}<br><span class="status ${cls(x.status)}">${x.status}</span><br>${mail?`<a href="mailto:${mail}">${mail}</a><br>`:''}${link?`<a href="${link}" target="_blank" rel="noopener">Link</a>`:''}</div></div>`}).join('');
 loadEpk();loadRider();render('all');
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-</script></body></html>
+</script>
+<section id="opportunities">
+  <h2>Opportunities</h2>
+  <ul id="opportunities-list"></ul>
+</section>
+<script>
+fetch("opportunities.json")
+  .then(response => {
+    if (!response.ok) {
+      throw new Error("Datei nicht gefunden: " + response.status);
+    }
+    return response.json();
+  })
+  .then(data => {
+    const list = document.getElementById("opportunities-list");
+    data.events.forEach(ev => {
+      const li = document.createElement("li");
+      li.innerHTML =
+        `<strong>${ev.title}</strong><br>` +
+        `${ev.date} — ${ev.location}<br>` +
+        `Prio ${ev.priority} — ${ev.genre}<br>` +
+        `Status: ${ev.status}<br>` +
+        (ev.deadline ? `Frist: ${ev.deadline}<br>` : "") +
+        `<a href="${ev.source}" target="_blank">Quelle öffnen</a>`;
+      list.appendChild(li);
+    });
+  })
+  .catch(err => {
+    const list = document.getElementById("opportunities-list");
+    const li = document.createElement("li");
+    li.textContent = "Fehler beim Laden: " + err.message;
+    list.appendChild(li);
+  });
+</script>
+</body></html>
