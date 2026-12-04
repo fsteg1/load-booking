@@ -86,54 +86,6 @@
       "notes": "Nachwuchswettbewerb für Bands, Duos und Solo-Acts."
     },
     {
-      "title": "Kulturamt Augsburg",
-      "date": null,
-      "location": null,
-      "region": "Bayern/Augsburg",
-      "priority": 2,
-      "genre": "Rock / Metal / junge Bands",
-      "status": "offen",
-      "deadline": null,
-      "source": "https://www.augsburg.de/umwelt-soziales/kinder-und-jugendliche/bundeskinderschutzgesetz",
-      "notes": "Automatisch gefundener Link. Bitte manuell prüfen."
-    },
-    {
-      "title": "Kulturamt Augsburg",
-      "date": null,
-      "location": null,
-      "region": "Bayern/Augsburg",
-      "priority": 2,
-      "genre": "Rock / Metal / junge Bands",
-      "status": "offen",
-      "deadline": null,
-      "source": "https://www.augsburg.de/umwelt-soziales/kinder-und-jugendliche",
-      "notes": "Automatisch gefundener Link. Bitte manuell prüfen."
-    },
-    {
-      "title": "Kulturamt Augsburg",
-      "date": null,
-      "location": null,
-      "region": "Bayern/Augsburg",
-      "priority": 2,
-      "genre": "Rock / Metal / junge Bands",
-      "status": "offen",
-      "deadline": null,
-      "source": "https://www.augsburg.de/umwelt-soziales/kinder-und-jugendliche/jugendbeteiligung",
-      "notes": "Automatisch gefundener Link. Bitte manuell prüfen."
-    },
-    {
-      "title": "Kulturamt Augsburg",
-      "date": null,
-      "location": null,
-      "region": "Bayern/Augsburg",
-      "priority": 2,
-      "genre": "Rock / Metal / junge Bands",
-      "status": "offen",
-      "deadline": null,
-      "source": "https://www.augsburg.de/kultur/festivals",
-      "notes": "Automatisch gefundener Link. Bitte manuell prüfen."
-    },
-    {
       "title": "Kulturamt Ingolstadt",
       "date": null,
       "location": null,
@@ -179,6 +131,18 @@
       "status": "offen",
       "deadline": null,
       "source": "https://www.ingolstadt.de/Kultur/Veranstaltungen/Festivals-Events-Reihen/Ingolst%C3%A4dter-Bl%C3%A4ser/",
+      "notes": "Automatisch gefundener Link. Bitte manuell prüfen."
+    },
+    {
+      "title": "Kulturamt Augsburg",
+      "date": null,
+      "location": null,
+      "region": "Bayern/Augsburg",
+      "priority": 2,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": null,
+      "source": "https://www.augsburg.de/kultur/festivals",
       "notes": "Automatisch gefundener Link. Bitte manuell prüfen."
     }
   ],
