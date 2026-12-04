@@ -86,5 +86,17 @@
       "notes": "Nachwuchswettbewerb für Bands, Duos und Solo-Acts."
     }
   ],
-  "last_updated": "2026-12-04T17:20:58.975111"
+  "last_updated": "2026-12-04T17:30:32.545124+00:00",
+  "opportunities": [
+    {
+      "title": "Stadt Freising Kultur",
+      "url": "https://musikschule.freising.de",
+      "source": "https://www.freising.de/kultur/",
+      "priority": 1,
+      "category": "Kulturamt",
+      "status": "Found",
+      "deadline": null,
+      "found_at": "2026-12-04T17:30:31.971300+00:00"
+    }
+  ]
 }
