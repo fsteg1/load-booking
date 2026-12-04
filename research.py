@@ -53,33 +53,35 @@ def research_source(source):
         if any(word in text for word in source["keywords"]):
             results.append({
                 "title": source["name"],
-                "url": link,
-                "source": source["url"],
+                "date": None,
+                "location": None,
+                "region": source.get("region", "Unbekannt"),
                 "priority": source.get("priority", 3),
-                "category": source.get("category", "Opportunity"),
-                "status": "Found",
+                "genre": "Rock / Metal / junge Bands",
+                "status": "offen",
                 "deadline": None,
-                "found_at": datetime.now(timezone.utc).isoformat()
+                "source": link,
+                "notes": "Automatisch gefundener Link. Bitte manuell prüfen."
             })
     return results
 
 def main():
     sources = load_json(SOURCES_FILE, [])
-    existing = load_json(DATA_FILE, {"last_updated": None, "opportunities": []})
+    data = load_json(DATA_FILE, {"updated": None, "events": []})
 
-    known_urls = {item["url"] for item in existing.get("opportunities", [])}
-    opportunities = existing.get("opportunities", [])
+    events = data.get("events", [])
+    known_sources = {event.get("source") for event in events if event.get("source")}
 
     for source in sources:
         for result in research_source(source):
-            if result["url"] not in known_urls:
-                opportunities.append(result)
-                known_urls.add(result["url"])
+            if result["source"] not in known_sources:
+                events.append(result)
+                known_sources.add(result["source"])
 
-    existing["last_updated"] = datetime.now(timezone.utc).isoformat()
-    existing["opportunities"] = opportunities
-    save_json(DATA_FILE, existing)
-    print(f"Saved {len(opportunities)} opportunities")
+    data["updated"] = datetime.now(timezone.utc).date().isoformat()
+    data["events"] = events
+    save_json(DATA_FILE, data)
+    print(f"Saved {len(events)} events")
 
 if __name__ == "__main__":
     main()
