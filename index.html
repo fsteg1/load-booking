@@ -155,7 +155,7 @@ nav .ico{font-size:20px}
 <p>Test: Opportunities-Bereich geladen.</p>
 <header><h1>BAND<span>BOOKING</span> <span style="font-size:15px;letter-spacing:1px;color:#22d3ee">· LIVER OF A DUCK</span></h1><div class="sub">ROCK · HARD ROCK · ALTERNATIVE · PUNK · METAL · 2027</div></header>
 <div class="wrap">
-<div id="view-dash" class="view">
+<div id="view-dash" class="view" style="display:none">
 <div class="section"><h2>📊 Dashboard</h2><div class="kpi" id="kpi"></div></div>
 <div class="section"><h2>⏰ Nächste Deadlines</h2><div id="deadlines"></div></div>
 <div class="section"><h2>🎯 Offene Bewerbungen</h2><div id="openApps"></div></div>
@@ -212,7 +212,7 @@ nav .ico{font-size:20px}
 <div class="counter"><button type="button" onclick="bump('absage',-1)">−</button><div class="val" id="v-absage">0</div><div>Absagen</div><button type="button" onclick="bump('absage',1)">+</button></div>
 </div>
 </div>
-<div id="view-opps" class="view" style="display:none">
+<div id="view-opps" class="view">
 <div class="searchbar">
 <div class="searchrow"><input id="q" type="search" placeholder="🔍 Band, Festival, Ort, Genre suchen …"><button type="button" class="btn" onclick="document.getElementById('q').focus()">🔍 Suchen</button></div>
 <div class="tabs">
@@ -230,13 +230,13 @@ nav .ico{font-size:20px}
 <div id="view-report" class="view" style="display:none"><div class="report" id="report"></div></div>
 </div>
 <nav>
-<button type="button" class="navbtn active" data-view="dash"><span class="ico">📊</span>Dashboard</button>
+<button type="button" class="navbtn" data-view="dash"><span class="ico">📊</span>Dashboard</button>
 <button type="button" class="navbtn" data-view="cal"><span class="ico">📅</span>Kalender</button>
 <button type="button" class="navbtn" data-view="region"><span class="ico">🗺</span>Regionen</button>
 <button type="button" class="navbtn" data-view="contacts"><span class="ico">📞</span>Kontakte</button>
 <button type="button" class="navbtn" data-view="epk"><span class="ico">📁</span>EPK/Rider</button>
 <button type="button" class="navbtn" data-view="stats"><span class="ico">📈</span>Auswertung</button>
-<button type="button" class="navbtn" data-view="opps"><span class="ico">🎸</span>Opportunities</button>
+<button type="button" class="navbtn active" data-view="opps"><span class="ico">🎸</span>Opportunities</button>
 <button type="button" class="navbtn" data-view="report"><span class="ico">📝</span>Report</button>
 </nav>
 <script>
