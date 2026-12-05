@@ -1,547 +1,467 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a0a14"><meta name="mobile-web-app-capable" content="yes"><title>Bandbooking - Liver of a Duck</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bandbooking – Liver of a Duck</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Bebas+Neue&display=swap');
-:root{--bg:#0a0a14;--card:#141422;--line:#2a2a3f;--txt:#f4f4f8;--mut:#a0a0b8;--red:#ff2e63;--orange:#ff8a3b;--purple:#7c5cff;--blue:#3b82f6;--green:#22c55e;--cyan:#22d3ee}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 600px at 85% -10%,rgba(124,92,255,.25),transparent 60%),radial-gradient(900px 500px at -10% 10%,rgba(255,46,99,.20),transparent 60%),radial-gradient(700px 400px at 50% 120%,rgba(34,211,238,.12),transparent 60%),var(--bg);color:var(--txt);font:15px/1.55 Inter,system-ui,Segoe UI,Arial,sans-serif;padding-bottom:90px}
-header{padding:18px 16px 12px;background:linear-gradient(135deg,rgba(255,46,99,.22),rgba(124,92,255,.22),rgba(34,211,238,.12));border-bottom:1px solid var(--line);position:sticky;top:0;backdrop-filter:blur(10px);z-index:5}
-h1{margin:0;font-family:'Bebas Neue',Impact,sans-serif;font-size:30px;letter-spacing:2px;background:linear-gradient(90deg,#ff2e63,#ff8a3b,#7c5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--mut);font-size:11px;margin-top:3px}
-.wrap{max-width:1000px;margin:auto;padding:12px}
-.searchbar{position:sticky;top:78px;z-index:4;background:rgba(10,10,20,.94);backdrop-filter:blur(10px);padding:10px 0 10px;border-bottom:1px solid var(--line);margin-bottom:12px}
-.searchrow{display:flex;gap:8px}
-input#q{flex:1;min-width:0;background:rgba(255,255,255,.09);border:2px solid var(--red);border-radius:16px;padding:14px 16px;font:inherit;font-size:17px;font-weight:600;color:var(--txt)}
-.btn{flex:0 0 auto;background:linear-gradient(135deg,var(--red),var(--purple));border:none;color:#fff;border-radius:16px;padding:14px 16px;font:inherit;font-size:15px;font-weight:900;cursor:pointer;box-shadow:0 6px 18px rgba(255,46,99,.35);touch-action:manipulation}
-.tabs{display:flex;gap:6px;margin-bottom:10px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
-.tab{flex:0 0 auto;background:rgba(255,255,255,.07);border:2px solid var(--line);color:var(--txt);padding:12px 15px;border-radius:999px;cursor:pointer;font:inherit;font-weight:800;font-size:14px;white-space:nowrap;transition:.2s;touch-action:manipulation}
-.tab.active{background:linear-gradient(135deg,var(--red),var(--purple));border-color:transparent;color:#fff;box-shadow:0 0 20px rgba(255,46,99,.4)}
-.sortrow{display:flex;gap:8px;margin-bottom:10px}
-select{flex:1;background:rgba(255,255,255,.08);border:2px solid var(--purple);color:var(--txt);border-radius:14px;padding:12px;font:inherit;font-size:16px;font-weight:600}
-.stats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.chip{background:rgba(255,255,255,.07);border:2px solid var(--line);border-radius:999px;padding:9px 13px;font-size:12px;font-weight:700;color:var(--mut);cursor:pointer;user-select:none;touch-action:manipulation}
-.chip.active{background:linear-gradient(135deg,var(--red),var(--purple));color:#fff;border-color:transparent}
-.card{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px;overflow:hidden;transition:.25s}
-.card:before{content:'';position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,46,99,.12),transparent 45%,rgba(124,92,255,.12));pointer-events:none}
-.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;position:relative}
-h2{margin:0 0 4px;font-size:18px;font-weight:800;line-height:1.25}.date{color:var(--mut);font-size:13px}
-.badge{font-size:10px;font-weight:900;letter-spacing:.08em;padding:6px 11px;border-radius:999px;white-space:nowrap}
-.b-prio1{background:linear-gradient(135deg,#ff2e63,#ff8a3b);color:#fff}.b-prio2{background:linear-gradient(135deg,#7c5cff,#3b82f6);color:#fff}.b-prio3{background:#374151;color:#e5e7eb}.b-jugend{background:linear-gradient(135deg,#22c55e,#22d3ee);color:#04211c}
-.grid{display:grid;gap:9px;margin-top:11px;position:relative}
-.k{color:var(--mut);font-size:10px;text-transform:uppercase;letter-spacing:.1em}.v{font-size:14px}
-.dead{font-weight:800}.soon{color:var(--bad)}.open{color:var(--green)}.tba{color:var(--warn)}
-a{color:#8ab4ff;word-break:break-all}.note{margin-top:11px;padding:10px 12px;background:rgba(255,255,255,.06);border-left:3px solid var(--red);border-radius:10px;color:#d7d7e2;font-size:13px;position:relative}
-.section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
-.section h2{font-size:18px;margin:0 0 10px}
-.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.kpi .box{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
-.kpi .num{font-size:26px;font-weight:900;font-family:'Bebas Neue',Impact,sans-serif}
-.kpi .lbl{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
-.cal{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
-.cal .day{flex:0 0 64px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;font-weight:800;font-size:13px}
-.cal .info{flex:1}
-.dist{color:var(--cyan);font-weight:700;font-size:12px}
-.status{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800}
-.s-open{background:rgba(34,197,94,.18);color:#22c55e}.s-tba{background:rgba(245,158,11,.18);color:#f59e0b}.s-wait{background:rgba(59,130,246,.18);color:#60a5fa}.s-none{background:rgba(239,68,68,.18);color:#ef4444}
-.check{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px}.check input{width:20px;height:20px;accent-color:var(--red);margin-top:2px}
-.field{margin-bottom:10px}.field label{display:block;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
-.field input,.field textarea{width:100%;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:12px;padding:11px;color:var(--txt);font:inherit;font-size:14px}
-.field textarea{min-height:90px;resize:vertical}
-.counter{display:flex;gap:8px;align-items:center;margin-bottom:10px}.counter button{width:44px;height:44px;border-radius:12px;font-size:20px;font-weight:900}
-.counter .val{font-size:22px;font-weight:900;min-width:40px;text-align:center}
-.report{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;white-space:pre-wrap;font-size:14px;line-height:1.7;overflow-x:auto}
-.empty{color:var(--mut);text-align:center;padding:30px}
-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(10,10,20,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;overflow-x:auto;scrollbar-width:none;z-index:10;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-nav::-webkit-scrollbar{display:none}
-nav button{flex:0 0 auto;background:none;border:none;color:var(--mut);font:inherit;font-size:11px;font-weight:700;padding:8px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;touch-action:manipulation}
-nav button.active{color:var(--red)}
-nav .ico{font-size:20px}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0e1116;color:#e8eaed}
+header{padding:18px 16px;background:#161b22;border-bottom:1px solid #2a313a}
+h1{margin:0;font-size:22px}
+.sub{color:#9aa4af;font-size:13px;margin-top:4px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;background:#11151b;border-bottom:1px solid #2a313a}
+.navbtn{white-space:nowrap;padding:9px 13px;border-radius:999px;border:1px solid #2f3742;background:#161b22;color:#c9d1d9;font-size:13px}
+.navbtn.active{background:#2563eb;border-color:#2563eb;color:#fff}
+main{padding:14px 12px 90px}
+.view{display:none}
+.view.active{display:block}
+.panel{background:#161b22;border:1px solid #2a313a;border-radius:14px;padding:14px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.box{background:#11151b;border:1px solid #2a313a;border-radius:12px;padding:12px}
+.num{font-size:26px;font-weight:700}
+.lbl{font-size:12px;color:#9aa4af}
+input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid #2f3742;background:#0e1116;color:#e8eaed;font-size:14px}
+label{display:block;font-size:12px;color:#9aa4af;margin:10px 0 5px}
+button{padding:10px 14px;border-radius:10px;border:0;background:#2563eb;color:#fff;font-size:14px}
+.secondary{background:#21262d;color:#c9d1d9;border:1px solid #2f3742}
+.card{background:#161b22;border:1px solid #2a313a;border-radius:14px;padding:14px;margin-bottom:12px}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+h2{margin:0;font-size:17px}
+.date{color:#9aa4af;font-size:12px;margin-top:3px}
+.badge{padding:4px 8px;border-radius:999px;font-size:10px;font-weight:700;white-space:nowrap}
+.b-prio1{background:#16a34a;color:#fff}
+.b-prio2{background:#d97706;color:#fff}
+.b-jugend{background:#7c3aed;color:#fff}
+.k{font-size:11px;color:#9aa4af;text-transform:uppercase;letter-spacing:.04em}
+.v{font-size:14px;margin-top:3px}
+.note{margin-top:10px;padding:9px;background:#11151b;border-radius:10px;font-size:13px;color:#c9d1d9}
+.open{color:#4ade80}
+.tba{color:#fbbf24}
+.dead{color:#e5e7eb}
+.soon{color:#f87171;font-weight:700}
+.dist{color:#9aa4af;font-size:12px}
+.chip{display:inline-block;padding:7px 11px;border-radius:999px;background:#21262d;color:#c9d1d9;font-size:12px;margin:3px 4px 3px 0;border:1px solid #2f3742}
+.chip.active{background:#2563eb;color:#fff;border-color:#2563eb}
+.empty{padding:20px;text-align:center;color:#9aa4af}
+a{color:#60a5fa}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:420px){.filters{grid-template-columns:1fr}}
 </style>
-<style>
-#opportunities {
-  padding: 16px;
-}
+</head>
+<body>
 
-#opportunities h2 {
-  margin: 0 0 16px 0;
-  font-size: 22px;
-}
-<section class="filters" aria-label="Events filtern">
-  <div class="filter-row">
-    <label for="region-filter">Region</label>
-    <select id="region-filter">
-      <option value="">Alle Regionen</option>
-      <option value="oberbayern">Oberbayern / Freising</option>
-      <option value="bayern">Bayern</option>
-      <option value="oesterreich">Österreich</option>
-      <option value="deutschland">Übriges Deutschland</option>
-    </select>
-  </div>
+<header>
+  <h1>Bandbooking – Liver of a Duck</h1>
+  <div class="sub">Opportunities, Fristen, EPK &amp; Rider</div>
+</header>
 
-  <div class="filter-row">
-    <label for="category-filter">Kategorie</label>
-    <select id="category-filter">
-      <option value="">Alle Kategorien</option>
-      <option value="jugendzentrum">Jugendzentrum</option>
-      <option value="festival">Festival</option>
-      <option value="bandcontest">Bandcontest</option>
-      <option value="kulturamt">Kulturamt</option>
-    </select>
-  </div>
-
-  <div class="filter-row">
-    <label for="genre-filter">Genre</label>
-    <select id="genre-filter">
-      <option value="">Alle Genres</option>
-      <option value="rock">Rock</option>
-      <option value="metal">Metal</option>
-      <option value="punk">Punk</option>
-      <option value="indie">Indie</option>
-      <option value="alternative">Alternative</option>
-    </select>
-  </div>
-
-  <div class="filter-row">
-    <label for="status-filter">Status</label>
-    <select id="status-filter">
-      <option value="">Alle Status</option>
-      <option value="open">Offene Bewerbung</option>
-      <option value="closed">Frist abgelaufen</option>
-      <option value="unknown">Unklar</option>
-    </select>
-  </div>
-
-  <button id="reset-filters" type="button">Filter zurücksetzen</button>
-</section>
-#opportunities-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 12px;
-}
-
-#opportunities-list li {
-  background: #1c1c1c;
-  color: #f2f2f2;
-  border: 1px solid #444;
-  border-radius: 12px;
-  padding: 14px;
-  line-height: 1.4;
-}
-
-#opportunities-list li strong {
-  display: block;
-  font-size: 18px;
-  margin-bottom: 6px;
-}
-  /* hier steht schon alter CSS-Code */
-
-  .event-card {
-    border: 1px solid #ddd;
-    border-radius: 12px;
-    overflow: hidden;
-    margin-bottom: 16px;
-    background: #fff;
-  }
-
-  .event-deadline {
-    padding: 10px 14px;
-    font-weight: 700;
-    font-size: 14px;
-  }
-
-  .event-deadline.has-deadline {
-    background: #fff3cd;
-    color: #7a5c00;
-    border-bottom: 1px solid #ffe08a;
-  }
-
-  .event-deadline.no-deadline {
-    background: #f1f3f5;
-    color: #495057;
-    border-bottom: 1px solid #dee2e6;
-  }
-
-  .event-body {
-    padding: 14px;
-  }
-
-  .event-title {
-    font-size: 18px;
-    font-weight: 700;
-    margin: 0 0 6px;
-  }
-
-  .event-meta {
-    font-size: 14px;
-    color: #495057;
-    margin: 0 0 10px;
-  }
-
-  .event-notes {
-    font-size: 14px;
-    color: #343a40;
-    margin: 0 0 10px;
-  }
-
-  .event-source {
-    font-size: 13px;
-    word-break: break-word;
-  }
-  .event-source {
-    font-size: 13px;
-    word-break: break-word;
-  }
-
-  .event-title {
-    color: #003366;
-  }
-.filters {
-  display: grid;
-  gap: 12px;
-  margin: 18px 0;
-  padding: 14px;
-  border: 1px solid #444;
-  border-radius: 12px;
-  background: #1a1a1a;
-}
-
-.filter-row {
-  display: grid;
-  gap: 6px;
-}
-
-.filter-row label {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #ddd;
-  text-transform: uppercase;
-}
-
-.filter-row select {
-  width: 100%;
-  padding: 10px;
-  border-radius: 8px;
-  border: 1px solid #555;
-  background: #111;
-  color: #fff;
-  font-size: 1rem;
-}
-
-#reset-filters {
-  margin-top: 4px;
-  padding: 10px 14px;
-  border: none;
-  border-radius: 8px;
-  background: #c62828;
-  color: #fff;
-  font-weight: 700;
-}
-
-@media (min-width: 720px) {
-  .filters {
-    grid-template-columns: repeat(4, 1fr);
-    align-items: end;
-  }
-
-  #reset-filters {
-    grid-column: 4;
-  }
-}
-</style>
-</style>
-</head><body>
-<p>Test: Opportunities-Bereich geladen.</p>
-<header><h1>BAND<span>BOOKING</span> <span style="font-size:15px;letter-spacing:1px;color:#22d3ee">· LIVER OF A DUCK</span></h1><div class="sub">ROCK · HARD ROCK · ALTERNATIVE · PUNK · METAL · 2027</div></header>
-<div class="wrap">
-<div id="view-dash" class="view">
-<div class="section"><h2>📊 Dashboard</h2><div class="kpi" id="kpi"></div></div>
-<div class="section"><h2>⏰ Nächste Deadlines</h2><div id="deadlines"></div></div>
-<div class="section"><h2>🎯 Offene Events</h2><div id="openApps"></div></div>
-</div>
-<div id="view-cal" class="view" style="display:none">
-<div class="section"><h2>📅 Veranstaltungskalender 2027</h2><div id="calendar"></div></div>
-</div>
-<div id="view-region" class="view" style="display:none">
-<div class="section"><h2>🗺 Festivals nach Region & Entfernung</h2><div id="regions"></div></div>
-</div>
-<div id="view-contacts" class="view" style="display:none">
-<div class="section"><h2>📞 Booking-Kontakte & Bewerbungsstatus</h2><div id="contacts"></div></div>
-</div>
-<div id="view-epk" class="view" style="display:none">
-<div class="section"><h2>📁 EPK – Elektronische Pressemappe</h2>
-<div class="field"><label>Bandname</label><input id="epk-band" placeholder="z. B. Liver of a Duck"></div>
-<div class="field"><label>Genre / Stil</label><input id="epk-genre" placeholder="z. B. Hard Rock / Alternative / Punk"></div>
-<div class="field"><label>Kurz-Bio (max. 150 Wörter)</label><textarea id="epk-bio" placeholder="Wer seid ihr, was macht ihr, was ist euer Sound?"></textarea></div>
-<div class="field"><label>Live-Video 1 (Link)</label><input id="epk-v1" placeholder="YouTube / Vimeo-Link"></div>
-<div class="field"><label>Live-Video 2 (Link)</label><input id="epk-v2" placeholder="YouTube / Vimeo-Link"></div>
-<div class="field"><label>Audio-Link (Spotify / Bandcamp / SoundCloud)</label><input id="epk-audio" placeholder="Link"></div>
-<div class="field"><label>Pressefoto (Link oder Dateiname)</label><input id="epk-photo" placeholder="Link / Dateiname"></div>
-<div class="field"><label>Social Media (Instagram / Facebook)</label><input id="epk-social" placeholder="Links"></div>
-<div class="field"><label>Kontakt Booking</label><input id="epk-contact" placeholder="Name, E-Mail, Telefon"></div>
-<button type="button" class="btn" onclick="saveEpk()">💾 EPK speichern</button>
-<button type="button" class="btn" onclick="exportEpk()">⬇ EPK als Textdatei</button>
-</div>
-<div class="section"><h2>🎛 Technischer Rider (Vorlage)</h2>
-<div class="field"><label>Besetzung</label><input id="rider-band" placeholder="z. B. 4 Musiker: Gesang, Gitarre, Bass, Drums"></div>
-<div class="field"><label>Benötigte Kanäle</label><input id="rider-chan" placeholder="z. B. 2x Gesang, 2x Gitarre, 1x Bass, 1x Kick, 1x Snare, 1x Overhead"></div>
-<div class="field"><label>Backline-Wünsche</label><textarea id="rider-back" placeholder="z. B. Gitarrenamp, Bassamp, Drumkit, DI-Boxen"></textarea></div>
-<div class="field"><label>Strom / Technik</label><textarea id="rider-power" placeholder="z. B. 2x 16A Stromkreis, PA-Anlage, Mischpult, Monitore"></textarea></div>
-<div class="field"><label>Spielzeit / Aufbau</label><input id="rider-time" placeholder="z. B. 45 Min. Set, 30 Min. Aufbau, 15 Min. Abbau"></div>
-<div class="field"><label>Sonstiges (Catering, Übernachtung, GEMA)</label><textarea id="rider-extra" placeholder="z. B. Catering, Übernachtung, GEMA-Meldung"></textarea></div>
-<button type="button" class="btn" onclick="saveRider()">💾 Rider speichern</button>
-<button type="button" class="btn" onclick="copyRider()">📋 Rider kopieren</button>
-<button type="button" class="btn" onclick="exportRider()">⬇ Rider als Textdatei</button>
-</div>
-<div class="section"><h2>✅ Bewerbungs-Checkliste</h2>
-<div class="check"><input type="checkbox" id="c1"><label for="c1">EPK vollständig (Videos, Audio, Bio, Fotos, Kontakt)</label></div>
-<div class="check"><input type="checkbox" id="c2"><label for="c2">Technischer Rider ausgefüllt</label></div>
-<div class="check"><input type="checkbox" id="c3"><label for="c3">Stageplot / Bühnenplan vorhanden</label></div>
-<div class="check"><input type="checkbox" id="c4"><label for="c4">Pressefotos aktuell und hochauflösend</label></div>
-<div class="check"><input type="checkbox" id="c5"><label for="c5">Social-Media-Links aktuell</label></div>
-<div class="check"><input type="checkbox" id="c6"><label for="c6">GEMA / Veranstalter-Hinweise geprüft</label></div>
-<div class="check"><input type="checkbox" id="c7"><label for="c7">Referenzen / bisherige Auftritte ergänzt</label></div>
-<div class="check"><input type="checkbox" id="c8"><label for="c8">Bewerbung je Festival angepasst (Genre, Ort, Frist)</label></div>
-</div>
-</div>
-<div id="view-stats" class="view" style="display:none">
-<div class="section"><h2>📈 Auswertung</h2>
-<div class="counter"><button type="button" onclick="bump('bew',-1)">−</button><div class="val" id="v-bew">0</div><div>Bewerbungen</div><button type="button" onclick="bump('bew',1)">+</button></div>
-<div class="counter"><button type="button" onclick="bump('zusage',-1)">−</button><div class="val" id="v-zusage">0</div><div>Zusagen</div><button type="button" onclick="bump('zusage',1)">+</button></div>
-<div class="counter"><button type="button" onclick="bump('absage',-1)">−</button><div class="val" id="v-absage">0</div><div>Absagen</div><button type="button" onclick="bump('absage',1)">+</button></div>
-</div>
-</div>
-<div id="view-opps" class="view" style="display:none">
-<div class="searchbar">
-<div class="searchrow"><input id="q" type="search" placeholder="🔍 Band, Festival, Ort, Genre suchen …"><button type="button" class="btn" onclick="document.getElementById('q').focus()">🔍 Suchen</button></div>
-<div class="tabs">
-<button type="button" class="tab active" data-view="all">Alle</button>
-<button type="button" class="tab" data-view="prio1">Prio 1</button>
-<button type="button" class="tab" data-view="jugend">Jugendzentren</button>
-<button type="button" class="tab" data-view="prio2">Prio 2</button>
-<button type="button" class="tab" data-view="prio3">Prio 3</button>
-</div>
-<div class="sortrow"><select id="sort"><option value="deadline">↕ Frist aufsteigend</option><option value="cat">↕ Kategorie</option><option value="name">↕ Name A–Z</option><option value="dist">↕ Entfernung</option></select><button type="button" class="btn" onclick="exportCsv()">⬇ CSV</button></div>
-<div class="stats" id="stats"></div>
-</div>
-<div id="list"></div>
-</div>
-<div id="view-report" class="view" style="display:none"><div class="report" id="report"></div></div>
-</div>
 <nav>
-<button type="button" class="navbtn active" data-view="dash"><span class="ico">📊</span>Dashboard</button>
-<button type="button" class="navbtn" data-view="cal"><span class="ico">📅</span>Kalender</button>
-<button type="button" class="navbtn" data-view="region"><span class="ico">🗺</span>Regionen</button>
-<button type="button" class="navbtn" data-view="contacts"><span class="ico">📞</span>Kontakte</button>
-<button type="button" class="navbtn" data-view="epk"><span class="ico">📁</span>EPK/Rider</button>
-<button type="button" class="navbtn" data-view="stats"><span class="ico">📈</span>Auswertung</button>
-<button type="button" class="navbtn" data-view="opps"><span class="ico">🎸</span>Opportunities</button>
-<button type="button" class="navbtn" data-view="report"><span class="ico">📝</span>Report</button>
+  <button class="navbtn active" data-view="home">Start</button>
+  <button class="navbtn" data-view="opps">Opportunities</button>
+  <button class="navbtn" data-view="report">Report</button>
+  <button class="navbtn" data-view="epk">EPK</button>
+  <button class="navbtn" data-view="rider">Rider</button>
 </nav>
-<script>
-const DATA=[{"cat": "prio1", "name": "Hohenkammer Openair 2027", "date": "31.07.2027", "place": "Hohenkammer, Landkreis Freising", "venue": "Openair-Gelände Hohenkammer", "type": "Regionales Openair / Live-Musik", "genres": "Offen für Bands und Künstler; Rock, Pop, Regional-Acts", "status": "Laufende Bewerbung möglich", "deadline": "Keine Frist veröffentlicht", "apply": "E-Mail mit kurzem Vorstellungstext + Musik-/Video-Links", "terms": "Nicht öffentlich angegeben / bitte direkt anfragen.", "contact": "info@hohenkammer-openair.de | https://hohenkammer-openair.de/bandbewerbung/", "note": "Direkt im Landkreis Freising.", "dist": 15, "region": "Freising / Oberbayern"}, {"cat": "prio1", "name": "Kulturspektakel Gauting 2027", "date": "23.–25.07.2027", "place": "Gauting, Lkr. Starnberg", "venue": "Festivalgelände Gauting", "type": "Jugendfestival / Kulturfestival", "genres": "Genreoffen; Rock, Pop, Indie", "status": "Offen", "deadline": "08.01.2027", "apply": "Online-Booking-Formular", "terms": "Nicht öffentlich angegeben / bitte direkt anfragen", "contact": "https://www.kulturspektakel.de/booking/band", "note": "Landkreis Starnberg grenzt an Freisinger Einzugsgebiet.", "dist": 45, "region": "Starnberg / Oberbayern"}, {"cat": "prio1", "name": "jung & laut 2027 – Freising", "date": "22.01.2027, 20:00 Uhr", "place": "Freising", "venue": "Lindenkeller", "type": "Jugendfestival / Nachwuchs-Showcase", "genres": "Rock, Indie, Alternative, Punk", "status": "Line-up ausgewählt – keine offene Bewerbung", "deadline": "Nicht anwendbar", "apply": "Für kommende Ausgaben bei Stadtjugendpflege Freising nachfragen", "terms": "Vier junge Bands; Auswahl durch Veranstalter.", "contact": "Stadtjugendpflege Freising | https://www.freising.de/leben-wohnen/jugend", "note": "Wichtiger lokaler Kontakt für kommende Ausgaben.", "dist": 0, "region": "Freising"}, {"cat": "jugend", "name": "FünfSieben Festival 2027 / Jugendhaus Karlsfeld", "date": "08.05.2027", "place": "Karlsfeld, Landkreis Dachau", "venue": "Jugendhaus Karlsfeld / Gelände am Karlsfelder See", "type": "Jugendfestival mit Youth Stage", "genres": "Regionale Nachwuchsbands, DJs, Performancegruppen", "status": "Youth-Stage-Ausschreibung wird veröffentlicht", "deadline": "Ausschreibung abwarten", "apply": "Bewerbung per E-Mail bzw. Online-Formular, sobald ausgeschrieben", "terms": "Youth Stage: keine Gage. Main Stage: Auswahl durch junges Festivalteam.", "contact": "daniel.wagner@kjr-dachau.de | https://www.57festival.de/mitmachen/", "note": "Wichtigste Jugendfestival-Opportunity im Landkreis Dachau.", "dist": 35, "region": "Dachau / Oberbayern"}, {"cat": "jugend", "name": "Freiraum Dachau e.V.", "date": "Laufend / Termine nach Absprache", "place": "Dachau", "venue": "Freiraum, selbstverwaltetes Jugend- und Kulturzentrum", "type": "Jugend- und Kulturzentrum / Konzertort", "genres": "Punk, Alternative, Indie, Hardcore, experimenteller Rock", "status": "Laufende Anfrage möglich", "deadline": "Keine Frist", "apply": "E-Mail mit Bandinfo, Links und Wunschtermin", "terms": "Konzerte, Workshops, kreative Projekte; Gage, Technik und Konditionen nicht öffentlich angegeben.", "contact": "info@freiraum-dachau.de | https://freiraum-dachau.de/mitmachen/", "note": "Besonders passend für Punk, Alternative, Indie, Hardcore.", "dist": 30, "region": "Dachau / Oberbayern"}, {"cat": "jugend", "name": "Jugendzentrum Ost Dachau", "date": "Laufend / Termine nach Absprache", "place": "Dachau", "venue": "Jugendzentrum Ost", "type": "Städtisches Jugendzentrum / Bandraum", "genres": "Junge Bands, Rock, Alternative, Hip-Hop, DJing", "status": "Laufende Anfrage möglich", "deadline": "Keine Frist", "apply": "Direkt beim JUZ nachfragen", "terms": "Bandraum, Musikangebote, DJing, Hip-Hop-Recording, Partys; Zielgruppe 8–21 Jahre.", "contact": "https://www.dachau.de/adressen/jugendzentrum-ost/", "note": "Guter Einstieg für junge lokale Bands.", "dist": 30, "region": "Dachau / Oberbayern"}, {"cat": "jugend", "name": "Jugendrat Bandcontest / Ludwig-Thoma-Haus", "date": "Contest 2027, Termin TBA", "place": "Dachau", "venue": "Ludwig-Thoma-Haus, Augsburger Straße 23", "type": "Bandcontest / Newcomer-Wettbewerb", "genres": "Newcomer-Bands aus dem Landkreis Dachau", "status": "Contest 2027 erfragen", "deadline": "Noch nicht veröffentlicht", "apply": "Beim Jugendrat Dachau bzw. Ludwig-Thoma-Haus nachfragen", "terms": "2026 waren fünf Bands im Finale; weitere Konditionen nicht öffentlich angegeben.", "contact": "https://kultuerchen.com/", "note": "Konkreter lokaler Contest; Bewerbungsstart für 2027 erfragen.", "dist": 30, "region": "Dachau / Oberbayern"}, {"cat": "prio2", "name": "D.O.A Battle of the Bands 2027", "date": "Contest 05.08.2027; Festival 05.–08.08.2027", "place": "Tollbach, 93354 Siegenburg", "venue": "Hopfa-Stage, Doiboch Open Air", "type": "Bandcontest / Battle of the Bands", "genres": "Rock, Metal", "status": "Offen – Termin auf Website widersprüchlich", "deadline": "Mitte Januar 2027 (bitte bestätigen)", "apply": "Bewerbung über Contest-Seite / E-Mail", "terms": "Auftritt vor Festivalpublikum; Gewinner erhält fixen Slot beim D.O.A 2028", "contact": "info@doibochopenair.de | https://www.doibochopenair.de/bandbewerbungen/battle-of-the-bands/", "note": "Datumsfehler auf Website vor Abgabe klären.", "dist": 80, "region": "Niederbayern"}, {"cat": "prio2", "name": "Local Heroes Bayern 2027", "date": "Wettbewerbsjahr 2027, Termine TBA", "place": "Bayernweit", "venue": "Je nach Wettbewerbsverlauf", "type": "Talentwettbewerb / Förderprogramm", "genres": "Genreoffen; Metal ausdrücklich genannt", "status": "Offen", "deadline": "26.12.2026", "apply": "Anmeldung über Local Heroes Bayern", "terms": "Eigene Songs erforderlich; Angaben zu Wohnsitz, Altersdurchschnitt und Programm.", "contact": "https://www.infranken.de/lk/gem/badkissingen/local-heroes-sucht-bayerns-musikacts-2027-art-6415446", "note": "Für Bands mit eigenem Material interessant.", "dist": 0, "region": "Bayernweit"}, {"cat": "prio2", "name": "Open See Contest 2027", "date": "Festivalauftritte 2027, Termin TBA", "place": "Konstanz, Baden-Württemberg", "venue": "Festivalgelände Konstanz", "type": "Nachwuchscontest / Festival-Slots", "genres": "Genreoffen; für Bayern, BW, Österreich, Schweiz", "status": "Offen", "deadline": "10.01.2027", "apply": "Song-Einreichung", "terms": "Vier Festivalauftritte; Gage, Backline, Übernachtung, Spielzeit nicht öffentlich angegeben", "contact": "Bitte über offiziellen Contest-/Veranstalterkanal anfragen", "note": "Bewerbungslink vor Abgabe verifizieren.", "dist": 300, "region": "Baden-Württemberg"}, {"cat": "prio2", "name": "Wacken Metal Battle Österreich 2027", "date": "15.05.2027", "place": "Wien, Österreich", "venue": "Szene Wien", "type": "Metal-Bandwettbewerb", "genres": "Metal", "status": "Offen", "deadline": "07.01.2027, 00:00 CET", "apply": "Online-Bewerbung", "terms": "Nur für offiziell in Österreich ansässige Bands; 8 Bands zum Landesfinale", "contact": "https://www.metal-battle.com/austria/", "note": "Nur relevant bei österreichischem Bandsitz.", "dist": 400, "region": "Österreich"}, {"cat": "prio2", "name": "Metalheadz Open Air 2027", "date": "2027, Termin TBA", "place": "Bayern – genauer Ort nicht öffentlich eindeutig angegeben", "venue": "TBA", "type": "Metal-/Rock-Open-Air", "genres": "Rock, Metal", "status": "Laufende Anfragen möglich", "deadline": "Keine Frist veröffentlicht", "apply": "E-Mail oder Kontaktformular", "terms": "Nicht öffentlich angegeben / bitte direkt anfragen", "contact": "animal@bavarian-metalheadz.de | https://bavarian-metalheadz.de/metalheadz-open-air/bandbewerbung/", "note": "Als Booking-Anfrage behandeln, nicht als gesicherten Slot.", "dist": 0, "region": "Bayernweit"}, {"cat": "prio2", "name": "KUFSTEIN unlimited 2027", "date": "11.–12.06.2027", "place": "Kufstein, Tirol, Österreich", "venue": "Festivalgelände Kufstein", "type": "Rock- und Popfestival", "genres": "Rock, Pop, Indie, Blues, Funk, Soul, Jazz, Reggae", "status": "Offen", "deadline": "15.12.2026", "apply": "Online-Formular", "terms": "Nicht öffentlich angegeben / bitte direkt anfragen", "contact": "https://www.kufsteinunlimited.at/de/die-stadt-ist-die-buehne-band-bewerbungen.html", "note": "Für Rock-/Indie-Bands passend; reine Metal-Acts weniger explizit angesprochen.", "dist": 120, "region": "Tirol / Österreich"}];const REPORT="# Wöchentlicher Booking-Report\n**Stand: 03.12.2026 · Zeitraum: 01.01.2027–31.12.2027**\n\n## Executive Summary\n\n- **Prio 1:** 3 Treffer, davon 2 aktiv bewerbbar: Hohenkammer Openair, Kulturspektakel Gauting. „jung & laut“ 2027 bereits besetzt, aber wichtiger lokaler Kontakt.\n- **Jugendzentren & Jugendkultur:** 4 Treffer in Dachau/Karlsfeld.\n- **Prio 2:** 6 Treffer.\n- **Prio 3:** 0 klar verifizierte, offene Treffer.\n\n**Sofort priorisieren:** Hohenkammer Openair, Freiraum Dachau, FünfSieben Festival, KUFSTEIN unlimited, Local Heroes Bayern.\n\n## Prio 1\n\n### Hohenkammer Openair 2027\n- 31.07.2027, Hohenkammer, Landkreis Freising.\n- Laufende Bandbewerbung per E-Mail an info@hohenkammer-openair.de.\n\n### Kulturspektakel Gauting 2027\n- 23.–25.07.2027, Gauting, Landkreis Starnberg.\n- Bewerbung bis 08.01.2027.\n\n### jung & laut 2027 – Freising\n- 22.01.2027, Lindenkeller Freising.\n- Line-up bereits ausgewählt; keine offene Bewerbung für 2027.\n\n## Jugendzentren & Jugendkultur\n\n### FünfSieben Festival 2027 / Jugendhaus Karlsfeld\n- 08.05.2027, Jugendhaus Karlsfeld.\n- Youth Stage für regionale Nachwuchsbands; keine Gage.\n- Kontakt: daniel.wagner@kjr-dachau.de.\n\n### Freiraum Dachau e.V.\n- Laufende Anfrage möglich; info@freiraum-dachau.de.\n\n### Jugendzentrum Ost Dachau\n- Direkte Anfrage beim JUZ.\n\n### Jugendrat Bandcontest / Ludwig-Thoma-Haus\n- Contest 2027 und Bewerbungsstart erfragen.\n\n## Prio 2\n\n### D.O.A Battle of the Bands 2027\n- Contest 05.08.2027; Rock und Metal; Gewinner erhält Slot 2028.\n\n### Local Heroes Bayern 2027\n- Bewerbung bis 26.12.2026.\n\n### Open See Contest 2027\n- Bewerbung bis 10.01.2027.\n\n### Wacken Metal Battle Österreich 2027\n- Bewerbung bis 07.01.2027; nur Österreich.\n\n### Metalheadz Open Air 2027\n- Laufende Bandanfragen; keine Frist.\n\n### KUFSTEIN unlimited 2027\n- Bewerbung bis 15.12.2026.\n\n## Prio 3\n\nDerzeit keine eindeutig verifizierten, offenen Bewerbungen.\n\n## Booking-Notizen\n\n- Jugendzentren separat führen.\n- Sofort: Hohenkammer, Freiraum Dachau, FünfSieben Festival kontaktieren.\n- EPK: 3–5 Live-Videos, Audio, Bio, Rider, Social Media, Fanbasis.\n- Fristfenster: November bis Januar.\n- Follow-up nach 7–10 Tagen.\n";
-let currentView='all';
-function cls(s){s=s.toLowerCase();if(s.includes('offen')&&!s.includes('keine'))return 'open';if(s.includes('tba')||s.includes('termin'))return 'tba';return ''}
-function linkOf(x){return (x.contact.match(/https?:\/\/[^ |]+/)||[])[0]||''}
-function mailOf(x){return (x.contact.match(/[\w.+-]+@[\w.-]+/)||[])[0]||''}
-function placeLink(x){const l=linkOf(x);return l?`<a href="${l}" target="_blank" rel="noopener">${x.place}</a>`:x.place}
-function card(x){const urgent=/15\.12\.2026|26\.12\.2026|0[78]\.01\.2027|10\.01\.2027/.test(x.deadline);
-const link=linkOf(x);const mail=mailOf(x);
-const badge=x.cat==='jugend'?'JUGENDZENTREN':x.cat==='prio1'?'PRIO 1':x.cat==='prio2'?'PRIO 2':'PRIO 3';
-return `<div class="card"><div class="top"><div><h2>${x.name}</h2><div class="date">${x.date}</div></div><span class="badge b-${x.cat}">${badge}</span></div>
-<div class="grid"><div><div class="k">Ort / Venue</div><div class="v">${placeLink(x)}<br>${x.venue}</div></div><div><div class="k">Art & Genre</div><div class="v">${x.type}<br>${x.genres}</div></div><div><div class="k">Status</div><div class="v ${cls(x.status)}">${x.status}</div></div><div><div class="k">Frist</div><div class="v dead ${urgent?'soon':''}">${x.deadline}</div></div><div><div class="k">Entfernung</div><div class="v dist">ca. ${x.dist} km ab Freising</div></div><div><div class="k">Bewerbung</div><div class="v">${x.apply}</div></div><div><div class="k">Kontakt</div><div class="v">${link?`<a href="${link}" target="_blank" rel="noopener">Offizielle Seite / Formular öffnen</a>`:''}${mail?`<br><a href="mailto:${mail}">${mail}</a>`:''}${!link&&!mail?x.contact:''}</div></div></div><div class="k" style="margin-top:11px">Rahmenbedingungen</div><div class="v">${x.terms}</div><div class="note"><b>Booking-Note:</b> ${x.note}</div></div>`}
-function render(view){if(view)currentView=view;const q=document.getElementById('q').value.toLowerCase(),s=document.getElementById('sort').value;
-let rows=DATA.filter(x=>(currentView==='all'||x.cat===currentView)&&JSON.stringify(x).toLowerCase().includes(q));
-rows.sort((a,b)=>s==='name'?a.name.localeCompare(b.name,'de'):s==='cat'?(a.cat.localeCompare(b.cat)||a.name.localeCompare(b.name,'de')):s==='dist'?(a.dist-b.dist||a.name.localeCompare(b.name,'de')):a.deadline.localeCompare(b.deadline,'de'));
-document.getElementById('list').innerHTML=rows.length?rows.map(card).join(''):'<div class="empty">Keine Treffer für die aktuellen Filter.</div>';
-const c=k=>rows.filter(x=>x.cat===k).length;document.getElementById('stats').innerHTML=`<span class="chip ${currentView==='all'?'active':''}" data-view="all">Alle: ${DATA.length}</span><span class="chip ${currentView==='prio1'?'active':''}" data-view="prio1">Prio 1: ${c('prio1')}</span><span class="chip ${currentView==='jugend'?'active':''}" data-view="jugend">Jugendzentren: ${c('jugend')}</span><span class="chip ${currentView==='prio2'?'active':''}" data-view="prio2">Prio 2: ${c('prio2')}</span><span class="chip ${currentView==='prio3'?'active':''}" data-view="prio3">Prio 3: ${c('prio3')}</span><span class="chip">Fristen bis 10.01.2027: ${rows.filter(x=>/15\.12\.2026|26\.12\.2026|0[78]\.01\.2027|10\.01\.2027/.test(x.deadline)).length}</span>`}
-function setView(view){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.view===view));document.querySelectorAll('.view').forEach(v=>v.style.display='none');document.getElementById('view-'+view).style.display='block';document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===view));if(view==='opps')render()}
-function exportCsv(){const head=['Kategorie','Event','Datum','Ort','Venue','Art','Genres','Status','Frist','Bewerbungsweg','Rahmenbedingungen','Kontakt','Entfernung km','Note'];const rows=[head,...DATA.map(x=>[x.cat,x.name,x.date,x.place,x.venue,x.type,x.genres,x.status,x.deadline,x.apply,x.terms,x.contact,x.dist,x.note])];
-const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='bandbooking_2027.csv';a.click()}
-function bump(k,d){let v=parseInt(localStorage.getItem('bb_'+k)||'0')+d;if(v<0)v=0;localStorage.setItem('bb_'+k,v);document.getElementById('v-'+k).textContent=v}
-['bew','zusage','absage'].forEach(k=>{document.getElementById('v-'+k).textContent=localStorage.getItem('bb_'+k)||'0'});
-function saveEpk(){['band','genre','bio','v1','v2','audio','photo','social','contact'].forEach(k=>localStorage.setItem('epk_'+k,document.getElementById('epk-'+k).value));alert('EPK gespeichert.')}
-function loadEpk(){['band','genre','bio','v1','v2','audio','photo','social','contact'].forEach(k=>{const v=localStorage.getItem('epk_'+k);if(v)document.getElementById('epk-'+k).value=v})}
-function exportEpk(){const b=id=>document.getElementById(id).value;const txt=`EPK – ${b('epk-band')||'Band'}\n\nGenre: ${b('epk-genre')}\n\nBio:\n${b('epk-bio')}\n\nLive-Video 1: ${b('epk-v1')}\nLive-Video 2: ${b('epk-v2')}\nAudio: ${b('epk-audio')}\nPressefoto: ${b('epk-photo')}\nSocial Media: ${b('epk-social')}\nKontakt: ${b('epk-contact')}`;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));a.download='EPK.txt';a.click()}
-function saveRider(){['band','chan','back','power','time','extra'].forEach(k=>localStorage.setItem('rider_'+k,document.getElementById('rider-'+k).value));alert('Rider gespeichert.')}
-function loadRider(){['band','chan','back','power','time','extra'].forEach(k=>{const v=localStorage.getItem('rider_'+k);if(v)document.getElementById('rider-'+k).value=v})}
-function riderText(){const b=id=>document.getElementById(id).value;return `TECHNISCHER RIDER – ${b('rider-band')||'Band'}\n\nBesetzung: ${b('rider-band')}\nKanäle: ${b('rider-chan')}\nBackline:\n${b('rider-back')}\n\nStrom / Technik:\n${b('rider-power')}\n\nSpielzeit / Aufbau: ${b('rider-time')}\n\nSonstiges:\n${b('rider-extra')}`}
-function copyRider(){navigator.clipboard.writeText(riderText()).then(()=>alert('Rider kopiert.'))}
-function exportRider(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([riderText()],{type:'text/plain;charset=utf-8'}));a.download='Rider.txt';a.click()}
-document.addEventListener('click',e=>{const tab=e.target.closest('.tab');if(tab){setView('opps');render(tab.dataset.view);return}const chip=e.target.closest('.chip[data-view]');if(chip){render(chip.dataset.view)}const nav=e.target.closest('.navbtn');if(nav){setView(nav.dataset.view)}});
-document.getElementById('q').addEventListener('input',()=>render());
-document.getElementById('sort').addEventListener('change',()=>render());
-document.getElementById('report').textContent=REPORT;
-const open=DATA.filter(x=>/offen|laufend/i.test(x.status));const urgent=DATA.filter(x=>/15\.12\.2026|26\.12\.2026|0[78]\.01\.2027|10\.01\.2027/.test(x.deadline));
-document.getElementById('kpi').innerHTML=`<div class="box"><div class="num">${DATA.length}</div><div class="lbl">Opportunities</div></div><div class="box"><div class="num">${open.length}</div><div class="lbl">Offen / Anfrage</div></div><div class="box"><div class="num">${urgent.length}</div><div class="lbl">Fristen bis 10.01.</div></div><div class="box"><div class="num">${DATA.filter(x=>x.cat==='jugend').length}</div><div class="lbl">Jugendzentren</div></div>`;
-document.getElementById('deadlines').innerHTML=urgent.sort((a,b)=>a.deadline.localeCompare(b.deadline,'de')).map(x=>`<div class="cal"><div class="day">${x.deadline.split(' ')[0]}</div><div class="info"><b>${x.name}</b><br>${placeLink(x)}<br><span class="dist">${x.deadline}</span></div></div>`).join('');
-document.getElementById('openApps').innerHTML=open.map(x=>`<div class="cal"><div class="day">${x.cat==='jugend'?'JUZ':x.cat==='prio1'?'P1':'P2'}</div><div class="info"><b>${x.name}</b><br>${placeLink(x)}<br><span class="status ${cls(x.status)}">${x.status}</span></div></div>`).join('');
-document.getElementById('calendar').innerHTML=DATA.slice().sort((a,b)=>a.date.localeCompare(b.date,'de')).map(x=>`<div class="cal"><div class="day">${x.date.split(' ')[0]}</div><div class="info"><b>${x.name}</b><br>${placeLink(x)}<br><span class="dist">ca. ${x.dist} km</span></div></div>`).join('');
-const regions={};DATA.forEach(x=>{(regions[x.region]=regions[x.region]||[]).push(x)});
-document.getElementById('regions').innerHTML=Object.entries(regions).map(([r,xs])=>`<div class="section"><h3>${r}</h3>${xs.map(x=>`<div class="cal"><div class="day">${x.dist} km</div><div class="info"><b>${x.name}</b><br>${placeLink(x)} · ${x.date}</div></div>`).join('')}</div>`).join('');
-document.getElementById('contacts').innerHTML=DATA.map(x=>{const mail=mailOf(x);const link=linkOf(x);return `<div class="cal"><div class="day">${x.cat==='jugend'?'JUZ':x.cat==='prio1'?'P1':'P2'}</div><div class="info"><b>${x.name}</b><br>${placeLink(x)}<br><span class="status ${cls(x.status)}">${x.status}</span><br>${mail?`<a href="mailto:${mail}">${mail}</a><br>`:''}${link?`<a href="${link}" target="_blank" rel="noopener">Link</a>`:''}</div></div>`}).join('');
-loadEpk();loadRider();render('all');
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-const regionFilter = document.getElementById('region-filter');
-const categoryFilter = document.getElementById('category-filter');
-const genreFilter = document.getElementById('genre-filter');
-const statusFilter = document.getElementById('status-filter');
-const resetFilters = document.getElementById('reset-filters');
 
-function normalizeText(value) {
-  return String(value || '').toLowerCase();
-}
+<main>
 
-function applyFilters() {
-  const region = regionFilter.value;
-  const category = categoryFilter.value;
-  const genre = genreFilter.value;
-  const status = statusFilter.value;
-
-  const filteredEvents = allEvents.filter(event => {
-    const eventText = [
-      event.region,
-      event.category,
-      event.genre,
-      event.status,
-      event.title,
-      event.description
-    ].map(normalizeText).join(' ');
-
-    const regionOk = !region || eventText.includes(region);
-    const categoryOk = !category || eventText.includes(category);
-    const genreOk = !genre || eventText.includes(genre);
-    const statusOk = !status || eventText.includes(status);
-
-    return regionOk && categoryOk && genreOk && statusOk;
-  });
-
-  renderEvents(filteredEvents);
-}
-
-[regionFilter, categoryFilter, genreFilter, statusFilter].forEach(filter => {
-  filter.addEventListener('change', applyFilters);
-});
-
-resetFilters.addEventListener('click', () => {
-  regionFilter.value = '';
-  categoryFilter.value = '';
-  genreFilter.value = '';
-  statusFilter.value = '';
-  applyFilters();
-});
-</script>
-<section id="opportunities">
-  <h2>Opportunities</h2>
-  <ul id="opportunities-list"></ul>
-</section>
-<script>
-fetch("opportunities.json")
-  .then(response => {
-    if (!response.ok) {
-      throw new Error("Datei nicht gefunden: " + response.status);
-    }
-    return response.json();
-  })
-  .then(data => {
-    const list = document.getElementById("opportunities-list");
-    if (!list) {
-      document.body.insertAdjacentHTML(
-        "beforeend",
-        "<p>Fehler: opportunities-list nicht gefunden.</p>"
-      );
-      return;
-    }
-    const today = new Date().toISOString().slice(0, 10);
-
-const openEvents = data.events
-  .filter(ev => !ev.deadline || ev.deadline >= today)
-  .sort((a, b) => {
-    if (a.priority !== b.priority) return a.priority - b.priority;
-    return a.date.localeCompare(b.date);
-  });
-
-openEvents.forEach(ev => {
-    const card = document.createElement("div");
-card.className = "event-card";
-
-const deadlineText = ev.deadline ? `Deadline: ${ev.deadline}` : "Keine Frist angegeben";
-const deadlineClass = ev.deadline ? "event-deadline has-deadline" : "event-deadline no-deadline";
-
-card.innerHTML = `
-  <div class="${deadlineClass}">${deadlineText}</div>
-  <div class="event-body">
-    <h3 class="event-title">${ev.title}</h3>
-    <p class="event-meta">${ev.date} · ${ev.location}</p>
-    <p class="event-meta">${ev.genre} · ${ev.status}</p>
-    <p class="event-notes">${ev.notes}</p>
-    <a class="event-source" href="${ev.source}" target="_blank" rel="noopener">Quelle öffnen</a>
+<section id="view-home" class="view active">
+  <div class="panel">
+    <div id="kpi" class="grid"></div>
   </div>
-`;
 
-list.appendChild(card);
-    });
-  })
-  .catch(err => {
-    document.body.insertAdjacentHTML(
-      "beforeend",
-      "<p>Fehler: " + err.message + "</p>"
-    );
-  });
-</script>
+  <div class="panel">
+    <h2>Nächste Fristen</h2>
+    <div id="deadlines"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Offene Bewerbungen</h2>
+    <div id="openApps"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Termine</h2>
+    <div id="calendar"></div>
+  </div>
+</section>
+
+<section id="view-opps" class="view">
+  <div class="panel">
+    <label for="q">Suche</label>
+    <input id="q" placeholder="Band, Ort, Genre, Status …">
+
+    <label for="sort">Sortierung</label>
+    <select id="sort">
+      <option value="deadline">Frist</option>
+      <option value="name">Name</option>
+      <option value="cat">Kategorie</option>
+      <option value="dist">Entfernung</option>
+    </select>
+
+    <div class="filters">
+      <div>
+        <label for="region-filter">Region</label>
+        <select id="region-filter">
+          <option value="">Alle Regionen</option>
+          <option value="Freising">Freising</option>
+          <option value="Dachau">Dachau</option>
+          <option value="Starnberg">Starnberg</option>
+          <option value="Niederbayern">Niederbayern</option>
+          <option value="Bayernweit">Bayernweit</option>
+          <option value="Baden-Württemberg">Baden-Württemberg</option>
+          <option value="Österreich">Österreich</option>
+        </select>
+      </div>
+      <div>
+        <label for="category-filter">Kategorie</label>
+        <select id="category-filter">
+          <option value="">Alle Kategorien</option>
+          <option value="prio1">Prio 1</option>
+          <option value="prio2">Prio 2</option>
+          <option value="jugend">Jugendzentren</option>
+        </select>
+      </div>
+      <div>
+        <label for="genre-filter">Genre</label>
+        <select id="genre-filter">
+          <option value="">Alle Genres</option>
+          <option value="rock">Rock</option>
+          <option value="pop">Pop</option>
+          <option value="indie">Indie</option>
+          <option value="alternative">Alternative</option>
+          <option value="punk">Punk</option>
+          <option value="metal">Metal</option>
+        </select>
+      </div>
+      <div>
+        <label for="status-filter">Status</label>
+        <select id="status-filter">
+          <option value="">Alle Status</option>
+          <option value="offen">Offen</option>
+          <option value="laufend">Laufend</option>
+          <option value="tba">Termin offen</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="margin-top:12px">
+      <button id="reset-filters" class="secondary">Filter zurücksetzen</button>
+      <button id="export-csv" style="margin-left:8px">CSV exportieren</button>
+    </div>
+  </div>
+
+  <div id="stats"></div>
+  <div id="list"></div>
+</section>
+
+<section id="view-report" class="view">
+  <div class="panel">
+    <pre id="report" style="white-space:pre-wrap;font-size:13px;line-height:1.5"></pre>
+  </div>
+</section>
+
+<section id="view-epk" class="view">
+  <div class="panel">
+    <label for="epk-band">Bandname</label>
+    <input id="epk-band">
+
+    <label for="epk-genre">Genre</label>
+    <input id="epk-genre">
+
+    <label for="epk-bio">Kurz-Bio</label>
+    <textarea id="epk-bio" rows="4"></textarea>
+
+    <label for="epk-v1">Live-Video 1</label>
+    <input id="epk-v1" placeholder="https://">
+
+    <label for="epk-v2">Live-Video 2</label>
+    <input id="epk-v2" placeholder="https://">
+
+    <label for="epk-audio">Audio</label>
+    <input id="epk-audio" placeholder="https://">
+
+    <label for="epk-photo">Pressefoto</label>
+    <input id="epk-photo" placeholder="https://">
+
+    <label for="epk-social">Social Media</label>
+    <input id="epk-social">
+
+    <label for="epk-contact">Kontakt</label>
+    <input id="epk-contact">
+
+    <div style="margin-top:12px">
+      <button id="save-epk">EPK speichern</button>
+      <button id="export-epk" class="secondary" style="margin-left:8px">EPK exportieren</button>
+    </div>
+  </div>
+</section>
+
+<section id="view-rider" class="view">
+  <div class="panel">
+    <label for="rider-band">Band / Besetzung</label>
+    <input id="rider-band">
+
+    <label for="rider-chan">Kanäle</label>
+    <input id="rider-chan">
+
+    <label for="rider-back">Backline</label>
+    <textarea id="rider-back" rows="4"></textarea>
+
+    <label for="rider-power">Strom / Technik</label>
+    <textarea id="rider-power" rows="3"></textarea>
+
+    <label for="rider-time">Spielzeit / Aufbau</label>
+    <input id="rider-time">
+
+    <label for="rider-extra">Sonstiges</label>
+    <textarea id="rider-extra" rows="3"></textarea>
+
+    <div style="margin-top:12px">
+      <button id="save-rider">Rider speichern</button>
+      <button id="copy-rider" class="secondary" style="margin-left:8px">Rider kopieren</button>
+      <button id="export-rider" class="secondary" style="margin-left:8px">Rider exportieren</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
 <script>
+const DATA=[
+{"cat":"prio1","name":"Hohenkammer Openair 2027","date":"31.07.2027","place":"Hohenkammer, Landkreis Freising","venue":"Openair-Gelände Hohenkammer","type":"Regionales Openair / Live-Musik","genres":"Offen für Bands und Künstler; Rock, Pop, Regional-Acts","status":"Laufende Bewerbung möglich","deadline":"Keine Frist veröffentlicht","apply":"E-Mail mit kurzem Vorstellungstext + Musik-/Video-Links","terms":"Nicht öffentlich angegeben / bitte direkt anfragen.","contact":"info@hohenkammer-openair.de | https://hohenkammer-openair.de/bandbewerbung/","note":"Direkt im Landkreis Freising.","dist":15,"region":"Freising / Oberbayern"},
+{"cat":"prio1","name":"Kulturspektakel Gauting 2027","date":"23.–25.07.2027","place":"Gauting, Lkr. Starnberg","venue":"Festivalgelände Gauting","type":"Jugendfestival / Kulturfestival","genres":"Genreoffen; Rock, Pop, Indie","status":"Offen","deadline":"08.01.2027","apply":"Online-Booking-Formular","terms":"Nicht öffentlich angegeben / bitte direkt anfragen","contact":"https://www.kulturspektakel.de/booking/band","note":"Landkreis Starnberg grenzt an Freisinger Einzugsgebiet.","dist":45,"region":"Starnberg / Oberbayern"},
+{"cat":"prio1","name":"jung & laut 2027 – Freising","date":"22.01.2027, 20:00 Uhr","place":"Freising","venue":"Lindenkeller","type":"Jugendfestival / Nachwuchs-Showcase","genres":"Rock, Indie, Alternative, Punk","status":"Line-up ausgewählt – keine offene Bewerbung","deadline":"Nicht anwendbar","apply":"Für kommende Ausgaben bei Stadtjugendpflege Freising nachfragen","terms":"Vier junge Bands; Auswahl durch Veranstalter.","contact":"Stadtjugendpflege Freising | https://www.freising.de/leben-wohnen/jugend","note":"Wichtiger lokaler Kontakt für kommende Ausgaben.","dist":0,"region":"Freising"},
+{"cat":"jugend","name":"FünfSieben Festival 2027 / Jugendhaus Karlsfeld","date":"08.05.2027","place":"Karlsfeld, Landkreis Dachau","venue":"Jugendhaus Karlsfeld / Gelände am Karlsfelder See","type":"Jugendfestival mit Youth Stage","genres":"Regionale Nachwuchsbands, DJs, Performancegruppen","status":"Youth-Stage-Ausschreibung wird veröffentlicht","deadline":"Ausschreibung abwarten","apply":"Bewerbung per E-Mail bzw. Online-Formular, sobald ausgeschrieben","terms":"Youth Stage: keine Gage. Main Stage: Auswahl durch junges Festivalteam.","contact":"daniel.wagner@kjr-dachau.de | https://www.57festival.de/mitmachen/","note":"Wichtigste Jugendfestival-Opportunity im Landkreis Dachau.","dist":35,"region":"Dachau / Oberbayern"},
+{"cat":"jugend","name":"Freiraum Dachau e.V.","date":"Laufend / Termine nach Absprache","place":"Dachau","venue":"Freiraum, selbstverwaltetes Jugend- und Kulturzentrum","type":"Jugend- und Kulturzentrum / Konzertort","genres":"Punk, Alternative, Indie, Hardcore, experimenteller Rock","status":"Laufende Anfrage möglich","deadline":"Keine Frist","apply":"E-Mail mit Bandinfo, Links und Wunschtermin","terms":"Konzerte, Workshops, kreative Projekte; Gage, Technik und Konditionen nicht öffentlich angegeben.","contact":"info@freiraum-dachau.de | https://freiraum-dachau.de/mitmachen/","note":"Besonders passend für Punk, Alternative, Indie, Hardcore.","dist":30,"region":"Dachau / Oberbayern"},
+{"cat":"jugend","name":"Jugendzentrum Ost Dachau","date":"Laufend / Termine nach Absprache","place":"Dachau","venue":"Jugendzentrum Ost","type":"Städtisches Jugendzentrum / Bandraum","genres":"Junge Bands, Rock, Alternative, Hip-Hop, DJing","status":"Laufende Anfrage möglich","deadline":"Keine Frist","apply":"Direkt beim JUZ nachfragen","terms":"Bandraum, Musikangebote, DJing, Hip-Hop-Recording, Partys; Zielgruppe 8–21 Jahre.","contact":"https://www.dachau.de/adressen/jugendzentrum-ost/","note":"Guter Einstieg für junge lokale Bands.","dist":30,"region":"Dachau / Oberbayern"},
+{"cat":"jugend","name":"Jugendrat Bandcontest / Ludwig-Thoma-Haus","date":"Contest 2027, Termin TBA","place":"Dachau","venue":"Ludwig-Thoma-Haus, Augsburger Straße 23","type":"Bandcontest / Newcomer-Wettbewerb","genres":"Newcomer-Bands aus dem Landkreis Dachau","status":"Contest 2027 erfragen","deadline":"Noch nicht veröffentlicht","apply":"Beim Jugendrat Dachau bzw. Ludwig-Thoma-Haus nachfragen","terms":"2026 waren fünf Bands im Finale; weitere Konditionen nicht öffentlich angegeben.","contact":"https://kultuerchen.com/","note":"Konkreter lokaler Contest; Bewerbungsstart für 2027 erfragen.","dist":30,"region":"Dachau / Oberbayern"},
+{"cat":"prio2","name":"D.O.A Battle of the Bands 2027","date":"Contest 05.08.2027; Festival 05.–08.08.2027","place":"Tollbach, 93354 Siegenburg","venue":"Hopfa-Stage, Doiboch Open Air","type":"Bandcontest / Battle of the Bands","genres":"Rock, Metal","status":"Offen – Termin auf Website widersprüchlich","deadline":"Mitte Januar 2027 (bitte bestätigen)","apply":"Bewerbung über Contest-Seite / E-Mail","terms":"Auftritt vor Festivalpublikum; Gewinner erhält fixen Slot beim D.O.A 2028","contact":"info@doibochopenair.de | https://www.doibochopenair.de/bandbewerbungen/battle-of-the-bands/","note":"Datumsfehler auf Website vor Abgabe klären.","dist":80,"region":"Niederbayern"},
+{"cat":"prio2","name":"Local Heroes Bayern 2027","date":"Wettbewerbsjahr 2027, Termine TBA","place":"Bayernweit","venue":"Je nach Wettbewerbsverlauf","type":"Talentwettbewerb / Förderprogramm","genres":"Genreoffen; Metal ausdrücklich genannt","status":"Offen","deadline":"26.12.2026","apply":"Anmeldung über Local Heroes Bayern","terms":"Eigene Songs erforderlich; Angaben zu Wohnsitz, Altersdurchschnitt und Programm.","contact":"https://www.infranken.de/lk/gem/badkissingen/local-heroes-sucht-bayerns-musikacts-2027-art-6415446","note":"Für Bands mit eigenem Material interessant.","dist":0,"region":"Bayernweit"},
+{"cat":"prio2","name":"Open See Contest 2027","date":"Festivalauftritte 2027, Termin TBA","place":"Konstanz, Baden-Württemberg","venue":"Festivalgelände Konstanz","type":"Nachwuchscontest / Festival-Slots","genres":"Genreoffen; für Bayern, BW, Österreich, Schweiz","status":"Offen","deadline":"10.01.2027","apply":"Song-Einreichung","terms":"Vier Festivalauftritte; Gage, Backline, Übernachtung, Spielzeit nicht öffentlich angegeben","contact":"Bitte über offiziellen Contest-/Veranstalterkanal anfragen","note":"Bewerbungslink vor Abgabe verifizieren.","dist":300,"region":"Baden-Württemberg"},
+{"cat":"prio2","name":"Wacken Metal Battle Österreich 2027","date":"15.05.2027","place":"Wien, Österreich","venue":"Szene Wien","type":"Metal-Bandwettbewerb","genres":"Metal","status":"Offen","deadline":"07.01.2027, 00:00 CET","apply":"Online-Bewerbung","terms":"Nur für offiziell in Österreich ansässige Bands; 8 Bands zum Landesfinale","contact":"https://www.metal-battle.com/austria/","note":"Nur relevant bei österreichischem Bandsitz.","dist":400,"region":"Österreich"},
+{"cat":"prio2","name":"Metalheadz Open Air 2027","date":"2027, Termin TBA","place":"Bayern – genauer Ort nicht öffentlich eindeutig angegeben","venue":"TBA","type":"Metal-/Rock-Open-Air","genres":"Rock, Metal","status":"Laufende Anfragen möglich","deadline":"Keine Frist veröffentlicht","apply":"E-Mail oder Kontaktformular","terms":"Nicht öffentlich angegeben / bitte direkt anfragen","contact":"animal@bavarian-metalheadz.de | https://bavarian-metalheadz.de/metalheadz-open-air/bandbewerbung/","note":"Als Booking-Anfrage behandeln, nicht als gesicherten Slot.","dist":0,"region":"Bayernweit"},
+{"cat":"prio2","name":"KUFSTEIN unlimited 2027","date":"11.–12.06.2027","place":"Kufstein, Tirol, Österreich","venue":"Festivalgelände Kufstein","type":"Rock- und Popfestival","genres":"Rock, Pop, Indie, Blues, Funk, Soul, Jazz, Reggae","status":"Offen","deadline":"15.12.2026","apply":"Online-Formular","terms":"Nicht öffentlich angegeben / bitte direkt anfragen","contact":"https://www.kufsteinunlimited.at/de/die-stadt-ist-die-buehne-band-bewerbungen.html","note":"Für Rock-/Indie-Bands passend; reine Metal-Acts weniger explizit angesprochen.","dist":120,"region":"Tirol / Österreich"}
+];
 
-</script>
-<script>
-  const regionFilter = document.getElementById('region-filter');
-  const categoryFilter = document.getElementById('category-filter');
-  const genreFilter = document.getElementById('genre-filter');
-  const statusFilter = document.getElementById('status-filter');
-  const resetFilters = document.getElementById('reset-filters');
+const REPORT=`# Wöchentlicher Booking-Report
+**Stand: 03.12.2026 · Zeitraum: 01.01.2027–31.12.2027**
 
-  function normalizeText(value) {
-    return String(value || '').toLowerCase();
-  }
+## Executive Summary
+- **Prio 1:** 3 Treffer, davon 2 aktiv bewerbbar.
+- **Jugendzentren & Jugendkultur:** 4 Treffer in Dachau/Karlsfeld.
+- **Prio 2:** 6 Treffer.
+- **Prio 3:** 0 klar verifizierte, offene Treffer.
 
-  function applyAdvancedFilters() {
-    const region = normalizeText(regionFilter.value);
-    const category = normalizeText(categoryFilter.value);
-    const genre = normalizeText(genreFilter.value);
-    const status = normalizeText(statusFilter.value);
+## Sofort priorisieren
+- Hohenkammer Openair
+- Freiraum Dachau
+- FünfSieben Festival
+- KUFSTEIN unlimited
+- Local Heroes Bayern
 
-    const rows = DATA.filter(item => {
-      const text = [
-        item.region,
-        item.cat,
-        item.genres,
-        item.status,
-        item.name,
-        item.type,
-        item.place,
-        item.note
-      ].map(normalizeText).join(' ');
+## Booking-Notizen
+- Jugendzentren separat führen.
+- EPK: 3–5 Live-Videos, Audio, Bio, Rider, Social Media, Fanbasis.
+- Fristfenster: November bis Januar.
+- Follow-up nach 7–10 Tagen.`;
 
-      const regionOk = !region || text.includes(region);
-      const categoryOk = !category || text.includes(category);
-      const genreOk = !genre || text.includes(genre);
-      const statusOk = !status || text.includes(status);
+let currentView='all';
 
-      return regionOk && categoryOk && genreOk && statusOk;
-    });
+function text(value){return String(value||'').toLowerCase()}
+function cls(value){const s=text(value);if(s.includes('offen')&&!s.includes('keine'))return 'open';if(s.includes('tba')||s.includes('termin'))return 'tba';return ''}
+function linkOf(item){const match=String(item.contact||'').match(/https?:\/\/[^ |]+/);return match?match[0]:''}
+function mailOf(item){const match=String(item.contact||'').match(/[\w.+-]+@[\w.-]+/);return match?match[0]:''}
+function placeLink(item){const link=linkOf(item);return link?`<a href="${link}" target="_blank" rel="noopener">${item.place||''}</a>`:(item.place||'')}
 
-    document.getElementById('list').innerHTML = rows.length
-      ? rows.map(card).join('')
-      : '<div class="empty">Keine Treffer für die aktuellen Filter.</div>';
-  }
+function card(item){
+  const urgent=/15\\.12\\.2026|26\\.12\\.2026|0[78]\\.01\\.2027|10\\.01\\.2027/.test(item.deadline||'');
+  const link=linkOf(item);
+  const mail=mailOf(item);
+  const badge=item.cat==='jugend'?'JUGENDZENTREN':item.cat==='prio1'?'PRIO 1':item.cat==='prio2'?'PRIO 2':'PRIO 3';
+  return `<div class="card">
+    <div class="top">
+      <div><h2>${item.name||''}</h2><div class="date">${item.date||''}</div></div>
+      <span class="badge b-${item.cat}">${badge}</span>
+    </div>
+    <div class="grid">
+      <div><div class="k">Ort / Venue</div><div class="v">${placeLink(item)}<br>${item.venue||''}</div></div>
+      <div><div class="k">Art & Genre</div><div class="v">${item.type||''}<br>${item.genres||''}</div></div>
+      <div><div class="k">Status</div><div class="v ${cls(item.status)}">${item.status||''}</div></div>
+      <div><div class="k">Frist</div><div class="v dead ${urgent?'soon':''}">${item.deadline||''}</div></div>
+      <div><div class="k">Entfernung</div><div class="v dist">ca. ${item.dist||0} km ab Freising</div></div>
+      <div><div class="k">Bewerbung</div><div class="v">${item.apply||''}</div></div>
+      <div><div class="k">Kontakt</div><div class="v">${link?`<a href="${link}" target="_blank" rel="noopener">Offizielle Seite / Formular öffnen</a>`:''}${mail?`<br><a href="mailto:${mail}">${mail}</a>`:''}${!link&&!mail?(item.contact||''):''}</div></div>
+    </div>
+    <div class="k" style="margin-top:11px">Rahmenbedingungen</div>
+    <div class="v">${item.terms||''}</div>
+    <div class="note"><b>Booking-Note:</b> ${item.note||''}</div>
+  </div>`;
+}
 
-  [regionFilter, categoryFilter, genreFilter, statusFilter].forEach(filter => {
-    filter.addEventListener('change', applyAdvancedFilters);
+function render(view){
+  if(view)currentView=view;
+  const q=text(document.getElementById('q').value);
+  const sort=document.getElementById('sort').value;
+  const region=text(document.getElementById('region-filter').value);
+  const category=text(document.getElementById('category-filter').value);
+  const genre=text(document.getElementById('genre-filter').value);
+  const status=text(document.getElementById('status-filter').value);
+
+  let rows=DATA.filter(item=>{
+    const searchable=[item.name,item.place,item.venue,item.type,item.genres,item.status,item.region,item.note,item.cat].map(text).join(' ');
+    const searchOk=!q||searchable.includes(q);
+    const regionOk=!region||text(item.region).includes(region);
+    const categoryOk=!category||text(item.cat)===category;
+    const genreOk=!genre||text(item.genres).includes(genre);
+    const statusOk=!status||text(item.status).includes(status);
+    return searchOk&&regionOk&&categoryOk&&genreOk&&statusOk;
   });
 
-  resetFilters.addEventListener('click', () => {
-    regionFilter.value = '';
-    categoryFilter.value = '';
-    genreFilter.value = '';
-    statusFilter.value = '';
-    applyAdvancedFilters();
+  rows.sort((a,b)=>{
+    const nameA=String(a.name||'');
+    const nameB=String(b.name||'');
+    const catA=String(a.cat||'');
+    const catB=String(b.cat||'');
+    const deadlineA=String(a.deadline||'');
+    const deadlineB=String(b.deadline||'');
+    if(sort==='name')return nameA.localeCompare(nameB,'de');
+    if(sort==='cat')return catA.localeCompare(catB,'de')||nameA.localeCompare(nameB,'de');
+    if(sort==='dist')return (a.dist||0)-(b.dist||0)||nameA.localeCompare(nameB,'de');
+    return deadlineA.localeCompare(deadlineB,'de')||nameA.localeCompare(nameB,'de');
   });
+
+  document.getElementById('list').innerHTML=rows.length?rows.map(card).join(''):'<div class="empty">Keine Treffer für die aktuellen Filter.</div>';
+
+  const count=key=>rows.filter(item=>item.cat===key).length;
+  document.getElementById('stats').innerHTML=`
+    <span class="chip ${currentView==='all'?'active':''}" data-view="all">Alle: ${DATA.length}</span>
+    <span class="chip ${currentView==='prio1'?'active':''}" data-view="prio1">Prio 1: ${count('prio1')}</span>
+    <span class="chip ${currentView==='jugend'?'active':''}" data-view="jugend">Jugendzentren: ${count('jugend')}</span>
+    <span class="chip ${currentView==='prio2'?'active':''}" data-view="prio2">Prio 2: ${count('prio2')}</span>
+    <span class="chip">Treffer: ${rows.length}</span>`;
+}
+
+function setView(view){
+  document.querySelectorAll('.navbtn').forEach(button=>button.classList.toggle('active',button.dataset.view===view));
+  document.querySelectorAll('.view').forEach(section=>section.classList.toggle('active',section.id==='view-'+view));
+  if(view==='opps')render();
+}
+
+function exportCsv(){
+  const head=['Kategorie','Event','Datum','Ort','Venue','Art','Genres','Status','Frist','Bewerbungsweg','Rahmenbedingungen','Kontakt','Entfernung km','Note'];
+  const rows=[head,...DATA.map(item=>[item.cat,item.name,item.date,item.place,item.venue,item.type,item.genres,item.status,item.deadline,item.apply,item.terms,item.contact,item.dist,item.note])];
+  const csv='\\ufeff'+rows.map(row=>row.map(value=>'"'+String(value||'').replace(/"/g,'""')+'"').join(';')).join('\\n');
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  link.download='bandbooking_2027.csv';
+  link.click();
+}
+
+function saveEpk(){
+  ['band','genre','bio','v1','v2','audio','photo','social','contact'].forEach(key=>{
+    localStorage.setItem('epk_'+key,document.getElementById('epk-'+key).value);
+  });
+  alert('EPK gespeichert.');
+}
+
+function loadEpk(){
+  ['band','genre','bio','v1','v2','audio','photo','social','contact'].forEach(key=>{
+    const value=localStorage.getItem('epk_'+key);
+    if(value)document.getElementById('epk-'+key).value=value;
+  });
+}
+
+function exportEpk(){
+  const value=id=>document.getElementById(id).value;
+  const content=`EPK – ${value('epk-band')||'Band'}\\n\\nGenre: ${value('epk-genre')}\\n\\nBio:\\n${value('epk-bio')}\\n\\nLive-Video 1: ${value('epk-v1')}\\nLive-Video 2: ${value('epk-v2')}\\nAudio: ${value('epk-audio')}\\nPressefoto: ${value('epk-photo')}\\nSocial Media: ${value('epk-social')}\\nKontakt: ${value('epk-contact')}`;
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));
+  link.download='EPK.txt';
+  link.click();
+}
+
+function saveRider(){
+  ['band','chan','back','power','time','extra'].forEach(key=>{
+    localStorage.setItem('rider_'+key,document.getElementById('rider-'+key).value);
+  });
+  alert('Rider gespeichert.');
+}
+
+function loadRider(){
+  ['band','chan','back','power','time','extra'].forEach(key=>{
+    const value=localStorage.getItem('rider_'+key);
+    if(value)document.getElementById('rider-'+key).value=value;
+  });
+}
+
+function riderText(){
+  const value=id=>document.getElementById(id).value;
+  return `TECHNISCHER RIDER – ${value('rider-band')||'Band'}\\n\\nBesetzung: ${value('rider-band')}\\nKanäle: ${value('rider-chan')}\\nBackline:\\n${value('rider-back')}\\n\\nStrom / Technik:\\n${value('rider-power')}\\n\\nSpielzeit / Aufbau: ${value('rider-time')}\\n\\nSonstiges:\\n${value('rider-extra')}`;
+}
+
+function copyRider(){
+  navigator.clipboard.writeText(riderText()).then(()=>alert('Rider kopiert.'));
+}
+
+function exportRider(){
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([riderText()],{type:'text/plain;charset=utf-8'}));
+  link.download='Rider.txt';
+  link.click();
+}
+
+document.addEventListener('click',event=>{
+  const chip=event.target.closest('.chip[data-view]');
+  if(chip){render(chip.dataset.view);return}
+  const button=event.target.closest('.navbtn');
+  if(button){setView(button.dataset.view)}
+});
+
+document.getElementById('q').addEventListener('input',render);
+document.getElementById('sort').addEventListener('change',render);
+document.getElementById('region-filter').addEventListener('change',render);
+document.getElementById('category-filter').addEventListener('change',render);
+document.getElementById('genre-filter').addEventListener('change',render);
+document.getElementById('status-filter').addEventListener('change',render);
+document.getElementById('reset-filters').addEventListener('click',()=>{
+  document.getElementById('q').value='';
+  document.getElementById('sort').value='deadline';
+  document.getElementById('region-filter').value='';
+  document.getElementById('category-filter').value='';
+  document.getElementById('genre-filter').value='';
+  document.getElementById('status-filter').value='';
+  render('all');
+});
+document.getElementById('export-csv').addEventListener('click',exportCsv);
+document.getElementById('save-epk').addEventListener('click',saveEpk);
+document.getElementById('export-epk').addEventListener('click',exportEpk);
+document.getElementById('save-rider').addEventListener('click',saveRider);
+document.getElementById('copy-rider').addEventListener('click',copyRider);
+document.getElementById('export-rider').addEventListener('click',exportRider);
+
+document.getElementById('report').textContent=REPORT;
+
+const open=DATA.filter(item=>/offen|laufend/i.test(item.status||''));
+const urgent=DATA.filter(item=>/15\\.12\\.2026|26\\.12\\.2026|0[78]\\.01\\.2027|10\\.01\\.2027/.test(item.deadline||''));
+
+document.getElementById('kpi').innerHTML=`
+  <div class="box"><div class="num">${DATA.length}</div><div class="lbl">Opportunities</div></div>
+  <div class="box"><div class="num">${open.length}</div><div class="lbl">Offen / Anfrage</div></div>
+  <div class="box"><div class="num">${urgent.length}</div><div class="lbl">Fristen bis 10.01.</div></div>
+  <div class="box"><div class="num">${DATA.filter(item=>item.cat==='jugend').length}</div><div class="lbl">Jugendzentren</div></div>`;
+
+document.getElementById('deadlines').innerHTML=urgent.sort((a,b)=>String(a.deadline||'').localeCompare(String(b.deadline||''),'de')).map(item=>`<div class="card"><b>${item.name||''}</b><br>${placeLink(item)}<br><span class="soon">${item.deadline||''}</span></div>`).join('');
+
+document.getElementById('openApps').innerHTML=open.map(item=>`<div class="card"><b>${item.name||''}</b><br>${placeLink(item)}<br><span class="${cls(item.status)}">${item.status||''}</span></div>`).join('');
+
+document.getElementById('calendar').innerHTML=DATA.slice().sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''),'de')).map(item=>`<div class="card"><b>${item.name||''}</b><br>${placeLink(item)}<br><span class="dist">${item.date||''}</span></div>`).join('');
+
+loadEpk();
+loadRider();
+render('all');
 </script>
-</body></html>
+
+</body>
+</html>
