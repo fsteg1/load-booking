@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bandbooking – Liver of a Duck</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e8ecf5}
+header{padding:18px;background:#111a33;border-bottom:1px solid #223}
+h1{margin:0;font-size:22px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px}
+nav button{white-space:nowrap;background:#1b2748;color:#e8ecf5;border:1px solid #334;border-radius:999px;padding:10px 14px;font-size:14px}
+main{padding:12px}
+.panel{background:#121a2e;border:1px solid #223;border-radius:14px;padding:14px;margin-bottom:14px}
+label{display:block;margin:10px 0 6px;font-size:13px;color:#aab4d4}
+input,textarea,select{width:100%;padding:10px;border-radius:10px;border:1px solid #334;background:#0d1424;color:#e8ecf5}
+button{background:#2f6fed;color:white;border:0;border-radius:10px;padding:10px 14px;font-weight:600}
+button.secondary{background:#243356}
+.card{background:#121a2e;border:1px solid #223;border-radius:14px;padding:14px;margin-bottom:12px}
+.meta{font-size:13px;color:#aab4d4;margin:4px 0}
+.tag{display:inline-block;background:#223;border-radius:999px;padding:4px 8px;font-size:11px;margin:2px}
+.empty{padding:20px;text-align:center;color:#aab4d4}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Bandbooking – Liver of a Duck</h1>
+</header>
+
+<nav>
+<button data-view="view-home">Home</button>
+<button data-view="view-opportunities">Opportunities</button>
+<button data-view="view-report">Report</button>
+<button data-view="view-epk">EPK</button>
+<button data-view="view-rider">Rider</button>
+</nav>
+
+<main>
+
+<section id="view-home" class="view">
+<div class="panel">
+<h2>Willkommen</h2>
+<p>Finde Opportunities, speichere EPK und Rider.</p>
+</div>
+</section>
+
+<section id="view-opportunities" class="view">
+<div class="panel">
+<input id="q" placeholder="Suche">
+<select id="region-filter"><option value="">Alle Regionen</option></select>
+<select id="category-filter">
+<option value="">Alle Kategorien</option>
+<option value="prio1">Prio 1</option>
+<option value="prio2">Prio 2</option>
+<option value="jugend">Jugend</option>
+</select>
+<select id="genre-filter"><option value="">Alle Genres</option></select>
+<select id="status-filter"><option value="">Alle Statuswerte</option></select>
+<select id="sort">
+<option value="name">Name</option>
+<option value="deadline">Deadline</option>
+<option value="distance">Entfernung</option>
+</select>
+<button id="reset-filters">Zurücksetzen</button>
+</div>
+<div id="stats"></div>
+<div id="list"></div>
+</section>
+
+<section id="view-report" class="view">
+<div class="panel">
+<h2>Report</h2>
+<p>Hier kommt später der Report.</p>
+</div>
+</section>
+
+<section id="view-epk" class="view">
+<div class="panel">
+<h2>EPK</h2>
+<label for="epk-band">Band</label>
+<input id="epk-band">
+<label for="epk-city">Ort</label>
+<input id="epk-city">
+<label for="epk-genre">Genre</label>
+<input id="epk-genre">
+<label for="epk-members">Besetzung</label>
+<input id="epk-members">
+<label for="epk-bio">Über die Band</label>
+<textarea id="epk-bio" rows="4"></textarea>
+<label for="epk-links">Links</label>
+<textarea id="epk-links" rows="3"></textarea>
+<label for="epk-contact">Kontakt</label>
+<input id="epk-contact">
+<button id="save-epk">EPK speichern</button>
+<button id="copy-epk" class="secondary">EPK kopieren</button>
+<button id="export-epk" class="secondary">EPK exportieren</button>
+</div>
+</section>
+
+<section id="view-rider" class="view">
+<div class="panel">
+<h2>Rider</h2>
+<label for="rider-band">Band</label>
+<input id="rider-band">
+<label for="rider-chan">Kanäle</label>
+<input id="rider-chan">
+<label for="rider-back">Backline</label>
+<textarea id="rider-back" rows="4"></textarea>
+<label for="rider-power">Strom / Technik</label>
+<textarea id="rider-power" rows="3"></textarea>
+<label for="rider-time">Spielzeit / Aufbau</label>
+<input id="rider-time">
+<label for="rider-extra">Sonstiges</label>
+<textarea id="rider-extra" rows="3"></textarea>
+<button id="save-rider">Rider speichern</button>
+<button id="copy-rider" class="secondary">Rider kopieren</button>
+<button id="export-rider" class="secondary">Rider exportieren</button>
+</div>
+</section>
+
+</main>
+<section id="epk">
+<h2>EPK</h2>
+<p>Elektronische Pressemappe für Bookings.</p>
+<form id="epk-form">
+<input id="epk-band" placeholder="Bandname">
+<input id="epk-genre" placeholder="Genre">
+<input id="epk-link" placeholder="Link">
+<button type="button" id="epk-save">Speichern</button>
+</form>
+</section>
+<script>
+const DATA=[
+{"name":"Hohenkammer Openair 2027","place":"Hohenkammer","cat":"prio1","region":"Freising","dist":15,"genres":"Rock, Pop","status":"Offen","deadline":"Keine Frist","contact":"info@hohenkammer-openair.de"},
+{"name":"Kulturspektakel Gauting 2027","place":"Gauting","cat":"prio1","region":"Starnberg","dist":45,"genres":"Rock, Pop, Indie","status":"Offen","deadline":"08.01.2027","contact":"https://www.kulturspektakel.de/booking/band"},
+{"name":"jung & laut 2027","place":"Freising","cat":"jugend","region":"Freising","dist":0,"genres":"Rock, Indie, Punk","status":"Ausgewählt","deadline":"Nicht anwendbar","contact":"Stadtjugendpflege Freising"}
+];
+,
+{"name":"FünfSieben Festival 2027","place":"Karlsfeld","cat":"jugend","region":"Dachau","dist":35,"genres":"Rock, Indie, Punk","status":"Ausschreibung","deadline":"Ausschreibung abwarten","contact":"https://www.57festival.de/mitmachen/"},
+{"name":"Freiraum Dachau","place":"Dachau","cat":"jugend","region":"Dachau","dist":30,"genres":"Punk, Alternative, Indie","status":"Offen","deadline":"Keine Frist","contact":"info@freiraum-dachau.de"},
+{"name":"Jugendzentrum Ost Dachau","place":"Dachau","cat":"jugend","region":"Dachau","dist":30,"genres":"Rock, Alternative, Hip-Hop","status":"Offen","deadline":"Keine Frist","contact":"https://www.dachau.de/adressen/jugendzentrum-ost/"},
+{"name":"Jugendrat Bandcontest","place":"Dachau","cat":"jugend","region":"Dachau","dist":30,"genres":"Newcomer","status":"Erfragen","deadline":"Noch nicht veröffentlicht","contact":"https://kultuerchen.com/"},
+{"name":"D.O.A Battle of the Bands 2027","place":"Siegenburg","cat":"prio2","region":"Niederbayern","dist":80,"genres":"Rock, Metal","status":"Offen","deadline":"Mitte Januar 2027","contact":"info@doibochopenair.de"},
+{"name":"Local Heroes Bayern 2027","place":"Bayernweit","cat":"prio2","region":"Bayernweit","dist":0,"genres":"Genreoffen","status":"Offen","deadline":"26.12.2026","contact":"https://www.infranken.de/lk/gem/badkissingen/local-heroes-sucht-bayerns-musikacts-2027-art-6415446"},
+{"name":"Open See Contest 2027","place":"Konstanz","cat":"prio2","region":"Baden-Württemberg","dist":300,"genres":"Genreoffen","status":"Offen","deadline":"10.01.2027","contact":"Bitte über offiziellen Kanal anfragen"},
+{"name":"Wacken Metal Battle Österreich 2027","place":"Wien","cat":"prio2","region":"Österreich","dist":400,"genres":"Metal","status":"Offen","deadline":"07.01.2027","contact":"https://www.metal-battle.com/austria/"},
+{"name":"Metalheadz Open Air 2027","place":"Bayern","cat":"prio2","region":"Bayernweit","dist":0,"genres":"Rock, Metal","status":"Anfrage möglich","deadline":"Keine Frist","contact":"animal@bavarian-metalheadz.de"},
+{"name":"KUFSTEIN unlimited 2027","place":"Kufstein","cat":"prio2","region":"Tirol","dist":120,"genres":"Rock, Pop, Indie","status":"Offen","deadline":"15.12.2026","contact":"https://www.kufsteinunlimited.at/de/die-stadt-ist-die-buehne-band-bewerbungen.html"},
+{"name":"Forest Metal Festival 2027","place":"Bad Wörishofen","cat":"prio2","region":"Schwaben","dist":110,"genres":"Metal, Rock, Hard Rock","status":"Bewerbung möglich","deadline":"Keine Frist","contact":"https://metal-fest.de/bands_festivalbewerbung/"}
+];
+const list=document.getElementById('list');
+const stats=document.getElementById('stats');
+const q=document.getElementById('q');
+const regionFilter=document.getElementById('region-filter');
+const categoryFilter=document.getElementById('category-filter');
+const genreFilter=document.getElementById('genre-filter');
+const statusFilter=document.getElementById('status-filter');
+const sortSelect=document.getElementById('sort');
+const resetFilters=document.getElementById('reset-filters');
+
+function esc(s){
+return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function card(d){
+return '<article class="card">'
++'<h3>'+esc(d.name)+'</h3>'
++'<div class="meta">'+esc(d.place)+'</div>'
++'<div class="meta">'+esc(d.genres)+'</div>'
++'<div class="meta">'+esc(d.status)+'</div>'
++'<div class="meta">'+esc(d.deadline)+'</div>'
++'<div class="meta">'+esc(d.contact)+'</div>'
++'<div class="tags"><span class="tag">'+esc(d.cat)+'</span><span class="tag">'+esc(d.region)+'</span></div>'
++'</article>';
+}
+function render(){
+const term=(q.value||'').toLowerCase().trim();
+const region=regionFilter.value;
+const category=categoryFilter.value;
+const genre=genreFilter.value;
+const status=statusFilter.value;
+const sort=sortSelect.value;
+
+let rows=DATA.filter(d=>{
+const text=[d.name,d.place,d.genres,d.status,d.deadline,d.contact,d.region].join(' ').toLowerCase();
+const okQ=!term||text.includes(term);
+const okRegion=!region||d.region===region;
+const okCategory=!category||d.cat===category;
+const okGenre=!genre||d.genres.toLowerCase().includes(genre);
+const okStatus=!status||d.status===status;
+return okQ&&okRegion&&okCategory&&okGenre&&okStatus;
+});
+
+if(sort==='name'){
+rows.sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'de'));
+}else if(sort==='deadline'){
+rows.sort((a,b)=>String(a.deadline||'').localeCompare(String(b.deadline||''),'de'));
+}else if(sort==='distance'){
+rows.sort((a,b)=>Number(a.dist||9999)-Number(b.dist||9999));
+}
+
+list.innerHTML=rows.length?rows.map(card).join(''):'<div class="empty">Keine passenden Opportunities gefunden.</div>';
+stats.textContent=rows.length+' von '+DATA.length+' Opportunities';
+}
+q.addEventListener('input',render);
+regionFilter.addEventListener('change',render);
+categoryFilter.addEventListener('change',render);
+genreFilter.addEventListener('input',render);
+statusFilter.addEventListener('change',render);
+sortSelect.addEventListener('change',render);
+resetFilters.addEventListener('click',()=>{
+q.value='';
+regionFilter.value='';
+categoryFilter.value='';
+genreFilter.value='';
+statusFilter.value='';
+sortSelect.value='name';
+render();
+});
+render();
+</script>
+</body>
+</html>
