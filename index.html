@@ -20,8 +20,9 @@ input#q{flex:1;min-width:0;background:rgba(255,255,255,.09);border:2px solid var
 select{flex:1;background:rgba(255,255,255,.08);border:2px solid var(--purple);color:var(--txt);border-radius:14px;padding:12px;font:inherit;font-size:16px;font-weight:600}
 .stats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.chip{background:#111113;border:2px solid var(--line);border-radius:4px;padding:9px 12px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);cursor:pointer;user-select:none;touch-action:manipulation}
 .chip.active{background:var(--red);border-color:var(--red);color:#fff}
-.card{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px;overflow:hidden;transition:.25s}
-.card:before{content:'';position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,46,99,.12),transparent 45%,rgba(124,92,255,.12));pointer-events:none}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--red);border-radius:4px;padding:16px;margin-bottom:12px;overflow:hidden;transition:.15s}
+.card:active{transform:translateY(1px)}
+.card:before{content:'';position:absolute;top:0;right:0;width:70px;height:70px;background:linear-gradient(135deg,transparent 50%,rgba(225,6,0,.22) 50%);pointer-events:none}
 .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;position:relative}
 h2{margin:0 0 4px;font-size:18px;font-weight:800;line-height:1.25}.date{color:var(--mut);font-size:13px}
 .badge{font-size:10px;font-weight:900;letter-spacing:.08em;padding:6px 11px;border-radius:999px;white-space:nowrap}
