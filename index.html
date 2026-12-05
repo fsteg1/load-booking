@@ -501,26 +501,39 @@ list.appendChild(card);
     return String(value || '').toLowerCase();
   }
 
-  function applyFilters() {
+  function applyAdvancedFilters() {
     const region = normalizeText(regionFilter.value);
     const category = normalizeText(categoryFilter.value);
     const genre = normalizeText(genreFilter.value);
     const status = normalizeText(statusFilter.value);
 
-    document.querySelectorAll('.event-card').forEach(card => {
-      const text = normalizeText(card.textContent);
+    const rows = DATA.filter(item => {
+      const text = [
+        item.region,
+        item.cat,
+        item.genres,
+        item.status,
+        item.name,
+        item.type,
+        item.place,
+        item.note
+      ].map(normalizeText).join(' ');
 
       const regionOk = !region || text.includes(region);
       const categoryOk = !category || text.includes(category);
       const genreOk = !genre || text.includes(genre);
       const statusOk = !status || text.includes(status);
 
-      card.style.display = regionOk && categoryOk && genreOk && statusOk ? '' : 'none';
+      return regionOk && categoryOk && genreOk && statusOk;
     });
+
+    document.getElementById('list').innerHTML = rows.length
+      ? rows.map(card).join('')
+      : '<div class="empty">Keine Treffer für die aktuellen Filter.</div>';
   }
 
   [regionFilter, categoryFilter, genreFilter, statusFilter].forEach(filter => {
-    filter.addEventListener('change', applyFilters);
+    filter.addEventListener('change', applyAdvancedFilters);
   });
 
   resetFilters.addEventListener('click', () => {
@@ -528,7 +541,7 @@ list.appendChild(card);
     categoryFilter.value = '';
     genreFilter.value = '';
     statusFilter.value = '';
-    applyFilters();
+    applyAdvancedFilters();
   });
 </script>
 </body></html>
