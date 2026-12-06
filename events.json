@@ -24,6 +24,30 @@
       "terms": "Online-Bewerbung bis 15. Dezember 2026; mindestens 2–3 Songs erforderlich.",
       "note": "Sehr dringende Frist. Für Rock, Alternative und Indie passend; reine Metal-Acts weniger explizit angesprochen.",
       "confidence": "verified"
+    },
+    {
+  "id": "bayreuther-buergerfest-2027",
+  "source": "official",
+  "source_url": "https://www.bayreuth.de/buergerfest-2027-jetzt-bewerben-und-mitgestalten/",
+  "last_checked": "2026-12-06",
+  "status": "Offen / Anfrage",
+  "cat": "prio2",
+  "name": "Bayreuther Bürgerfest 2027",
+  "event_date": "2027-07-02",
+  "event_end": "2027-07-04",
+  "deadline": "2027-03-01",
+  "type": "Stadtfest",
+  "genres": [],
+  "place": "Bayreuth, Bayern, Deutschland",
+  "venue": "Konkrete Bühne nicht angegeben",
+  "dist": null,
+  "region": "Oberfranken / Bayern",
+  "apply": "Online-Bewerbung für Bands und Live-Acts über die Bürgerfest-Website",
+  "apply_url": "https://www.bayreuther-buergerfest.de/",
+  "contact_email": "",
+  "terms": "Bewerbung für Bands und Live-Acts bis 1. März 2027. Teilnahmebedingungen und Formulare stehen auf der Bürgerfest-Website.",
+  "note": "Vor der Bewerbung Gage, Spielzeit und vorhandene Technik klären. Entfernung ab Freising noch nicht geprüft.",
+  "confidence": "verified"
     }
   ]
 }
