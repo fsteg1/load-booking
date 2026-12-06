@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "updated": "2026-12-06",
+  "events": [
+    {
+      "id": "kufstein-unlimited-2027",
+      "source": "official",
+      "source_url": "https://www.kufsteinunlimited.at/de/die-stadt-ist-die-buehne-band-bewerbungen.html",
+      "last_checked": "2026-12-06",
+      "status": "needs_review",
+      "cat": "prio2",
+      "name": "KUFSTEIN unlimited 2027",
+      "event_date": "2027-06-11",
+      "event_end": "2027-06-12",
+      "deadline": "2026-12-15",
+      "genres": ["Rock", "Pop", "Indie", "Blues", "Funk", "Soul", "Jazz", "Reggae"],
+      "place": "Kufstein, Tirol, Österreich",
+      "venue": "Festivalgelände Kufstein",
+      "dist": 120,
+      "region": "Tirol / Österreich",
+      "apply": "Online-Formular; E-Mail-Bewerbungen werden nicht berücksichtigt",
+      "apply_url": "https://www.kufsteinunlimited.at/de/die-stadt-ist-die-buehne-band-bewerbungen.html",
+      "contact_email": "",
+      "terms": "Online-Bewerbung bis 15. Dezember 2026; mindestens 2–3 Songs erforderlich.",
+      "note": "Sehr dringende Frist. Für Rock, Alternative und Indie passend; reine Metal-Acts weniger explizit angesprochen.",
+      "confidence": "verified"
+    }
+  ]
+}
