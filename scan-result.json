@@ -1,0 +1,45 @@
+{
+  "scanned_at": "2026-12-06T17:05:57.687Z",
+  "source_url": "https://www.kufsteinunlimited.at/de/die-stadt-ist-die-buehne-band-bewerbungen.html",
+  "status": "needs_review",
+  "category": "prio2",
+  "score": 85,
+  "threshold": 50,
+  "reasons": [
+    "Offizielle Domain erkannt: www.kufsteinunlimited.at",
+    "Starke Bewerbungssignale: Bandbewerbung, Bewerbungsformular, Bewerbungsfrist, Booking",
+    "Weitere relevante Keywords: 8 Treffer",
+    "Regionale Treffer: Tirol, Kufstein, Österreich",
+    "Genre-Treffer: Rock, Indie",
+    "Formular, Anmeldung oder Upload erkannt",
+    "Frist oder Deadline erkannt",
+    "Rahmenbedingungen oder Technik erwähnt",
+    "Jugend- oder Nachwuchsbezug erkannt",
+    "Negativ-Signale: Tickets, Ticketshop"
+  ],
+  "matched_keywords": {
+    "positive": [
+      "Bandbewerbung",
+      "Bandbewerbungen",
+      "Bewerbt euch",
+      "Bewerbungsformular",
+      "Bewerbungsfrist",
+      "Booking",
+      "Anmeldung",
+      "Frist"
+    ],
+    "negative": [
+      "Tickets",
+      "Ticketshop"
+    ],
+    "regions": [
+      "Tirol",
+      "Kufstein",
+      "Österreich"
+    ],
+    "genres": [
+      "Rock",
+      "Indie"
+    ]
+  }
+}
