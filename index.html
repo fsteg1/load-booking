@@ -310,7 +310,7 @@ loadEventsJson().then(() => {
   render('all');
 });
 function render(view){if(view)currentView=view;const q='',s='deadline';
-let rows=DATA.filter(x=>(currentView==='all'||x.cat===currentView)&&JSON.stringify(x).toLowerCase().includes(q));
+let rows=DATA.filter(x=>x.cat===currentView&&JSON.stringify(x).toLowerCase().includes(q));
 rows.sort((a,b)=>s==='name'?a.name.localeCompare(b.name,'de'):s==='cat'?(a.cat.localeCompare(b.cat)||a.name.localeCompare(b.name,'de')):s==='dist'?(a.dist-b.dist||a.name.localeCompare(b.name,'de')):a.deadline.localeCompare(b.deadline,'de'));
 document.getElementById('list').innerHTML=rows.length?rows.map(card).join(''):'<div class="empty">Keine Treffer für die aktuellen Filter.</div>';
 const c=k=>rows.filter(x=>x.cat===k).length;document.getElementById('stats').innerHTML=`<span class="chip ${currentView==='all'?'active':''}" data-view="all">Alle: ${DATA.length}</span><span class="chip ${currentView==='prio1'?'active':''}" data-view="prio1">Prio 1: ${c('prio1')}</span><span class="chip ${currentView==='jugend'?'active':''}" data-view="jugend">Jugendzentren: ${c('jugend')}</span><span class="chip ${currentView==='prio2'?'active':''}" data-view="prio2">Prio 2: ${c('prio2')}</span><span class="chip ${currentView==='prio3'?'active':''}" data-view="prio3">Prio 3: ${c('prio3')}</span>`}
