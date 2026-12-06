@@ -264,8 +264,6 @@ function buildContact(event) {
 loadEventsJson().then(() => {
   render('all');
 });
-
-function render(view){
 function render(view){if(view)currentView=view;const q='',s='deadline';
 let rows=DATA.filter(x=>(currentView==='all'||x.cat===currentView)&&JSON.stringify(x).toLowerCase().includes(q));
 rows.sort((a,b)=>s==='name'?a.name.localeCompare(b.name,'de'):s==='cat'?(a.cat.localeCompare(b.cat)||a.name.localeCompare(b.name,'de')):s==='dist'?(a.dist-b.dist||a.name.localeCompare(b.name,'de')):a.deadline.localeCompare(b.deadline,'de'));
