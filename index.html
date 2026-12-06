@@ -241,6 +241,31 @@ const link=linkOf(x);const mail=mailOf(x);
 const badge=x.cat==='jugend'?'JUGENDZENTREN':x.cat==='prio1'?'PRIO 1':x.cat==='prio2'?'PRIO 2':'PRIO 3';
 return `<div class="card"><div class="top"><div><h2>${x.name}</h2><div class="date">${x.date}</div></div><span class="badge b-${x.cat}">${badge}</span></div>
 <div class="grid"><div><div class="k">Ort / Venue</div><div class="v">${placeLink(x)}<br>${x.venue}</div></div><div><div class="k">Art & Genre</div><div class="v">${x.type}<br>${x.genres}</div></div><div><div class="k">Status</div><div class="v ${cls(x.status)}">${x.status}</div></div><div><div class="k">Frist</div><div class="v dead ${urgent?'soon':''}">${x.deadline}</div></div><div><div class="k">Entfernung</div><div class="v dist">ca. ${x.dist} km ab Freising</div></div><div><div class="k">Bewerbung</div><div class="v">${x.apply}</div></div><div><div class="k">Kontakt</div><div class="v">${link?`<a href="${link}" target="_blank" rel="noopener">Offizielle Seite / Formular öffnen</a>`:''}${mail?`<br><a href="mailto:${mail}">${mail}</a>`:''}${!link&&!mail?x.contact:''}</div></div></div><div class="k"style="margin-top:11px">Rahmenbedingungen</div><div class="v">${x.terms}</div><div class="note"><b>Booking-Note:</b> ${x.note}</div></div>`}
+async function loadEventsJson() {
+  // Loader-Code
+}
+
+function normalizeValue(value) {
+  // ...
+}
+
+function formatDate(start, end) {
+  // ...
+}
+
+function formatDeadline(deadline) {
+  // ...
+}
+
+function buildContact(event) {
+  // ...
+}
+
+loadEventsJson().then(() => {
+  render('all');
+});
+
+function render(view){
 function render(view){if(view)currentView=view;const q='',s='deadline';
 let rows=DATA.filter(x=>(currentView==='all'||x.cat===currentView)&&JSON.stringify(x).toLowerCase().includes(q));
 rows.sort((a,b)=>s==='name'?a.name.localeCompare(b.name,'de'):s==='cat'?(a.cat.localeCompare(b.cat)||a.name.localeCompare(b.name,'de')):s==='dist'?(a.dist-b.dist||a.name.localeCompare(b.name,'de')):a.deadline.localeCompare(b.deadline,'de'));
