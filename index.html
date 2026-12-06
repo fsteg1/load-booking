@@ -242,23 +242,69 @@ const badge=x.cat==='jugend'?'JUGENDZENTREN':x.cat==='prio1'?'PRIO 1':x.cat==='p
 return `<div class="card"><div class="top"><div><h2>${x.name}</h2><div class="date">${x.date}</div></div><span class="badge b-${x.cat}">${badge}</span></div>
 <div class="grid"><div><div class="k">Ort / Venue</div><div class="v">${placeLink(x)}<br>${x.venue}</div></div><div><div class="k">Art & Genre</div><div class="v">${x.type}<br>${x.genres}</div></div><div><div class="k">Status</div><div class="v ${cls(x.status)}">${x.status}</div></div><div><div class="k">Frist</div><div class="v dead ${urgent?'soon':''}">${x.deadline}</div></div><div><div class="k">Entfernung</div><div class="v dist">ca. ${x.dist} km ab Freising</div></div><div><div class="k">Bewerbung</div><div class="v">${x.apply}</div></div><div><div class="k">Kontakt</div><div class="v">${link?`<a href="${link}" target="_blank" rel="noopener">Offizielle Seite / Formular öffnen</a>`:''}${mail?`<br><a href="mailto:${mail}">${mail}</a>`:''}${!link&&!mail?x.contact:''}</div></div></div><div class="k"style="margin-top:11px">Rahmenbedingungen</div><div class="v">${x.terms}</div><div class="note"><b>Booking-Note:</b> ${x.note}</div></div>`}
 async function loadEventsJson() {
-  // Loader-Code
+  try {
+    const res = await fetch('events.json');
+    if (!res.ok) return;
+    const json = await res.json();
+    if (!json || !Array.isArray(json.events)) return;
+
+    const existing = new Set(DATA.map(x => x.id).filter(Boolean));
+
+    json.events.forEach(ev => {
+      if (!ev || !ev.name) return;
+      if (ev.id && existing.has(ev.id)) return;
+
+      DATA.push({
+        id: ev.id || '',
+        cat: ev.cat || 'prio3',
+        name: ev.name || '',
+        date: formatDate(ev.event_date, ev.event_end),
+        place: ev.place || '',
+        venue: ev.venue || '',
+        type: ev.type || '',
+        genres: Array.isArray(ev.genres) ? ev.genres.join(', ') : (ev.genres || ''),
+        status: ev.status === 'needs_review' ? 'Offen / Anfrage' : (ev.status || ''),
+        deadline: formatDeadline(ev.deadline),
+        dist: Number(ev.dist) || 0,
+        region: ev.region || '',
+        apply: ev.apply || '',
+        terms: ev.terms || '',
+        contact: ev.contact || '',
+        note: ev.note || '',
+        source_url: ev.source_url || '',
+        apply_url: ev.apply_url || '',
+        contact_email: ev.contact_email || ''
+      });
+
+      if (ev.id) existing.add(ev.id);
+    });
+  } catch (err) {
+    console.error('events.json konnte nicht geladen werden:', err);
+  }
 }
 
 function normalizeValue(value) {
-  // ...
+  if (value === null || value === undefined) return '';
+  return String(value).trim();
 }
 
 function formatDate(start, end) {
-  // ...
+  const s = normalizeValue(start);
+  const e = normalizeValue(end);
+  if (!s) return '';
+  if (!e || s === e) return s;
+  return s + ' – ' + e;
 }
 
 function formatDeadline(deadline) {
-  // ...
+  return normalizeValue(deadline);
 }
 
 function buildContact(event) {
-  // ...
+  const mail = normalizeValue(event.contact_email);
+  const link = normalizeValue(event.apply_url || event.source_url);
+  if (mail && link) return mail + ' | ' + link;
+  return mail || link || '';
 }
 
 loadEventsJson().then(() => {
