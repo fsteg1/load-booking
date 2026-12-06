@@ -401,4 +401,14 @@ render=function(v){
   if(!currentView||currentView==='all')currentView='prio1';
   return _render(currentView);
 };
+  document.addEventListener('click',function(e){
+  const t=e.target.closest('.tab');
+  if(t&&t.dataset.view&&t.dataset.view!=='opps'){
+    currentView=t.dataset.view;
+    document.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('active',b.dataset.view===currentView)});
+    document.querySelectorAll('.view').forEach(function(v){v.style.display='none'});
+    document.getElementById('view-opps').style.display='block';
+    render();
+  }
+},true);
 </body></html>
