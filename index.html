@@ -235,6 +235,10 @@ function buildReport(){
   const today=new Date().toLocaleDateString('de-DE');
   return REPORT.replace('03.12.2026', today);
 }
+function buildReport(){
+  const today=new Date().toLocaleDateString('de-DE');
+  return REPORT.replace('03.12.2026', today);
+}
 function cls(s){s=s.toLowerCase();if(s.includes('offen')&&!s.includes('keine'))return 'open';if(s.includes('tba')||s.includes('termin'))return 'tba';return ''}
 function linkOf(x){return (x.contact.match(/https?:\/\/[^ |]+/)||[])[0]||''}
 function mailOf(x){return (x.contact.match(/[\w.+-]+@[\w.-]+/)||[])[0]||''}
