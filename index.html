@@ -334,7 +334,7 @@ document.getElementById('openApps').innerHTML=open.map(x=>`<div class="cal"><div
 const regions={};DATA.forEach(x=>{(regions[x.region]=regions[x.region]||[]).push(x)});
 document.getElementById('regions').innerHTML=Object.entries(regions).map(([r,xs])=>`<div class="section"><h3>${r}</h3>${xs.map(x=>`<div class="cal"><div class="day">${x.dist} km</div><div class="info"><b>${x.name}</b><br>${placeLink(x)} · ${x.date}</div></div>`).join('')}</div>`).join('');
 document.getElementById('contacts').innerHTML=DATA.map(x=>{const mail=mailOf(x);const link=linkOf(x);return `<div class="cal"><div class="day">${x.cat==='jugend'?'JUZ':x.cat==='prio1'?'P1':'P2'}</div><div class="info"><b>${x.name}</b><br>${placeLink(x)}<br><spanclass="status ${cls(x.status)}">${x.status}</span><br>${mail?`<a href="mailto:${mail}">${mail}</a><br>`:''}${link?`<a href="${link}" target="_blank" rel="noopener">Link</a>`:''}</div></div>`}).join('');
-loadEpk();loadRider();render('all');
+loadEpk();loadRider();render('prio1');
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
 <section id="opportunities">
