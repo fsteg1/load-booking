@@ -219,7 +219,10 @@ nav .ico{font-size:20px}
 </div>
 <div id="list"></div>
 </div>
-<div id="view-report" class="view" style="display:none"><div class="report" id="report"></div></div>
+<div id="view-report" class="view" style="display:none">
+  <button type="button" class="btn" onclick="document.getElementById('report').textContent=buildReport()">Report aktualisieren</button>
+  <div class="report" id="report"></div>
+</div>
 </div>
 <nav>
 <button type="button" class="navbtn" data-view="contacts"><span class="ico">📞</span>Kontakte</button>
