@@ -24,6 +24,29 @@
       "terms": "Online-Bewerbung bis 15. Dezember 2026; mindestens 2–3 Songs erforderlich.",
       "note": "Sehr dringende Frist. Für Rock, Alternative und Indie passend; reine Metal-Acts weniger explizit angesprochen.",
       "confidence": "verified"
+    },
+    {
+  "id": "test-event-2027",
+  "source": "manual",
+  "source_url": "",
+  "last_checked": "2026-12-06",
+  "status": "needs_review",
+  "cat": "prio3",
+  "name": "Test-Event 2027",
+  "event_date": "2027-03-20",
+  "event_end": "2027-03-20",
+  "deadline": "2027-01-15",
+  "genres": ["Rock", "Indie"],
+  "place": "München, Bayern, Deutschland",
+  "venue": "Test-Location",
+  "dist": 40,
+  "region": "Bayern / Deutschland",
+  "apply": "Test-Bewerbung",
+  "apply_url": "",
+  "contact_email": "",
+  "terms": "Test-Rahmenbedingungen.",
+  "note": "Test-Booking-Note.",
+  "confidence": "unverified"
     }
   ]
 }
