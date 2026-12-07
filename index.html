@@ -307,7 +307,11 @@ function card(x){
       if (ev.id) existing.add(ev.id);
     });
     alert('Events geladen: ' + DATA.length);
-render('prio1');
+try {
+  render('prio1');
+} catch (e) {
+  alert('Render-Fehler: ' + e.message);
+}
 } catch (err) {
     console.error('events.json konnte nicht geladen werden:', err);
   }
