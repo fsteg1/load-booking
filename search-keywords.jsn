@@ -1,0 +1,62 @@
+{
+  "weekly_search": {
+    "scope": "bayernweit",
+    "regions": {
+      "prio1": [
+        "Freising",
+        "München",
+        "Dachau",
+        "Fürstenfeldbruck",
+        "Starnberg",
+        "Gauting",
+        "Landshut",
+        "Ebersberg",
+        "Erding"
+      ],
+      "prio2": [
+        "Bayern"
+      ],
+      "prio3": [
+        "Deutschland",
+        "Österreich",
+        "Schweiz"
+      ],
+      "jugend": [
+        "Jugendzentrum",
+        "Jugendkultur",
+        "Jugendtreff"
+      ]
+    },
+    "keywords": [
+      "Bandbewerbung",
+      "Band Bewerbung",
+      "Bands gesucht",
+      "Musiker gesucht",
+      "Bandcontest",
+      "Bandwettbewerb",
+      "Open Call Band",
+      "Open Call Musiker",
+      "Live-Act Bewerbung",
+      "Auftritt Bewerbung",
+      "Festival Bandbewerbung",
+      "Stadtfest Band Bewerbung",
+      "Jugendzentrum Band Auftritt",
+      "Kulturzentrum Band Bewerbung",
+      "Booking Band"
+    ],
+    "genres": [
+      "Rock",
+      "Alternative",
+      "Punk",
+      "Metal",
+      "Indie",
+      "Coverband"
+    ],
+    "exclude": [
+      "CD-Verkauf",
+      "Songwettbewerb ohne Live-Bühne",
+      "Studio ohne Auftritt",
+      "Förderprogramm ohne Auftritt"
+    ]
+  }
+}
