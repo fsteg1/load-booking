@@ -271,7 +271,7 @@ function card(x){
 }
   async function loadEventsJson() {
   try {
-    const res = await fetch('events.json');
+    const res = await fetch('events.json?v=' + Date.now());
     if (!res.ok) return;
     const json = await res.json();
     if (!json || !Array.isArray(json.events)) return;
