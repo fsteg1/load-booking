@@ -309,7 +309,9 @@ function card(x){
     alert('Events geladen: ' + DATA.length);
 try {
   render('prio1');
-  alert('Render fertig. Karten in Prio 1: ' + DATA.filter(x => x.cat === 'prio1').length);
+  const l = document.getElementById('list');
+  const s = document.getElementById('stats');
+  alert('list: ' + (l ? l.innerHTML.length : 'FEHLT') + ' | stats: ' + (s ? s.innerHTML.length : 'FEHLT') + ' | list sichtbar: ' + (l ? l.offsetHeight : '-'));
 } catch (e) {
   alert('Render-Fehler: ' + e.message);
 }
