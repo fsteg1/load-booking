@@ -370,48 +370,4 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
   <h2>Opportunities</h2>
   <ul id="opportunities-list"></ul>
 </section>
-<script>fetch("opportunities.json")
-  .then(response => {
-    if (!response.ok) {
-      throw new Error("Datei nicht gefunden: " + response.status);
-    }
-    return response.json();
-  })
-  .then(data => {
-    const list = document.getElementById("opportunities-list");
-    if (!list) {
-      document.body.insertAdjacentHTML(
-        "beforeend",
-        "<p>Fehler: opportunities-list nicht gefunden.</p>"
-      );
-      return;
-    }
-    data.events.forEach(ev => {
-    const card = document.createElement("div");
-card.className = "event-card";
-
-const deadlineText = ev.deadline ? `Deadline: ${ev.deadline}` : "Keine Frist angegeben";
-const deadlineClass = ev.deadline ? "event-deadline has-deadline" : "event-deadline no-deadline";
-
-card.innerHTML = `<div class="${deadlineClass}">${deadlineText}</div>
-  <div class="event-body">
-    <h3 class="event-title">${ev.title}</h3>
-    <p class="event-meta">${ev.date} · ${ev.location}</p>
-    <p class="event-meta">${ev.genre} · ${ev.status}</p>
-    <p class="event-notes">${ev.notes}</p>
-    <a class="event-source" href="${ev.source}" target="_blank" rel="noopener">Quelle öffnen</a>
-  </div>
-`;
-
-list.appendChild(card);
-    });
-  })
-  .catch(err => {
-    document.body.insertAdjacentHTML(
-      "beforeend",
-      "<p>Fehler: " + err.message + "</p>"
-    );
-  });
-  document.body.insertAdjacentHTML('beforeend', `<div style="position:fixed;bottom:0;left:0;right:0;background:#000;color:#fff;padding:10px;z-index:9999;font-size:12px">${DATA.filter(x=>x.name.includes('KUFSTEIN')).map(x=>`ID: ${x.id||'keine ID'} · Quelle: ${x.source||'unbekannt'}`).join(' | ')}</div>`);
-</script>
 </body></html>
