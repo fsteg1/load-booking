@@ -307,6 +307,17 @@ function card(x){
       if (ev.id) existing.add(ev.id);
     });
     alert('Events geladen: ' + DATA.length);
+        alert('Events geladen: ' + DATA.length);
+    DATA.forEach(x => {
+      if (!Array.isArray(x.genres)) {
+        x.genres = x.genres ? String(x.genres).split(',').map(s => s.trim()) : [];
+      }
+    });
+    try {
+      render('prio1');
+    } catch (e) {
+      alert('Render-Fehler: ' + e.message);
+  }
 try {
   render('prio1');
   const l = document.getElementById('list');
