@@ -290,7 +290,7 @@ function card(x){
         place: ev.place || '',
         venue: ev.venue || '',
         type: ev.type || '',
-        genres: Array.isArray(ev.genres) ? ev.genres.join(', ') : (ev.genres || ''),
+        genres: Array.isArray(ev.genres) ? ev.genres : (ev.genres ? [ev.genres] : []),
         status: ev.status === 'needs_review' ? 'Offen / Anfrage' : (ev.status || ''),
         deadline: formatDeadline(ev.deadline),
         dist: Number(ev.dist) || 0,
