@@ -306,7 +306,7 @@ function card(x){
 
       if (ev.id) existing.add(ev.id);
     });
-    console.log('Events geladen:', DATA.length);
+    alert('Events geladen: ' + DATA.length);
   } catch (err) {
     console.error('events.json konnte nicht geladen werden:', err);
   }
