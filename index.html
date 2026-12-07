@@ -309,6 +309,7 @@ function card(x){
     alert('Events geladen: ' + DATA.length);
 try {
   render('prio1');
+  alert('Render fertig. Karten in Prio 1: ' + DATA.filter(x => x.cat === 'prio1').length);
 } catch (e) {
   alert('Render-Fehler: ' + e.message);
 }
