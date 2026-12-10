@@ -134,7 +134,7 @@ def main():
     sources = load_json(SOURCES_FILE, [])
     data = load_json(DATA_FILE, {"updated": None, "events": []})
     events = data.get("events", [])
-        events = [e for e in events if "#" not in (e.get("source") or "")]
+    events = [e for e in events if "#" not in (e.get("source") or "")]
 
     by_source = {e.get("source"): e for e in events if e.get("source")}
 
