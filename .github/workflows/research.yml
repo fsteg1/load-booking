@@ -1,9 +1,9 @@
 name: Research
 
 on:
-  workflow_dispatch:
   schedule:
     - cron: "0 6 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -13,21 +13,24 @@ jobs:
   research:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python research.py
-      - run: python promote.py
-      - name: Notify about new finds
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          NEW=$(git diff -U0 research-results.json | grep '^+.*"source"' | sed 's/^+ *//' || true)
-          if [ -n "$NEW" ]; then
-            gh issue create --title "Neue Funde $(date +%F)" --body "$NEW" --assignee fsteg1
-          fi
-            - name: Save results
+
+      - name: Install
+        run: pip install requests beautifulsoup4
+
+      - name: Run research
+        run: python research.py
+
+      - name: Run promote
+        run: python promote.py
+
+      - name: Save results
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
