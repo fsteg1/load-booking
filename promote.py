@@ -1,5 +1,6 @@
 import json
 import os
+import re
 from datetime import date
 
 RESEARCH_FILE = "research-results.json"
@@ -15,44 +16,86 @@ def load(path, default):
 
 def save(path, data):
     with open(path, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
+        json.dump(data, f, ensure_ascii=False, indent=1)
+
+
+def slug(name):
+    s = name.lower()
+    for a, b in {"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss"}.items():
+        s = s.replace(a, b)
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
 
 
 def convert(item):
     return {
-        "name": item["title"],
-        "region": item.get("region"),
+        "id": slug(item["title"]),
         "cat": f"prio{item.get('priority', 3)}",
+        "name": item["title"],
+        "status": "open",
+        "status_text": "Offen",
+        "date_text": "",
+        "event_date": None,
+        "event_end": None,
         "deadline": item.get("deadline"),
-        "link": item["source"],
-        "notes": item.get("notes", ""),
+        "deadline_text": "",
+        "type": "",
+        "genres": ["Rock", "Metal"],
+        "place": "",
+        "venue": "",
+        "dist": None,
+        "region": item.get("region", ""),
+        "apply": "Bandbewerbung über Website",
+        "apply_url": item["source"],
+        "contact_email": "",
+        "contact_name": "",
+        "terms": "",
+        "note": "Automatisch übernommen, bitte prüfen.",
+        "source_url": item["source"],
+        "last_checked": date.today().isoformat(),
+        "confidence": "unchecked",
     }
 
 
 def main():
     research = load(RESEARCH_FILE, {"events": []})
     events_data = load(EVENTS_FILE, [])
+    target = events_data["events"] if isinstance(events_data, dict) else events_data
 
-    if isinstance(events_data, dict):
-        target = events_data.setdefault("events", [])
-    else:
-        target = events_data
+    by_url = {}
+    ids = set()
+    for e in target:
+        ids.add(e.get("id"))
+        for key in ("source_url", "apply_url"):
+            if e.get(key):
+                by_url[e[key]] = e
 
-    known = {e.get("link") for e in target}
-    added = 0
+    added = updated = 0
+    today = date.today().isoformat()
     for item in research.get("events", []):
+        url = item["source"]
+        existing = by_url.get(url)
+        if existing:
+            if item.get("deadline") and existing.get("deadline") != item["deadline"]:
+                existing["deadline"] = item["deadline"]
+                updated += 1
+            existing["last_checked"] = today
+            continue
         if not item.get("approved"):
             continue
-        if item.get("deadline") and item["deadline"] < date.today().isoformat():
+        if item.get("deadline") and item["deadline"] < today:
             continue
-        if item["source"] in known:
-            continue
-        target.append(convert(item))
-        known.add(item["source"])
+        new = convert(item)
+        base, n = new["id"], 2
+        while new["id"] in ids:
+            new["id"] = f"{base}-{n}"
+            n += 1
+        ids.add(new["id"])
+        target.append(new)
+        by_url[url] = new
         added += 1
 
     save(EVENTS_FILE, events_data)
-    print(f"{added} Einträge übernommen")
+    print(f"{added} neu, {updated} Fristen aktualisiert")
 
 
 if __name__ == "__main__":
