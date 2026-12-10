@@ -21,14 +21,19 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install
-        run: pip install requests beautifulsoup4
-
       - name: Run research
         run: python research.py
 
       - name: Run promote
         run: python promote.py
+
+      - name: Create issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f new-findings.md ]; then
+            gh issue create --title "Neue Funde" --body-file new-findings.md --assignee fsteg1
+          fi
 
       - name: Save results
         run: |
