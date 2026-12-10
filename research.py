@@ -5,7 +5,7 @@ from urllib.request import urlopen, Request
 from urllib.parse import urljoin
 from html.parser import HTMLParser
 
-DATA_FILE = "events.json"
+DATA_FILE = "research-results.json"
 SOURCES_FILE = "sources.json"
 
 class LinkParser(HTMLParser):
