@@ -3,7 +3,7 @@ import os
 import re
 from datetime import datetime, timezone, date
 from urllib.request import urlopen, Request
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urldefrag
 from html.parser import HTMLParser
 
 DATA_FILE = "research-results.json"
@@ -26,7 +26,7 @@ class LinkParser(HTMLParser):
             return
         for name, value in attrs:
             if name.lower() == "href" and value:
-                self.links.append(urljoin(self.base_url, value))
+                                self.links.append(urldefrag(urljoin(self.base_url, value))[0])
 
 
 def load_json(path, default):
@@ -134,6 +134,7 @@ def main():
     sources = load_json(SOURCES_FILE, [])
     data = load_json(DATA_FILE, {"updated": None, "events": []})
     events = data.get("events", [])
+        events = [e for e in events if "#" not in (e.get("source") or "")]
 
     by_source = {e.get("source"): e for e in events if e.get("source")}
 
