@@ -147,10 +147,12 @@ def research_source(source):
 def main():
     sources = load_json(SOURCES_FILE, [])
     data = load_json(DATA_FILE, {"updated": None, "events": []})
-    events = data.get("events", [])
-    events = [e for e in events if not e.get("notes", "").startswith("Automatisch gefundener Link")]
+    old_events = data.get("events", [])
+    known = {e.get("source") for e in old_events if e.get("source")}
+    events = [e for e in old_events if not e.get("notes", "").startswith("Automatisch gefundener Link")]
 
     by_source = {e.get("source"): e for e in events if e.get("source")}
+    new_findings = []
 
     for source in sources:
         for result in research_source(source):
@@ -158,6 +160,8 @@ def main():
             if old is None:
                 events.append(result)
                 by_source[result["source"]] = result
+                if result["source"] not in known:
+                    new_findings.append(result)
             elif result["notes"].startswith("Bewerbungsseite"):
                 old["deadline"] = result["deadline"]
                 old["status"] = result["status"]
@@ -165,7 +169,18 @@ def main():
     data["updated"] = datetime.now(timezone.utc).date().isoformat()
     data["events"] = events
     save_json(DATA_FILE, data)
-    print(f"Saved {len(events)} events")
+    print(f"Saved {len(events)} events, {len(new_findings)} new")
+
+    if new_findings:
+        lines = ["Neue Funde. Bitte prüfen:", ""]
+        for item in new_findings:
+            frist = item["deadline"] or "unbekannt"
+            lines.append(f"- {item['title']} ({item['region']}), Frist: {frist}")
+            lines.append(f"  {item['source']}")
+        with open("new-findings.md", "w", encoding="utf-8") as file:
+            file.write("\n".join(lines) + "\n")
+    elif os.path.exists("new-findings.md"):
+        os.remove("new-findings.md")
 
 
 if __name__ == "__main__":
