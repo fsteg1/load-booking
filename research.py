@@ -3,7 +3,7 @@ import os
 import re
 from datetime import datetime, timezone, date
 from urllib.request import urlopen, Request
-from urllib.parse import urljoin, urldefrag
+from urllib.parse import urljoin, urldefrag, urlparse
 from html.parser import HTMLParser
 
 DATA_FILE = "research-results.json"
@@ -13,6 +13,12 @@ CORE_WORDS = [
     "bandbewerbung", "bandcontest", "bandwettbewerb", "bands gesucht",
     "bewerbungsfrist", "bewerbungsschluss", "anmeldefrist", "bewerbungsende",
 ]
+
+MONTHS = {
+    "januar": 1, "februar": 2, "märz": 3, "maerz": 3, "april": 4,
+    "mai": 5, "juni": 6, "juli": 7, "august": 8, "september": 9,
+    "oktober": 10, "november": 11, "dezember": 12,
+}
 
 
 class LinkParser(HTMLParser):
@@ -26,7 +32,7 @@ class LinkParser(HTMLParser):
             return
         for name, value in attrs:
             if name.lower() == "href" and value:
-                                self.links.append(urldefrag(urljoin(self.base_url, value))[0])
+                self.links.append(urldefrag(urljoin(self.base_url, value))[0])
 
 
 def load_json(path, default):
@@ -56,12 +62,15 @@ def page_text(html):
 def find_deadline(text):
     pattern = (
         r"(?:bewerbungs?(?:frist|schluss|ende)|anmeldefrist|anmeldeschluss)"
-        r"[^0-9]{0,40}(\d{1,2})\.\s?(\d{1,2})\.\s?(\d{4})"
+        r"[^0-9]{0,40}(\d{1,2})\.\s?(?:(\d{1,2})\.|([A-Za-zäöüÄÖÜ]+))\s?(\d{4})"
     )
     dates = []
-    for day, month, year in re.findall(pattern, text, re.IGNORECASE):
+    for day, num_month, name_month, year in re.findall(pattern, text, re.IGNORECASE):
+        month = int(num_month) if num_month else MONTHS.get(name_month.lower())
+        if not month:
+            continue
         try:
-            dates.append(date(int(year), int(month), int(day)))
+            dates.append(date(int(year), month, int(day)))
         except ValueError:
             continue
     if not dates:
@@ -79,9 +88,14 @@ def status_for(deadline):
 def is_relevant(link):
     text = link.lower()
     return any(word in text for word in [
-        "bandcontest", "bandwettbewerb", "open-call", "opencall",
-        "bewerbung", "festival", "metal", "rock",
+        "bandbewerbung", "bandcontest", "bandwettbewerb",
+        "open-call", "opencall",
     ])
+
+
+def same_site(link, base):
+    host = lambda u: urlparse(u).netloc.lower().replace("www.", "")
+    return host(link) == host(base)
 
 
 def research_source(source):
@@ -114,7 +128,7 @@ def research_source(source):
     parser = LinkParser(source["url"])
     parser.feed(html)
     for link in parser.links:
-        if link != source["url"] and is_relevant(link):
+        if link != source["url"] and is_relevant(link) and same_site(link, source["url"]):
             results.append({
                 "title": source["name"],
                 "date": None,
@@ -134,7 +148,7 @@ def main():
     sources = load_json(SOURCES_FILE, [])
     data = load_json(DATA_FILE, {"updated": None, "events": []})
     events = data.get("events", [])
-    events = [e for e in events if "#" not in (e.get("source") or "")]
+    events = [e for e in events if not e.get("notes", "").startswith("Automatisch gefundener Link")]
 
     by_source = {e.get("source"): e for e in events if e.get("source")}
 
