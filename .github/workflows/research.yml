@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   research:
@@ -17,6 +18,14 @@ jobs:
         with:
           python-version: "3.12"
       - run: python research.py
+      - name: Notify about new finds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NEW=$(git diff -U0 research-results.json | grep '^+.*"source"' | sed 's/^+ *//' || true)
+          if [ -n "$NEW" ]; then
+            gh issue create --title "Neue Funde $(date +%F)" --body "$NEW"
+          fi
       - name: Save results
         run: |
           git config user.name "github-actions"
