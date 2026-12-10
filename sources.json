@@ -46,7 +46,7 @@
     "name": "Böbing Open Air",
     "url": "https://boebing-openair.de/startseite-2/bandbewerbung/",
     "region": "Oberbayern/Böbing",
-    "priority": 1,
+    "priority": 2,
     "keywords": [
       "bandbewerbung",
       "bandanmeldung",
@@ -89,7 +89,7 @@
     "name": "ConFront Bandcontest Ingolstadt",
     "url": "https://sjr-in.de/einrichtungen/fronte-jugendkulturzentrum/confront-bandcontest-2027/",
     "region": "Oberbayern/Ingolstadt",
-    "priority": 1,
+    "priority": 2,
     "keywords": [
       "bandbewerbung",
       "bandanmeldung",
@@ -132,7 +132,7 @@
     "name": "Kreisjugendring Oberbayern",
     "url": "https://www.kjr-obb.de/",
     "region": "Oberbayern",
-    "priority": 1,
+    "priority": 2,
     "keywords": [
       "bandbewerbung",
       "bandanmeldung",
@@ -218,7 +218,7 @@
     "name": "Local Heroes Bayern",
     "url": "https://www.local-heroes.de/veranstalter/bayern",
     "region": "Bayern",
-    "priority": 1,
+    "priority": 2,
     "keywords": [
       "bandbewerbung",
       "bandanmeldung",
