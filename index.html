@@ -339,8 +339,8 @@ function card(x){
 
       if (ev.id) existing.add(ev.id);
     });
-    alert('Events geladen: ' + DATA.length);
-        alert('Events geladen: ' + DATA.length);
+    alert('Geladen: ' + DATA.length + ' Events\nBöbing in DATA: ' +
+  (DATA.some(x => /böbing|boebing/i.test(x.name || '')) ? 'JA' : 'NEIN'));
     DATA.forEach(x => {
       if (!Array.isArray(x.genres)) {
         x.genres = x.genres ? String(x.genres).split(',').map(s => s.trim()) : [];
