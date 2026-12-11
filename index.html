@@ -242,6 +242,39 @@ function buildReport(){
   const today=new Date().toLocaleDateString('de-DE');
   return REPORT.replace('03.12.2026', today);
 }
+async function buildReportAsync(){
+  const box=document.getElementById('report');
+  box.textContent='Lade ...';
+  try{
+    const res=await fetch('events.json?t='+Date.now());
+    const data=await res.json();
+    const ev=data.events||[];
+    const today=new Date(); today.setHours(0,0,0,0);
+    const de=d=>d?d.split('-').reverse().join('.'):'';
+    const days=d=>Math.round((new Date(d)-today)/86400000);
+    const active=ev.filter(e=>['open','ongoing','tba','needs_review'].includes(e.status)&&!(e.deadline&&days(e.deadline)<0));
+    const groups=[['prio1','Prio 1'],['jugend','Jugendzentren & Jugendkultur'],['prio2','Prio 2'],['prio3','Prio 3']];
+    let t='# Wöchentlicher Booking-Report\n**Stand: '+today.toLocaleDateString('de-DE')+' · Daten: events.json ('+(data.updated||'?')+')**\n\n';
+    const urgent=active.filter(e=>e.deadline&&days(e.deadline)<=30).sort((a,b)=>a.deadline.localeCompare(b.deadline));
+    t+='## Fristen in den nächsten 30 Tagen\n\n';
+    t+=urgent.length?urgent.map(e=>'- **'+de(e.deadline)+'** (in '+days(e.deadline)+' Tagen): '+e.name).join('\n'):'- Keine';
+    t+='\n\n';
+    groups.forEach(g=>{
+      const list=active.filter(e=>e.cat===g[0]);
+      t+='## '+g[1]+' ('+list.length+')\n\n';
+      if(!list.length){t+='Keine offenen Einträge.\n\n';return;}
+      list.forEach(e=>{
+        t+='### '+e.name+'\n';
+        t+='- Status: '+(e.status_text||e.status)+'\n';
+        t+='- Termin: '+(e.event_date?de(e.event_date):(e.date_text||'offen'))+'\n';
+        t+='- Frist: '+(e.deadline?de(e.deadline):(e.deadline_text||'keine'))+'\n';
+        if(e.apply_url)t+='- Bewerbung: '+e.apply_url+'\n';
+        t+='\n';
+      });
+    });
+    box.textContent=t;
+  }catch(err){box.textContent='Fehler: '+err.message;}
+}
 function cls(s){s=s.toLowerCase();if(s.includes('offen')&&!s.includes('keine'))return 'open';if(s.includes('tba')||s.includes('termin'))return 'tba';return ''}
 function linkOf(x){return (x.contact.match(/https?:\/\/[^ |]+/)||[])[0]||''}
 function mailOf(x){return (x.contact.match(/[\w.+-]+@[\w.-]+/)||[])[0]||''}
