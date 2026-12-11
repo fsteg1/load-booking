@@ -434,6 +434,7 @@ fetch('events.json?t='+Date.now())
     }));
     const t=document.querySelector('.tab.active');
     if(t) t.click();
+    alert('Geladen: '+DATA.length+' Events');
   })
   .catch(err=>alert('events.json Fehler: '+err));
 document.querySelector('#view-report .btn').setAttribute('onclick','buildReportAsync()');
