@@ -437,6 +437,21 @@ fetch('events.json?t='+Date.now())
   })
   .catch(err=>console.log('events.json Fehler',err));
 document.querySelector('#view-report .btn').setAttribute('onclick','buildReportAsync()');
+function fillContacts(){
+  const box=document.getElementById('contacts');
+  if(!box) return;
+  const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const rows=DATA.filter(x=>x.name).slice().sort((a,b)=>a.name.localeCompare(b.name,'de'));
+  box.innerHTML=rows.map(x=>{
+    const parts=String(x.contact||'').split(' | ').filter(Boolean).map(p=>{
+      const u=p.startsWith('http')?p:(p.includes('@')?'mailto:'+p:'');
+      return u?`<a href="${E(u)}" target="_blank" rel="noopener" style="color:#22d3ee">${E(p)}</a>`:E(p);
+    });
+    return `<div class="card"><b>${E(x.name)}</b><br>Frist: ${E(x.deadline||'-')} · ${E(x.status||'')}<br>${parts.join('<br>')||'Kein Kontakt hinterlegt'}</div>`;
+  }).join('');
+}
+const _oldSetView=setView;
+setView=function(v){ _oldSetView(v); if(v==='contacts') fillContacts(); };
 </script>
   <script src="opportunities-script.js"></script>
 <section id="opportunities">
