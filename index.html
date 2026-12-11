@@ -418,6 +418,24 @@ document.getElementById('regions').innerHTML=Object.entries(regions).map(([r,xs]
 document.getElementById('contacts').innerHTML=DATA.map(x=>{const mail=mailOf(x);const link=linkOf(x);return `<div class="cal"><div class="day">${x.cat==='jugend'?'JUZ':x.cat==='prio1'?'P1':'P2'}</div><div class="info"><b>${x.name}</b><br>${placeLink(x)}<br><spanclass="status ${cls(x.status)}">${x.status}</span><br>${mail?`<a href="mailto:${mail}">${mail}</a><br>`:''}${link?`<a href="${link}" target="_blank" rel="noopener">Link</a>`:''}</div></div>`}).join('');
 loadEpk();loadRider();render('prio1');
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+fetch('events.json?t='+Date.now())
+  .then(r=>r.json())
+  .then(d=>{
+    const de=s=>s?s.split('-').reverse().join('.'):'';
+    DATA=(d.events||[]).map(e=>Object.assign({},e,{
+      date:e.date_text||de(e.event_date)||'Termin offen',
+      genres:(e.genres||[]).join(', ')||'offen',
+      status:e.status_text||e.status,
+      deadline:e.deadline?de(e.deadline):(e.deadline_text||'Keine Frist'),
+      contact:[e.contact_email,e.apply_url].filter(Boolean).join(' | '),
+      dist:e.dist==null?'?':e.dist,
+      terms:e.terms||'',
+      note:e.note||''
+    }));
+    const t=document.querySelector('.tab.active');
+    if(t) t.click();
+  })
+  .catch(err=>console.log('events.json Fehler',err));
 </script>
 <section id="opportunities">
   <h2>Opportunities</h2>
