@@ -438,6 +438,7 @@ fetch('events.json?t='+Date.now())
   .catch(err=>console.log('events.json Fehler',err));
 document.querySelector('#view-report .btn').setAttribute('onclick','buildReportAsync()');
 </script>
+  <script src="opportunities-script.js"></script>
 <section id="opportunities">
   <h2>Opportunities</h2>
   <ul id="opportunities-list"></ul>
