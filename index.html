@@ -266,7 +266,8 @@ async function buildReportAsync(){
     let t='# Wöchentlicher Booking-Report\n**Stand: '+today.toLocaleDateString('de-DE')+' · Daten: events.json ('+(data.updated||'?')+')**\n\n';
     const urgent=active.filter(e=>e.deadline&&days(e.deadline)<=30).sort((a,b)=>a.deadline.localeCompare(b.deadline));
     t+='## Fristen in den nächsten 30 Tagen\n\n';
-    t+=urgent.length?urgent.map(e=>'- **'+de(e.deadline)+'** (in '+days(e.deadline)+' Tagen): '+e.name).join('\n'):'- Keine';
+    const bb=bbLoad();
+    t+=urgent.length?urgent.map(e=>'- **'+de(e.deadline)+'** (in '+days(e.deadline)+' Tagen): '+e.name+(bb[bbKey(e)]?'':' – noch nicht beworben')).join('\n'):'- Keine';
     t+='\n\n';
     groups.forEach(g=>{
       const list=active.filter(e=>e.cat===g[0]);
