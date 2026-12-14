@@ -484,38 +484,6 @@
    "confidence": "verified"
   },
   {
-   "id": "boebing-open-air-2027",
-   "cat": "prio2",
-   "name": "Böbing Open Air 2027",
-   "status": "needs_review",
-   "status_text": "Frist 15.12.2026",
-   "date_text": "06.08.2027",
-   "event_date": "2027-08-06",
-   "event_end": null,
-   "deadline": "2026-12-15",
-   "deadline_text": "",
-   "type": "",
-   "genres": [
-    "Rock",
-    "Punk",
-    "Metal",
-    "Indie"
-   ],
-   "place": "Böbing, Oberbayern",
-   "venue": "",
-   "dist": null,
-   "region": "Oberbayern",
-   "apply": "Bandbewerbung über Festival-Website",
-   "apply_url": "https://boebing-openair.de/startseite-2/bandbewerbung/",
-   "contact_email": "",
-   "contact_name": "",
-   "terms": "6 bezahlte Auftritte für Bands aus ca. 100 km Umkreis.",
-   "note": "Frist bald – prüfen.",
-   "source_url": "https://boebing-openair.de/startseite-2/bandbewerbung/",
-   "last_checked": "2026-12-14",
-   "confidence": "unchecked"
-  },
-  {
    "id": "biberttal-festival",
    "cat": "prio2",
    "name": "Biberttal Festival",
