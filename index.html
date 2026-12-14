@@ -282,6 +282,11 @@ async function buildReportAsync(){
         t+='\n';
       });
     });
+  try{
+  const vals=Object.keys(bb).map(k=>typeof bb[k]==='string'?bb[k]:JSON.stringify(bb[k]));
+  const c=r=>vals.filter(v=>r.test(v)).length;
+  t+='## Mein Stand\n\n- Einträge mit Status: '+vals.length+'\n- Zusagen: '+c(/zusage/i)+'\n- Absagen: '+c(/absage/i)+'\n- Beworben: '+c(/bew/i)+'\n\n';
+}catch(e){}
     box.textContent=t;
   }catch(err){box.textContent='Fehler: '+err.message;}
 }
