@@ -14,30 +14,6 @@
       "notes": "Bewerbungsseite erkannt. Bitte manuell prüfen."
     },
     {
-      "title": "Böbing Open Air",
-      "date": null,
-      "location": null,
-      "region": "Oberbayern/Böbing",
-      "priority": 1,
-      "genre": "Rock / Metal / junge Bands",
-      "status": "offen",
-      "deadline": "2026-12-15",
-      "source": "https://boebing-openair.de/startseite-2/bandbewerbung/",
-      "notes": "Bewerbungsseite erkannt. Bitte manuell prüfen."
-    },
-    {
-      "title": "ConFront Bandcontest Ingolstadt",
-      "date": null,
-      "location": null,
-      "region": "Oberbayern/Ingolstadt",
-      "priority": 1,
-      "genre": "Rock / Metal / junge Bands",
-      "status": "abgelaufen",
-      "deadline": "2026-11-29",
-      "source": "https://sjr-in.de/einrichtungen/fronte-jugendkulturzentrum/confront-bandcontest-2027/",
-      "notes": "Bewerbungsseite erkannt. Bitte manuell prüfen."
-    },
-    {
       "title": "Local Heroes Bayern",
       "date": null,
       "location": null,
