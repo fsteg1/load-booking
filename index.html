@@ -316,7 +316,16 @@ function card(x){
   +'<div><div class="k">Frist</div><div class="v '+cls+'">'+esc(dl)+'</div></div>'
   +'<div><div class="k">Bewerbung</div><div class="v">'+esc(x.apply)+'</div></div>'
   +'<div><div class="k">Kontakt</div><div class="v">'+mail+' '+link+'</div></div>'
-  +'</div>'+(x.note?'<div class="note">'+esc(x.note)+'</div>':'')+'<div><button class="applybtn" data-key="'+esc(bbKey(x))+'">'+(bbLoad()[bbKey(x)]?'✓ Beworben':'Beworben')+'</button></div></div>';
+  +'</div>'+(x.note?'<div class="note">'+esc(x.note)+'</div>':'')+'<div><button class="applybtn" data-key="'+esc(bbKey(x))+'" onclick="applyToggle(this)">'+(bbLoad()[bbKey(x)]?'✓ Beworben':'Beworben')+'</button></div></div>';
+}
+ function applyToggle(b){
+ try{
+    const bb=bbLoad(),k=b.dataset.key,cur=bb[k]?JSON.stringify(bb[k]):'';
+    if(cur&&!/bew/i.test(cur)){alert('Für diese Veranstaltung ist in der Auswertung schon ein anderer Status gesetzt.');return}
+    if(cur){delete bb[k];b.textContent='Beworben'}
+    else{bb[k]={status:'beworben',s:'beworben',date:new Date().toISOString().slice(0,10)};b.textContent='✓ Beworben'}
+    bbSave(bb);
+  }catch(err){alert('Fehler: '+err.message)}
 }
   async function loadEventsJson() {
   try {
