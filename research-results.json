@@ -12,6 +12,7 @@
       "deadline": "2027-01-31",
       "source": "https://www.tollwood.de/kontakt/bandbewerbung/",
       "notes": "Bewerbungsseite erkannt. Bitte manuell prüfen."
+      "approved": true
     },
     {
       "title": "Local Heroes Bayern",
@@ -24,6 +25,7 @@
       "deadline": "2026-12-26",
       "source": "https://www.local-heroes.de/veranstalter/bayern",
       "notes": "Bewerbungsseite erkannt. Bitte manuell prüfen."
+      "approved": true
     },
     {
       "title": "Doiboch Open Air",
@@ -36,6 +38,7 @@
       "deadline": null,
       "source": "https://www.doibochopenair.de/bandbewerbungen/battle-of-the-bands/",
       "notes": "Bewerbungsseite erkannt. Bitte manuell prüfen."
+      "approved": true
     },
     {
       "title": "Metalheadz Open Air",
@@ -48,6 +51,7 @@
       "deadline": null,
       "source": "https://bavarian-metalheadz.de/metalheadz-open-air/",
       "notes": "Bewerbungsseite erkannt. Bitte manuell prüfen."
+      "approved": true
     },
     {
       "title": "Biberttal Festival",
@@ -60,6 +64,7 @@
       "deadline": null,
       "source": "https://biberttal-festival.de/bandbewerbungen",
       "notes": "Bewerbungsseite erkannt. Bitte manuell prüfen."
+      "approved": true
     },
     {
       "title": "Kulturspektakel Gauting",
@@ -72,6 +77,7 @@
       "deadline": "2027-01-08",
       "source": "https://www.iseshimaart.com/de/post/kulturspektakel-gauting-band-solo-bewerbung-2027-de",
       "notes": "Bewerbungsseite erkannt. Bitte manuell prüfen."
+      "approved": true
     },
     {
       "title": "Sound of the Forest",
@@ -84,6 +90,7 @@
       "deadline": null,
       "source": "https://sound-of-the-forest.de/booking/",
       "notes": "Bewerbungsseite erkannt. Bitte manuell prüfen."
+      "approved": true
     },
     {
       "title": "Böbing Open Air",
@@ -96,6 +103,7 @@
       "deadline": "2026-12-15",
       "source": "https://boebing-openair.de/startseite-2/bandbewerbung/",
       "notes": "Bewerbungsseite erkannt. Bitte manuell prüfen."
+      
     },
     {
       "title": "ConFront Bandcontest Ingolstadt",
@@ -120,6 +128,7 @@
       "deadline": null,
       "source": "https://www.doibochopenair.de/bandbewerbungen/",
       "notes": "Automatisch gefundener Link. Bitte manuell prüfen."
+      "approved": true
     },
     {
       "title": "Metalheadz Open Air",
@@ -132,6 +141,7 @@
       "deadline": null,
       "source": "https://bavarian-metalheadz.de/metalheadz-open-air/bandbewerbung/",
       "notes": "Automatisch gefundener Link. Bitte manuell prüfen."
+      "approved": true
     },
     {
       "title": "Kulturspektakel Gauting",
@@ -144,6 +154,7 @@
       "deadline": null,
       "source": "https://www.iseshimaart.com/de/blog/tags/bandbewerbung",
       "notes": "Automatisch gefundener Link. Bitte manuell prüfen."
+      "approved": true
     },
     {
       "title": "Zwei Nachwuchsbands können beim „Rock and More\"-Festival auftreten",
@@ -156,6 +167,7 @@
       "deadline": null,
       "source": "https://www.kreiszeitung.de/lokales/diepholz/rehden-ort48541/zwei-nachwuchsbands-koennen-beim-rock-and-more-festival-auftreten-94101943.html",
       "notes": "Websuche-Fund. Bitte manuell prüfen."
+      "approved": true
     },
     {
       "title": "Band Contest – Kinder und Jugendarbeit wirkt!",
@@ -168,6 +180,7 @@
       "deadline": null,
       "source": "https://kinder-und-jugendarbeit-wirkt.de/landkreise/rems-murr-kreis/kampagnen-und-aktionen/band-contest/",
       "notes": "Websuche-Fund. Bitte manuell prüfen."
+      "approved": true
     },
     {
       "title": "Weiden tobt! 2027: Bühne frei für Nachwuchsbands | Onetz",
@@ -180,6 +193,7 @@
       "deadline": "2027-01-31",
       "source": "https://www.onetz.de/oberpfalz/weiden-oberpfalz/weiden-tobt-2027-buehne-frei-fuer-nachwuchsbands-id5589029.html",
       "notes": "Websuche-Fund. Bitte manuell prüfen."
+      "approved": true
     },
     {
       "title": "Sechs Nachwuchsbands beim Bandcontest \"Weiden tobt\" dabei | Onetz",
@@ -192,6 +206,7 @@
       "deadline": null,
       "source": "https://www.onetz.de/oberpfalz/weiden-oberpfalz/sechs-nachwuchsbands-beim-bandcontest-weiden-tobt-dabei-id5308471.html",
       "notes": "Websuche-Fund. Bitte manuell prüfen."
+      "approved": true
     },
     {
       "title": "Bandcontest Route 66 – Junge Bands rocken die Bühne - Haarer Stadt Echo",
@@ -204,6 +219,7 @@
       "deadline": null,
       "source": "https://www.haarer-echo.de/15/11/2026/bandcontest-route-66/",
       "notes": "Websuche-Fund. Bitte manuell prüfen."
+      "approved": true
     },
     {
       "title": "Nova Rock Festival startet Bandcontest um Festivalslot | FESTIVALPLANER",
@@ -216,6 +232,7 @@
       "deadline": null,
       "source": "https://www.festivalplaner.de/news/nova-rock-festival-bandcontest-startet",
       "notes": "Websuche-Fund. Bitte manuell prüfen."
+      "approved": true
     },
     {
       "title": "Rock Hard Festival Bandcontest: New Kids In The Pott",
@@ -228,6 +245,7 @@
       "deadline": null,
       "source": "https://www.wacken-foundation.com/artikel/rock-hard-festival-bandcontest-new-kids-in-the-pott",
       "notes": "Websuche-Fund. Bitte manuell prüfen."
+      "approved": true
     },
     {
       "title": "Bandcontest Plattsounds 2026 wandert nach Schneverdingen | Landkreis Osnabrück",
@@ -240,6 +258,7 @@
       "deadline": null,
       "source": "https://www.landkreis-osnabrueck.de/presse/pressestelle/pressemeldungen/65222-bandcontest-plattsounds-2026-wandert-nach-schneverdingen",
       "notes": "Websuche-Fund. Bitte manuell prüfen."
+      "approved": true
     },
     {
       "title": "Bewerbung noch offen: Neuer Bandcontest „Spotlight Beast“ startet in Liesing - Liesing",
@@ -252,6 +271,7 @@
       "deadline": null,
       "source": "https://www.meinbezirk.at/liesing/c-freizeit/neuer-bandcontest-spotlight-beast-startet-in-liesing_a8107099",
       "notes": "Websuche-Fund. Bitte manuell prüfen."
+      "approved": true
     },
     {
       "title": "Rems-Murr-Kreis: Bandcontest 2026: Chance für Musiktalente im Kreis – auch Taylor Swift hat mal klein angefangen | stuttgarter-zeitung.de",
@@ -264,6 +284,7 @@
       "deadline": null,
       "source": "https://www.stuttgarter-zeitung.de/lokales/rems-murr-kreis/rems-murr-kreis-bandcontest-2026-chance-fuer-musiktalente-im-kreis-auch-taylor-swift-hat-mal-klein-angefangen-78875794.html",
       "notes": "Websuche-Fund. Bitte manuell prüfen."
+      "approved": true
     },
     {
       "title": "Sulzbach: Neue Talente - Musiksommer 2026 startet Band-Battle",
@@ -276,6 +297,7 @@
       "deadline": null,
       "source": "https://www.saarbruecker-zeitung.de/saarland/saarbruecken/sulzbach/sulzbach-neue-talente-musiksommer-2026-startet-band-battle_aid-150040859",
       "notes": "Websuche-Fund. Bitte manuell prüfen."
+      "approved": true
     },
     {
       "title": "Plattdeutscher Bandcontest „Plattsounds“ geht in die nächste Runde | KultinO",
@@ -300,6 +322,7 @@
       "deadline": null,
       "source": "https://vorsprung-online.de/musik/jetzt-bewerben-newcomer-bandcontest-nidderrock-2026.html",
       "notes": "Websuche-Fund. Bitte manuell prüfen."
+      "approved": true
     },
     {
       "title": "Running for the Best: Bühne für junge Bands seit 35 Jahren - Landkreis München - SZ.de",
@@ -312,6 +335,7 @@
       "deadline": null,
       "source": "https://www.sueddeutsche.de/muenchen/landkreismuenchen/musikwettbewerb-landkreis-muenchen-running-for-the-best-kjr-jubilaeum-li.3475627",
       "notes": "Websuche-Fund. Bitte manuell prüfen."
+      "approved": true
     },
     {
       "title": "M’era Luna Newcomer Wettbewerb 2026: Jetzt bewerben und die Main Stage eröffnen",
@@ -324,6 +348,7 @@
       "deadline": null,
       "source": "https://www.mindbreed.de/news/mera-luna-newcomer-wettbewerb-2026-jetzt-bewerben-und-die-main-stage-eroeffnen/",
       "notes": "Websuche-Fund. Bitte manuell prüfen."
+      "approved": true
     },
     {
       "title": "Soundcheck in Giesing - der Bandcontest der LHS München - Bewerbungsfrist noch bis 15. März! - Nachrichten München",
@@ -348,6 +373,7 @@
       "deadline": null,
       "source": "https://soundcheck-in.de/bewerbung",
       "notes": "Websuche-Fund. Bitte manuell prüfen."
+      "approved": true
     },
     {
       "title": "Jetzt bewerben!",
@@ -360,6 +386,7 @@
       "deadline": null,
       "source": "https://www.rock-for-tolerance.de/open-air/bandbewerbungen/",
       "notes": "Websuche-Fund. Bitte manuell prüfen."
+      "approved": true
     },
     {
       "title": "Bandbewerbung 2027 - Flörsheimer Open Air",
@@ -372,6 +399,7 @@
       "deadline": null,
       "source": "https://floersheimer-openair.de/kontakt/bandbewerbung/",
       "notes": "Websuche-Fund. Bitte manuell prüfen."
+      "approved": true
     },
     {
       "title": "Bandbewerbung 2026 - RODAROCK Festival",
@@ -384,6 +412,7 @@
       "deadline": null,
       "source": "https://rodarock.de/bandbewerbung-2026/",
       "notes": "Websuche-Fund. Bitte manuell prüfen."
+      "approved": true
     },
     {
       "title": "Bandbewerbung für das Rumo Tripot Festival in Neuenrade-Küntrop",
@@ -396,6 +425,7 @@
       "deadline": null,
       "source": "https://kulturfluter.de/bandbewerbung-rumo-tripot-festival-neuenrade-kuentrop/",
       "notes": "Websuche-Fund. Bitte manuell prüfen."
+      "approved": true
     },
     {
       "title": "Bandbewerbung - DieVillage Shop",
@@ -408,6 +438,7 @@
       "deadline": null,
       "source": "https://rock-dievillage.de/bandbewerbung/",
       "notes": "Websuche-Fund. Bitte manuell prüfen."
+      "approved": true
     },
     {
       "title": "Band Bewerbung - Sinner Rock Festival",
@@ -420,6 +451,7 @@
       "deadline": null,
       "source": "https://www.sinner-rock.de/bewerbung/",
       "notes": "Websuche-Fund. Bitte manuell prüfen."
+      "approved": true
     },
     {
       "title": "Fünf Bands kämpfen um den letzten Slot beim Reload Festival",
