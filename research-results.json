@@ -93,31 +93,6 @@
       "approved": true
     },
     {
-      "title": "Böbing Open Air",
-      "date": null,
-      "location": null,
-      "region": "Oberbayern/Böbing",
-      "priority": 2,
-      "genre": "Rock / Metal / junge Bands",
-      "status": "offen",
-      "deadline": "2026-12-15",
-      "source": "https://boebing-openair.de/startseite-2/bandbewerbung/",
-      "notes": "Bewerbungsseite erkannt. Bitte manuell prüfen."
-      
-    },
-    {
-      "title": "ConFront Bandcontest Ingolstadt",
-      "date": null,
-      "location": null,
-      "region": "Oberbayern/Ingolstadt",
-      "priority": 2,
-      "genre": "Rock / Metal / junge Bands",
-      "status": "abgelaufen",
-      "deadline": "2026-11-29",
-      "source": "https://sjr-in.de/einrichtungen/fronte-jugendkulturzentrum/confront-bandcontest-2027/",
-      "notes": "Bewerbungsseite erkannt. Bitte manuell prüfen."
-    },
-    {
       "title": "Doiboch Open Air",
       "date": null,
       "location": null,
@@ -300,18 +275,6 @@
       "approved": true
     },
     {
-      "title": "Plattdeutscher Bandcontest „Plattsounds“ geht in die nächste Runde | KultinO",
-      "date": null,
-      "location": null,
-      "region": "Unbekannt",
-      "priority": 3,
-      "genre": "Rock / Metal / junge Bands",
-      "status": "offen",
-      "deadline": null,
-      "source": "https://www.kultino.de/magazin/plattdeutscher-bandcontest-plattsounds-geht-die-naechste-runde",
-      "notes": "Websuche-Fund. Bitte manuell prüfen."
-    },
-    {
       "title": "Vorsprung Online – Jetzt bewerben: Newcomer Bandcontest \"NidderRock\" 2026",
       "date": null,
       "location": null,
@@ -349,18 +312,6 @@
       "source": "https://www.mindbreed.de/news/mera-luna-newcomer-wettbewerb-2026-jetzt-bewerben-und-die-main-stage-eroeffnen/",
       "notes": "Websuche-Fund. Bitte manuell prüfen."
       "approved": true
-    },
-    {
-      "title": "Soundcheck in Giesing - der Bandcontest der LHS München - Bewerbungsfrist noch bis 15. März! - Nachrichten München",
-      "date": null,
-      "location": null,
-      "region": "Unbekannt",
-      "priority": 3,
-      "genre": "Rock / Metal / junge Bands",
-      "status": "offen",
-      "deadline": null,
-      "source": "https://www.nachrichten-muenchen.com/soundcheck-in-giesing-der-bandcontest-der-lhs-muenchen-bewerbungsfrist-noch-bis-15-maerz/223088/",
-      "notes": "Websuche-Fund. Bitte manuell prüfen."
     },
     {
       "title": "Bewerbung - Soundcheck in Giesing",
@@ -452,18 +403,6 @@
       "source": "https://www.sinner-rock.de/bewerbung/",
       "notes": "Websuche-Fund. Bitte manuell prüfen."
       "approved": true
-    },
-    {
-      "title": "Fünf Bands kämpfen um den letzten Slot beim Reload Festival",
-      "date": null,
-      "location": null,
-      "region": "Unbekannt",
-      "priority": 3,
-      "genre": "Rock / Metal / junge Bands",
-      "status": "offen",
-      "deadline": null,
-      "source": "https://www.kreiszeitung.de/lokales/diepholz/sulingen-ort50128/fuenf-bands-kaempfen-um-den-letzten-slot-beim-reload-festival-94229481.html",
-      "notes": "Websuche-Fund. Bitte manuell prüfen."
     }
   ]
 }
