@@ -3,7 +3,7 @@ import os
 import re
 from datetime import datetime, timezone, date
 from urllib.request import urlopen, Request
-from urllib.parse import urljoin, urldefrag, urlparse
+from urllib.parse import urljoin, urldefrag, urlparse, urlencode
 from html.parser import HTMLParser
 
 DATA_FILE = "research-results.json"
@@ -143,7 +143,62 @@ def research_source(source):
             })
     return results
 
+SEARCH_QUERIES = [
+    "Bandcontest Bewerbung Rock Metal Nachwuchsbands",
+    "Bandwettbewerb Bewerbungsfrist Newcomer",
+    "Open Air Bands gesucht Bewerbung",
+    "Bandbewerbung Festival Support Slot",
+]
 
+
+def web_search(query):
+    key = os.environ.get("BRAVE_API_KEY")
+    if not key:
+        return []
+    params = urlencode({"q": query, "count": 10, "country": "de",
+                        "search_lang": "de", "freshness": "py"})
+    request = Request(
+        "https://api.search.brave.com/res/v1/web/search?" + params,
+        headers={"X-Subscription-Token": key, "Accept": "application/json"},
+    )
+    try:
+        with urlopen(request, timeout=30) as response:
+            data = json.loads(response.read().decode("utf-8"))
+    except Exception as error:
+        print(f"Search error: {error}")
+        return []
+    return data.get("web", {}).get("results", [])
+
+
+def research_web():
+    results = []
+    for query in SEARCH_QUERIES:
+        for hit in web_search(query):
+            link = hit.get("url")
+            if not link:
+                continue
+            try:
+                text = page_text(fetch(link))
+            except Exception:
+                continue
+            if not any(word in text.lower() for word in CORE_WORDS):
+                continue
+            deadline = find_deadline(text)
+            if deadline and deadline < date.today().isoformat():
+                continue
+            results.append({
+                "title": hit.get("title") or link,
+                "date": None,
+                "location": None,
+                "region": "Unbekannt",
+                "priority": 3,
+                "genre": "Rock / Metal / junge Bands",
+                "status": status_for(deadline),
+                "deadline": deadline,
+                "source": link,
+                "notes": "Websuche-Fund. Bitte manuell prüfen."
+            })
+    return results
 def main():
     sources = load_json(SOURCES_FILE, [])
     data = load_json(DATA_FILE, {"updated": None, "events": []})
@@ -165,7 +220,12 @@ def main():
             elif result["notes"].startswith("Bewerbungsseite"):
                 old["deadline"] = result["deadline"]
                 old["status"] = result["status"]
-
+    for result in research_web():
+        if result["source"] not in by_source:
+            events.append(result)
+            by_source[result["source"]] = result
+            if result["source"] not in known:
+                new_findings.append(result)
     data["updated"] = datetime.now(timezone.utc).date().isoformat()
     data["events"] = events
     save_json(DATA_FILE, data)
