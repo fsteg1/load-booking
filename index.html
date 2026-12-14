@@ -64,6 +64,7 @@ nav button.active{color:var(--red)}
 nav .ico{font-size:20px}
 </style>
 <style>
+.applybtn{margin-top:10px;padding:8px 14px;border:0;border-radius:8px;background:#2563eb;color:#fff;font-weight:600}
 #opportunities {
   padding: 16px;
 }
@@ -315,7 +316,7 @@ function card(x){
   +'<div><div class="k">Frist</div><div class="v '+cls+'">'+esc(dl)+'</div></div>'
   +'<div><div class="k">Bewerbung</div><div class="v">'+esc(x.apply)+'</div></div>'
   +'<div><div class="k">Kontakt</div><div class="v">'+mail+' '+link+'</div></div>'
-  +'</div>'+(x.note?'<div class="note">'+esc(x.note)+'</div>':'')+'</div>';
+  +'</div>'+(x.note?'<div class="note">'+esc(x.note)+'</div>':'')+'<div><button class="applybtn" data-key="'+esc(bbKey(x))+'">'+(bbLoad()[bbKey(x)]?'✓ Beworben':'Beworben')+'</button></div></div>';
 }
   async function loadEventsJson() {
   try {
@@ -501,6 +502,14 @@ function fillStats(){
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){e.preventDefault();const o=bbLoad();delete o[b.dataset.rm];bbSave(o);fillStats()}});
 const _setView2=setView;
 setView=function(v){_setView2(v);if(v==='stats'){try{fillStats()}catch(err){alert('Auswertung Fehler: '+err)}}};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.applybtn');if(!b)return;
+  const bb=bbLoad(),k=b.dataset.key,cur=bb[k]?JSON.stringify(bb[k]):'';
+  if(cur&&!/bew/i.test(cur)){alert('Für diese Veranstaltung ist in der Auswertung schon ein anderer Status gesetzt.');return}
+  if(cur){delete bb[k];b.textContent='Beworben'}
+  else{bb[k]={status:'beworben',s:'beworben',date:new Date().toISOString().slice(0,10)};b.textContent='✓ Beworben'}
+  bbSave(bb);
+});
 </script>
   <script src="opportunities-script.js"></script>
 </body></html>
