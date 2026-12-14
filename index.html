@@ -202,9 +202,23 @@ nav .ico{font-size:20px}
 </div>
 <div id="view-stats" class="view" style="display:none">
 <div class="section"><h2>📈 Auswertung</h2>
+<div class="kpi" id="statsKpi"></div>
+<div style="display:none">
 <div class="counter"><button type="button" onclick="bump('bew',-1)">−</button><div class="val" id="v-bew">0</div><div>Bewerbungen</div><button type="button" onclick="bump('bew',1)">+</button></div>
 <div class="counter"><button type="button" onclick="bump('zusage',-1)">−</button><div class="val" id="v-zusage">0</div><div>Zusagen</div><button type="button" onclick="bump('zusage',1)">+</button></div>
 <div class="counter"><button type="button" onclick="bump('absage',-1)">−</button><div class="val" id="v-absage">0</div><div>Absagen</div><button type="button" onclick="bump('absage',1)">+</button></div>
+</div>
+</div>
+<div class="section"><h2>✏️ Status eintragen</h2>
+<div class="field"><label>Veranstaltung</label><select id="st-event"></select></div>
+<div class="field"><label>Status</label><select id="st-status"><option value="bew">Beworben</option><option value="zusage">Zusage</option><option value="absage">Absage</option><option value="">Eintrag entfernen</option></select></div>
+<div class="field"><label>Notiz (optional)</label><input id="st-note" placeholder="z. B. Antwort per Mail"></div>
+<button type="button" class="btn" onclick="saveStatus()">💾 Speichern</button>
+</div>
+<div class="section"><h2>📤 Beworben bei</h2><div id="st-list-all"></div></div>
+<div class="section"><h2>✅ Zusagen von</h2><div id="st-list-zusage"></div></div>
+<div class="section"><h2>❌ Absagen von</h2><div id="st-list-absage"></div></div>
+<div class="section"><h2>⏰ Nächste Fristen</h2><div id="statsDeadlines"></div></div>
 </div>
 </div>
 <div id="view-opps" class="view">
@@ -432,7 +446,6 @@ fetch('events.json?t='+Date.now())
     }));
     const t=document.querySelector('.tab.active');
     if(t) t.click();
-    alert('Geladen: '+DATA.length+' Events');
   })
   .catch(err=>alert('events.json Fehler: '+err));
 document.querySelector('#view-report .btn').setAttribute('onclick','buildReportAsync()');
@@ -451,6 +464,42 @@ function fillContacts(){
 }
 const _oldSetView=setView;
 setView=function(v){ _oldSetView(v); if(v==='contacts') fillContacts(); };
+function bbKey(x){return x.id||x.name}
+function bbLoad(){try{return JSON.parse(localStorage.getItem('bb_status')||'{}')}catch(e){return {}}}
+function bbSave(o){localStorage.setItem('bb_status',JSON.stringify(o))}
+function saveStatus(){
+  const key=document.getElementById('st-event').value;if(!key)return;
+  const s=document.getElementById('st-status').value;
+  const n=document.getElementById('st-note').value.trim();
+  const o=bbLoad();
+  if(!s){delete o[key]}else{o[key]={s:s,n:n,t:new Date().toLocaleDateString('de-DE')}}
+  bbSave(o);document.getElementById('st-note').value='';fillStats();
+}
+function fillStats(){
+  const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const parse=s=>{const m=String(s||'').match(/(\d{2})\.(\d{2})\.(\d{4})/);return m?new Date(+m[3],+m[2]-1,+m[1]):null};
+  const today=new Date();today.setHours(0,0,0,0);
+  const st=bbLoad(),byKey={};
+  DATA.forEach(x=>{byKey[bbKey(x)]=x});
+  const sel=document.getElementById('st-event'),cur=sel.value;
+  sel.innerHTML=DATA.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),'de')).map(x=>`<option value="${E(bbKey(x))}">${E(x.name)}</option>`).join('');
+  if(cur)sel.value=cur;
+  const items=Object.keys(st).map(k=>({k:k,x:byKey[k],i:st[k]}));
+  const n=s=>items.filter(o=>o.i.s===s).length;
+  const box=(v,l)=>`<div class="box"><div class="num">${v}</div><div class="lbl">${l}</div></div>`;
+  document.getElementById('statsKpi').innerHTML=box(items.length,'Bewerbungen')+box(n('bew'),'Warte auf Antwort')+box(n('zusage'),'Zusagen')+box(n('absage'),'Absagen');
+  const lab={bew:'Beworben',zusage:'Zusage',absage:'Absage'},cls={bew:'s-wait',zusage:'s-open',absage:'s-none'};
+  const row=(o,withStatus)=>`<div class="cal"><div class="day">${E(o.i.t||'')}</div><div class="info"><b>${E(o.x?o.x.name:o.k)}</b><br>${withStatus?`<span class="status ${cls[o.i.s]}">${lab[o.i.s]}</span> `:''}${o.i.n?E(o.i.n)+' ':''}<a href="#" data-rm="${E(o.k)}" style="color:var(--mut)">entfernen</a></div></div>`;
+  const fill=(id,list,ws)=>{document.getElementById(id).innerHTML=list.map(o=>row(o,ws)).join('')||'<div class="empty">Noch nichts eingetragen.</div>'};
+  fill('st-list-all',items,true);
+  fill('st-list-zusage',items.filter(o=>o.i.s==='zusage'),false);
+  fill('st-list-absage',items.filter(o=>o.i.s==='absage'),false);
+  const up=DATA.map(x=>({x:x,d:parse(x.deadline)})).filter(o=>o.d&&o.d>=today).sort((a,b)=>a.d-b.d).slice(0,8);
+  document.getElementById('statsDeadlines').innerHTML=up.map(o=>{const d=Math.round((o.d-today)/864e5);return `<div class="cal"><div class="day">${E(o.x.deadline)}</div><div class="info"><b>${E(o.x.name)}</b><br><span class="dist">${d===0?'heute':'in '+d+' Tagen'}</span></div></div>`}).join('')||'<div class="empty">Keine kommenden Fristen.</div>';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){e.preventDefault();const o=bbLoad();delete o[b.dataset.rm];bbSave(o);fillStats()}});
+const _setView2=setView;
+setView=function(v){_setView2(v);if(v==='stats')fillStats();};
 </script>
   <script src="opportunities-script.js"></script>
 </body></html>
