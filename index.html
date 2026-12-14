@@ -251,10 +251,6 @@ function buildReport(){
   const today=new Date().toLocaleDateString('de-DE');
   return REPORT.replace('03.12.2026', today);
 }
-function buildReport(){
-  const today=new Date().toLocaleDateString('de-DE');
-  return REPORT.replace('03.12.2026', today);
-}
 async function buildReportAsync(){
   const box=document.getElementById('report');
   box.textContent='Lade ...';
