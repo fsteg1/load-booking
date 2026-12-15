@@ -333,9 +333,6 @@ function applySet(b,on){
     box.innerHTML=applyHtml(k);
   }catch(err){alert('Fehler: '+err.message)}
 }
-    }catch(err){alert('Fehler: '+err.message)}
-}
-async function loadEventsJson() {
   async function loadEventsJson() {
   try {
     const res = await fetch('events.json?v=' + Date.now());
