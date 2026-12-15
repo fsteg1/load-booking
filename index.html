@@ -333,14 +333,9 @@ function applySet(b,on){
     box.innerHTML=applyHtml(k);
   }catch(err){alert('Fehler: '+err.message)}
 }
- try{
-    const bb=bbLoad(),k=b.dataset.key,cur=bb[k]?JSON.stringify(bb[k]):'';
-    if(cur&&!/bew/i.test(cur)){alert('Für diese Veranstaltung ist in der Auswertung schon ein anderer Status gesetzt.');return}
-    if(cur){delete bb[k];b.textContent='Beworben'}
-    else{bb[k]={status:'beworben',s:'beworben',date:new Date().toISOString().slice(0,10)};b.textContent='✓ Beworben'}
-    bbSave(bb);
-  }catch(err){alert('Fehler: '+err.message)}
+    }catch(err){alert('Fehler: '+err.message)}
 }
+async function loadEventsJson() {
   async function loadEventsJson() {
   try {
     const res = await fetch('events.json?v=' + Date.now());
