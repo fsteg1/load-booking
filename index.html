@@ -327,7 +327,7 @@ function card(x){
 function applySet(b,on){
   try{
     const box=b.closest('.applybox'),k=box.dataset.key,bb=bbLoad();
-    if(on)bb[k]={status:'beworben',s:'beworben',date:new Date().toISOString().slice(0,10)};
+    if(on)bb[k]={s:'bew',t:new Date().toLocaleDateString('de-DE'),n:''};
     else delete bb[k];
     bbSave(bb);
     box.innerHTML=applyHtml(k);
