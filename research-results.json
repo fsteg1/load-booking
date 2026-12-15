@@ -404,7 +404,8 @@
       "status": "offen",
       "deadline": null,
       "source": "https://musikwoche.de/recorded-publishing/bahnhofbeats-sucht-sieben-newcomer-zum-zehnjaehrigen/",
-      "notes": "Websuche-Fund. Bitte manuell prüfen."
+      "notes": "Websuche-Fund. Bitte manuell prüfen.",
+      "approved": true
     },
     {
       "title": "Plattdeutscher Bandcontest „Plattsounds“ geht in die nächste Runde | KultinO",
@@ -452,7 +453,8 @@
       "status": "offen",
       "deadline": null,
       "source": "https://burning-lake.de/bandbewerbung/",
-      "notes": "Websuche-Fund. Bitte manuell prüfen."
+      "notes": "Websuche-Fund. Bitte manuell prüfen.",
+      "approved": true
     }
   ]
 }
