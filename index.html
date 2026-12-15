@@ -319,16 +319,18 @@ function card(x){
   +'</div>'+(x.note?'<div class="note">'+esc(x.note)+'</div>':'')+'<div class="applybox" data-key="'+esc(bbKey(x))+'">'+applyHtml(bbKey(x))+'</div></div>';
 }
  function applyHtml(key){
-  const cur=bbLoad()[key],s=cur?JSON.stringify(cur):'';
-  if(!s)return '<button class="applybtn" onclick="applySet(this,1)">Bewerben</button>';
-  if(/bew/i.test(s))return '<button class="applybtn done" disabled>✓ Beworben</button><button class="applybtn undo" onclick="applySet(this,0)">Bewerbung zurückziehen</button>';
-  return '<button class="applybtn done" disabled>Status in Auswertung gesetzt</button>';
+  const cur=bbLoad()[key],s=cur?(cur.s||cur.status||''):'';
+  const B=(m,t,c)=>'<button class="applybtn '+c+'" onclick="applySet(this,\''+m+'\')">'+t+'</button>';
+  if(!s)return B('bew','Bewerben','');
+  if(/bew/i.test(s))return '<button class="applybtn done" disabled>✓ Beworben</button>'+B('zusage','Zusage','yes')+B('absage','Absage','no')+B('del','Bewerbung zurückziehen','undo');
+  if(s==='zusage')return '<button class="applybtn done" disabled>✓ Zusage</button>'+B('bew','Zurück zu Beworben','undo');
+  return '<button class="applybtn no" disabled>Absage</button>'+B('bew','Zurück zu Beworben','undo');
 }
-function applySet(b,on){
+function applySet(b,m){
   try{
-    const box=b.closest('.applybox'),k=box.dataset.key,bb=bbLoad();
-    if(on)bb[k]={s:'bew',t:new Date().toLocaleDateString('de-DE'),n:''};
-    else delete bb[k];
+    const box=b.closest('.applybox'),k=box.dataset.key,bb=bbLoad(),old=bb[k]||{};
+    if(m==='del')delete bb[k];
+    else bb[k]={s:m,t:old.t||new Date().toLocaleDateString('de-DE'),n:old.n||''};
     bbSave(bb);
     box.innerHTML=applyHtml(k);
   }catch(err){alert('Fehler: '+err.message)}
