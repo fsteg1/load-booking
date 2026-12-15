@@ -72,8 +72,8 @@
    "status_text": "Keine offene Bewerbung gefunden",
    "date_text": "24.07.2027",
    "event_date": "2027-07-24",
-   "event_end": TBD,
-   "deadline": TBD,
+   "event_end": null,
+   "deadline": null,
    "deadline_text": "",
    "type": "Jugendfestival (Non-Profit)",
    "genres": [
