@@ -273,42 +273,6 @@
       "notes": "Bewerbungsseite erkannt. Bitte manuell prüfen."
     },
     {
-      "title": "Doiboch Open Air",
-      "date": null,
-      "location": null,
-      "region": "Bayern",
-      "priority": 2,
-      "genre": "Rock / Metal / junge Bands",
-      "status": "offen",
-      "deadline": null,
-      "source": "https://www.doibochopenair.de/bandbewerbungen/",
-      "notes": "Automatisch gefundener Link. Bitte manuell prüfen."
-    },
-    {
-      "title": "Metalheadz Open Air",
-      "date": null,
-      "location": null,
-      "region": "Bayern",
-      "priority": 2,
-      "genre": "Rock / Metal / junge Bands",
-      "status": "offen",
-      "deadline": null,
-      "source": "https://bavarian-metalheadz.de/metalheadz-open-air/bandbewerbung/",
-      "notes": "Automatisch gefundener Link. Bitte manuell prüfen."
-    },
-    {
-      "title": "Kulturspektakel Gauting",
-      "date": null,
-      "location": null,
-      "region": "Oberbayern/Gauting",
-      "priority": 1,
-      "genre": "Rock / Metal / junge Bands",
-      "status": "offen",
-      "deadline": null,
-      "source": "https://www.iseshimaart.com/de/blog/tags/bandbewerbung",
-      "notes": "Automatisch gefundener Link. Bitte manuell prüfen."
-    },
-    {
       "title": "Zwei Nachwuchsbands können beim „Rock and More\"-Festival auftreten",
       "date": null,
       "location": null,
@@ -451,6 +415,42 @@
       "deadline": null,
       "source": "https://www.sinner-rock.de/bewerbung/",
       "notes": "Websuche-Fund. Bitte manuell prüfen."
+    },
+    {
+      "title": "Doiboch Open Air",
+      "date": null,
+      "location": null,
+      "region": "Bayern",
+      "priority": 2,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": null,
+      "source": "https://www.doibochopenair.de/bandbewerbungen/",
+      "notes": "Automatisch gefundener Link. Bitte manuell prüfen."
+    },
+    {
+      "title": "Metalheadz Open Air",
+      "date": null,
+      "location": null,
+      "region": "Bayern",
+      "priority": 2,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": null,
+      "source": "https://bavarian-metalheadz.de/metalheadz-open-air/bandbewerbung/",
+      "notes": "Automatisch gefundener Link. Bitte manuell prüfen."
+    },
+    {
+      "title": "Kulturspektakel Gauting",
+      "date": null,
+      "location": null,
+      "region": "Oberbayern/Gauting",
+      "priority": 1,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": null,
+      "source": "https://www.iseshimaart.com/de/blog/tags/bandbewerbung",
+      "notes": "Automatisch gefundener Link. Bitte manuell prüfen."
     }
   ]
 }
