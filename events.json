@@ -935,6 +935,36 @@
    "source_url": "https://burning-lake.de/bandbewerbung/",
    "last_checked": "2026-12-16",
    "confidence": "unchecked"
+  },
+  {
+   "id": "bewerbung-noch-offen-neuer-bandcontest-spotlight-beast-startet-in-liesing-liesing",
+   "cat": "prio3",
+   "name": "Bewerbung noch offen: Neuer Bandcontest „Spotlight Beast“ startet in Liesing - Liesing",
+   "status": "open",
+   "status_text": "Offen",
+   "date_text": "",
+   "event_date": null,
+   "event_end": null,
+   "deadline": null,
+   "deadline_text": "",
+   "type": "",
+   "genres": [
+    "Rock",
+    "Metal"
+   ],
+   "place": "",
+   "venue": "",
+   "dist": null,
+   "region": "Unbekannt",
+   "apply": "Bandbewerbung über Website",
+   "apply_url": "https://www.meinbezirk.at/liesing/c-freizeit/neuer-bandcontest-spotlight-beast-startet-in-liesing_a8107099",
+   "contact_email": "",
+   "contact_name": "",
+   "terms": "",
+   "note": "Automatisch übernommen, bitte prüfen.",
+   "source_url": "https://www.meinbezirk.at/liesing/c-freizeit/neuer-bandcontest-spotlight-beast-startet-in-liesing_a8107099",
+   "last_checked": "2026-12-16",
+   "confidence": "unchecked"
   }
  ]
 }
