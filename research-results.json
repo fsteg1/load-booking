@@ -249,6 +249,42 @@
       "approved": true
     },
     {
+      "title": "Böbing Open Air",
+      "date": null,
+      "location": null,
+      "region": "Oberbayern/Böbing",
+      "priority": 2,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": null,
+      "source": "https://boebing-openair.de/startseite-2/bandbewerbung/",
+      "notes": "Bewerbungsseite erkannt. Bitte manuell prüfen."
+    },
+    {
+      "title": "ConFront Bandcontest Ingolstadt",
+      "date": null,
+      "location": null,
+      "region": "Oberbayern/Ingolstadt",
+      "priority": 2,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "abgelaufen",
+      "deadline": "2026-11-29",
+      "source": "https://sjr-in.de/einrichtungen/fronte-jugendkulturzentrum/confront-bandcontest-2027/",
+      "notes": "Bewerbungsseite erkannt. Bitte manuell prüfen."
+    },
+    {
+      "title": "Doiboch Open Air",
+      "date": null,
+      "location": null,
+      "region": "Bayern",
+      "priority": 2,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": null,
+      "source": "https://www.doibochopenair.de/bandbewerbungen/",
+      "notes": "Automatisch gefundener Link. Bitte manuell prüfen."
+    },
+    {
       "title": "Metalheadz Open Air",
       "date": null,
       "location": null,
@@ -259,6 +295,138 @@
       "deadline": null,
       "source": "https://bavarian-metalheadz.de/metalheadz-open-air/bandbewerbung/",
       "notes": "Automatisch gefundener Link. Bitte manuell prüfen."
+    },
+    {
+      "title": "Kulturspektakel Gauting",
+      "date": null,
+      "location": null,
+      "region": "Oberbayern/Gauting",
+      "priority": 1,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": null,
+      "source": "https://www.iseshimaart.com/de/blog/tags/bandbewerbung",
+      "notes": "Automatisch gefundener Link. Bitte manuell prüfen."
+    },
+    {
+      "title": "Zwei Nachwuchsbands können beim „Rock and More\"-Festival auftreten",
+      "date": null,
+      "location": null,
+      "region": "Unbekannt",
+      "priority": 3,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": null,
+      "source": "https://www.kreiszeitung.de/lokales/diepholz/rehden-ort48541/zwei-nachwuchsbands-koennen-beim-rock-and-more-festival-auftreten-94101943.html",
+      "notes": "Websuche-Fund. Bitte manuell prüfen."
+    },
+    {
+      "title": "Sechs Nachwuchsbands beim Bandcontest \"Weiden tobt\" dabei | Onetz",
+      "date": null,
+      "location": null,
+      "region": "Unbekannt",
+      "priority": 3,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": null,
+      "source": "https://www.onetz.de/oberpfalz/weiden-oberpfalz/sechs-nachwuchsbands-beim-bandcontest-weiden-tobt-dabei-id5308471.html",
+      "notes": "Websuche-Fund. Bitte manuell prüfen."
+    },
+    {
+      "title": "Band Contest – Kinder und Jugendarbeit wirkt!",
+      "date": null,
+      "location": null,
+      "region": "Unbekannt",
+      "priority": 3,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": null,
+      "source": "https://kinder-und-jugendarbeit-wirkt.de/landkreise/rems-murr-kreis/kampagnen-und-aktionen/band-contest/",
+      "notes": "Websuche-Fund. Bitte manuell prüfen."
+    },
+    {
+      "title": "Bandcontest Plattsounds 2026 wandert nach Schneverdingen | Landkreis Osnabrück",
+      "date": null,
+      "location": null,
+      "region": "Unbekannt",
+      "priority": 3,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": null,
+      "source": "https://www.landkreis-osnabrueck.de/presse/pressestelle/pressemeldungen/65222-bandcontest-plattsounds-2026-wandert-nach-schneverdingen",
+      "notes": "Websuche-Fund. Bitte manuell prüfen."
+    },
+    {
+      "title": "Rems-Murr-Kreis: Bandcontest 2026: Chance für Musiktalente im Kreis – auch Taylor Swift hat mal klein angefangen | stuttgarter-zeitung.de",
+      "date": null,
+      "location": null,
+      "region": "Unbekannt",
+      "priority": 3,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": null,
+      "source": "https://www.stuttgarter-zeitung.de/lokales/rems-murr-kreis/rems-murr-kreis-bandcontest-2026-chance-fuer-musiktalente-im-kreis-auch-taylor-swift-hat-mal-klein-angefangen-78875794.html",
+      "notes": "Websuche-Fund. Bitte manuell prüfen."
+    },
+    {
+      "title": "Sulzbach: Neue Talente - Musiksommer 2026 startet Band-Battle",
+      "date": null,
+      "location": null,
+      "region": "Unbekannt",
+      "priority": 3,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": null,
+      "source": "https://www.saarbruecker-zeitung.de/saarland/saarbruecken/sulzbach/sulzbach-neue-talente-musiksommer-2026-startet-band-battle_aid-150040859",
+      "notes": "Websuche-Fund. Bitte manuell prüfen."
+    },
+    {
+      "title": "Plattdeutscher Bandcontest „Plattsounds“ geht in die nächste Runde | KultinO",
+      "date": null,
+      "location": null,
+      "region": "Unbekannt",
+      "priority": 3,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": null,
+      "source": "https://www.kultino.de/magazin/plattdeutscher-bandcontest-plattsounds-geht-die-naechste-runde",
+      "notes": "Websuche-Fund. Bitte manuell prüfen."
+    },
+    {
+      "title": "Jetzt bewerben!",
+      "date": null,
+      "location": null,
+      "region": "Unbekannt",
+      "priority": 3,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": null,
+      "source": "https://www.rock-for-tolerance.de/open-air/bandbewerbungen/",
+      "notes": "Websuche-Fund. Bitte manuell prüfen."
+    },
+    {
+      "title": "Bandbewerbung für das Rumo Tripot Festival in Neuenrade-Küntrop",
+      "date": null,
+      "location": null,
+      "region": "Unbekannt",
+      "priority": 3,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": null,
+      "source": "https://kulturfluter.de/bandbewerbung-rumo-tripot-festival-neuenrade-kuentrop/",
+      "notes": "Websuche-Fund. Bitte manuell prüfen."
+    },
+    {
+      "title": "Bandbewerbung - DieVillage Shop",
+      "date": null,
+      "location": null,
+      "region": "Unbekannt",
+      "priority": 3,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": null,
+      "source": "https://rock-dievillage.de/bandbewerbung/",
+      "notes": "Websuche-Fund. Bitte manuell prüfen."
     }
   ]
 }
