@@ -6,6 +6,11 @@ from urllib.parse import urlparse
 from urllib.request import urlopen, Request
 from urllib.parse import urljoin, urldefrag, urlparse, urlencode
 from html.parser import HTMLParser
+SKIP_HOSTS = {"iseshimaart.com"}
+
+def is_blocked(url):
+    host = urlparse(url or "").netloc.lower().removeprefix("www.")
+    return any(host == h or host.endswith("." + h) for h in SKIP_HOSTS)
 
 DATA_FILE = "research-results.json"
 SOURCES_FILE = "sources.json"
