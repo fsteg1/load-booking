@@ -213,7 +213,7 @@ def main():
     data = load_json(DATA_FILE, {"updated": None, "events": []})
     old_events = data.get("events", [])
     known = {norm(e.get("source")) for e in old_events if e.get("source")}
-        events = []
+    events = []
     by_source = {}
     for e in old_events:
         if e.get("notes", "").startswith("Automatisch gefundener Link"):
