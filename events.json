@@ -517,36 +517,6 @@
    "confidence": "unchecked"
   },
   {
-   "id": "bandcontest-route-66-junge-bands-rocken-die-buehne-haarer-stadt-echo",
-   "cat": "prio3",
-   "name": "Bandcontest Route 66",
-   "status": "open",
-   "status_text": "Offen",
-   "date_text": "",
-   "event_date": null,
-   "event_end": null,
-   "deadline": null,
-   "deadline_text": "",
-   "type": "Bandcontest",
-   "genres": [
-    "Rock",
-    "Metal"
-   ],
-   "place": "Haar",
-   "venue": "",
-   "dist": null,
-   "region": "München / Oberbayern",
-   "apply": "Bandbewerbung über Website",
-   "apply_url": "https://www.haarer-echo.de/15/11/2026/bandcontest-route-66/",
-   "contact_email": "",
-   "contact_name": "",
-   "terms": "",
-   "note": "Automatisch übernommen, bitte prüfen.",
-   "source_url": "https://www.haarer-echo.de/15/11/2026/bandcontest-route-66/",
-   "last_checked": "2026-12-16",
-   "confidence": "unchecked"
-  },
-  {
    "id": "nova-rock-festival-startet-bandcontest-um-festivalslot-festivalplaner",
    "cat": "prio3",
    "name": "Nova Rock Bandcontest",
