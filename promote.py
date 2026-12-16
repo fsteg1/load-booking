@@ -1,6 +1,7 @@
 import json
 import os
 import re
+from urllib.parse import urlparse
 from datetime import date
 
 RESEARCH_FILE = "research-results.json"
@@ -55,11 +56,30 @@ def convert(item):
         "confidence": "unchecked",
     }
 
+NEWS_HOSTS = {"meinbezirk.at", "sueddeutsche.de", "vorsprung-online.de", "festivalplaner.de"}
 
+
+def norm(url):
+    u = urlparse((url or "").strip().lower())
+    host = u.netloc.removeprefix("www.")
+    if host in NEWS_HOSTS:
+        return host + u.path.rstrip("/")
+    return host
 def main():
     research = load(RESEARCH_FILE, {"events": []})
     events_data = load(EVENTS_FILE, [])
     target = events_data["events"] if isinstance(events_data, dict) else events_data
+
+        seen = set()
+    cleaned = []
+    for e in target:
+        k = norm(e.get("source_url") or e.get("apply_url"))
+        if k and k in seen:
+            continue
+        if k:
+            seen.add(k)
+        cleaned.append(e)
+    target[:] = cleaned
 
     by_url = {}
     ids = set()
@@ -67,12 +87,12 @@ def main():
         ids.add(e.get("id"))
         for key in ("source_url", "apply_url"):
             if e.get(key):
-                by_url[e[key]] = e
+                by_url[norm(e[key])] = e
 
     added = updated = 0
     today = date.today().isoformat()
     for item in research.get("events", []):
-        url = item["source"]
+        url = norm(item["source"])
         existing = by_url.get(url)
         if existing:
             if item.get("deadline") and existing.get("deadline") != item["deadline"]:
