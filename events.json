@@ -965,6 +965,36 @@
    "source_url": "https://www.sinner-rock.de/bewerbung/",
    "last_checked": "2026-12-16",
    "confidence": "unchecked"
+  },
+  {
+   "id": "hurricane-southside-bandcontest-fuer-flinta-acts-festivalplaner",
+   "cat": "prio3",
+   "name": "Hurricane & Southside - Bandcontest für FLINTA*-Acts | FESTIVALPLANER",
+   "status": "open",
+   "status_text": "Offen",
+   "date_text": "",
+   "event_date": null,
+   "event_end": null,
+   "deadline": null,
+   "deadline_text": "",
+   "type": "",
+   "genres": [
+    "Rock",
+    "Metal"
+   ],
+   "place": "",
+   "venue": "",
+   "dist": null,
+   "region": "Unbekannt",
+   "apply": "Bandbewerbung über Website",
+   "apply_url": "https://www.festivalplaner.de/news/hurricane-southside-bandcontest-fuer-flinta-acts",
+   "contact_email": "",
+   "contact_name": "",
+   "terms": "",
+   "note": "Automatisch übernommen, bitte prüfen.",
+   "source_url": "https://www.festivalplaner.de/news/hurricane-southside-bandcontest-fuer-flinta-acts",
+   "last_checked": "2026-12-16",
+   "confidence": "unchecked"
   }
  ]
 }
