@@ -14,7 +14,11 @@
    "deadline": null,
    "deadline_text": "Keine Frist veröffentlicht",
    "type": "Regionales Openair",
-   "genres": ["Rock", "Pop", "Regional-Acts"],
+   "genres": [
+    "Rock",
+    "Pop",
+    "Regional-Acts"
+   ],
    "place": "Hohenkammer, Lkr. Freising",
    "venue": "Openair-Gelände Hohenkammer",
    "dist": 15,
@@ -41,7 +45,11 @@
    "deadline": "2027-01-08",
    "deadline_text": "",
    "type": "Jugendfestival / Kulturfestival",
-   "genres": ["Rock", "Pop", "Indie"],
+   "genres": [
+    "Rock",
+    "Pop",
+    "Indie"
+   ],
    "place": "Gauting, Lkr. Starnberg",
    "venue": "Festivalgelände Gauting",
    "dist": 45,
@@ -68,7 +76,10 @@
    "deadline": null,
    "deadline_text": "",
    "type": "Jugendfestival (Non-Profit)",
-   "genres": ["Pop", "Indie"],
+   "genres": [
+    "Pop",
+    "Indie"
+   ],
    "place": "München",
    "venue": "Königsplatz",
    "dist": null,
@@ -95,7 +106,10 @@
    "deadline": "2027-01-31",
    "deadline_text": "",
    "type": "",
-   "genres": ["Rock", "Metal"],
+   "genres": [
+    "Rock",
+    "Metal"
+   ],
    "place": "München",
    "venue": "Andechser Zelt",
    "dist": null,
@@ -107,7 +121,7 @@
    "terms": "",
    "note": "Frist laut Notiz 31.01.2027; Termin offen.",
    "source_url": "https://www.tollwood.de/kontakt/bandbewerbung/",
-   "last_checked": "2026-12-15",
+   "last_checked": "2026-12-16",
    "confidence": "unchecked"
   },
   {
@@ -122,7 +136,10 @@
    "deadline": null,
    "deadline_text": "",
    "type": "Nachwuchs-Bandwettbewerb",
-   "genres": ["Rock", "Metal"],
+   "genres": [
+    "Rock",
+    "Metal"
+   ],
    "place": "Landkreis München",
    "venue": "",
    "dist": null,
@@ -134,7 +151,7 @@
    "terms": "",
    "note": "Automatisch übernommen, bitte prüfen. Zugang u. a. zum OBEN OHNE Open Air.",
    "source_url": "https://www.sueddeutsche.de/muenchen/landkreismuenchen/musikwettbewerb-landkreis-muenchen-running-for-the-best-kjr-jubilaeum-li.3475627",
-   "last_checked": "2026-12-15",
+   "last_checked": "2026-12-16",
    "confidence": "unchecked"
   },
   {
@@ -149,7 +166,10 @@
    "deadline": null,
    "deadline_text": "Ausschreibung abwarten",
    "type": "Jugendfestival mit Youth Stage",
-   "genres": ["Nachwuchsbands", "DJs"],
+   "genres": [
+    "Nachwuchsbands",
+    "DJs"
+   ],
    "place": "Karlsfeld, Lkr. Dachau",
    "venue": "Jugendhaus Karlsfeld / Karlsfelder See",
    "dist": 35,
@@ -176,7 +196,12 @@
    "deadline": null,
    "deadline_text": "Keine Frist",
    "type": "Jugend- und Kulturzentrum",
-   "genres": ["Punk", "Alternative", "Indie", "Hardcore"],
+   "genres": [
+    "Punk",
+    "Alternative",
+    "Indie",
+    "Hardcore"
+   ],
    "place": "Dachau",
    "venue": "Freiraum",
    "dist": 30,
@@ -203,7 +228,10 @@
    "deadline": null,
    "deadline_text": "Mitte Januar 2027 (bitte bestätigen)",
    "type": "Battle of the Bands",
-   "genres": ["Rock", "Metal"],
+   "genres": [
+    "Rock",
+    "Metal"
+   ],
    "place": "Siegenburg (Tollbach)",
    "venue": "Hopfa-Stage",
    "dist": 80,
@@ -215,7 +243,7 @@
    "terms": "Gewinner erhält Slot beim D.O.A 2028.",
    "note": "Datumsfehler auf Website vor Abgabe klären.",
    "source_url": "https://www.doibochopenair.de/bandbewerbungen/battle-of-the-bands/",
-   "last_checked": "2026-12-15",
+   "last_checked": "2026-12-16",
    "confidence": "unchecked"
   },
   {
@@ -230,7 +258,13 @@
    "deadline": "2026-12-26",
    "deadline_text": "",
    "type": "Talentwettbewerb",
-   "genres": ["Metal", "Hip-Hop", "Indie", "Pop", "Elektro"],
+   "genres": [
+    "Metal",
+    "Hip-Hop",
+    "Indie",
+    "Pop",
+    "Elektro"
+   ],
    "place": "Bayernweit",
    "venue": "",
    "dist": null,
@@ -257,7 +291,10 @@
    "deadline": null,
    "deadline_text": "Keine Frist veröffentlicht",
    "type": "Metal-/Rock-Open-Air",
-   "genres": ["Rock", "Metal"],
+   "genres": [
+    "Rock",
+    "Metal"
+   ],
    "place": "Bayern (Ort nicht eindeutig)",
    "venue": "",
    "dist": null,
@@ -269,7 +306,7 @@
    "terms": "",
    "note": "Als Anfrage behandeln, nicht als gesicherten Slot.",
    "source_url": "https://bavarian-metalheadz.de/metalheadz-open-air/bandbewerbung/",
-   "last_checked": "2026-12-15",
+   "last_checked": "2026-12-16",
    "confidence": "unchecked"
   },
   {
@@ -323,7 +360,7 @@
    "terms": "Altersdurchschnitt max. 27, nur eigene Songs, 20 Min.",
    "note": "",
    "source_url": "https://sjr-in.de/einrichtungen/fronte-jugendkulturzentrum/confront-bandcontest-2027/",
-   "last_checked": "2026-12-15",
+   "last_checked": "2026-12-16",
    "confidence": "verified"
   },
   {
@@ -338,7 +375,10 @@
    "deadline": null,
    "deadline_text": "",
    "type": "",
-   "genres": ["Rock", "Metal"],
+   "genres": [
+    "Rock",
+    "Metal"
+   ],
    "place": "",
    "venue": "",
    "dist": null,
@@ -350,7 +390,7 @@
    "terms": "",
    "note": "Automatisch übernommen, bitte prüfen.",
    "source_url": "https://biberttal-festival.de/bandbewerbungen",
-   "last_checked": "2026-12-15",
+   "last_checked": "2026-12-16",
    "confidence": "unchecked"
   },
   {
@@ -365,7 +405,10 @@
    "deadline": null,
    "deadline_text": "",
    "type": "",
-   "genres": ["Rock", "Metal"],
+   "genres": [
+    "Rock",
+    "Metal"
+   ],
    "place": "",
    "venue": "",
    "dist": null,
@@ -377,7 +420,7 @@
    "terms": "",
    "note": "Automatisch übernommen, bitte prüfen.",
    "source_url": "https://sound-of-the-forest.de/booking/",
-   "last_checked": "2026-12-15",
+   "last_checked": "2026-12-16",
    "confidence": "unchecked"
   },
   {
@@ -392,7 +435,16 @@
    "deadline": "2026-12-15",
    "deadline_text": "",
    "type": "Rock- und Popfestival",
-   "genres": ["Rock", "Pop", "Indie", "Blues", "Funk", "Soul", "Jazz", "Reggae"],
+   "genres": [
+    "Rock",
+    "Pop",
+    "Indie",
+    "Blues",
+    "Funk",
+    "Soul",
+    "Jazz",
+    "Reggae"
+   ],
    "place": "Kufstein, Tirol, Österreich",
    "venue": "Festivalgelände Kufstein",
    "dist": 120,
@@ -446,7 +498,9 @@
    "deadline": "2027-01-07",
    "deadline_text": "",
    "type": "Metal-Bandwettbewerb",
-   "genres": ["Metal"],
+   "genres": [
+    "Metal"
+   ],
    "place": "Wien, Österreich",
    "venue": "Szene Wien",
    "dist": 400,
@@ -473,7 +527,10 @@
    "deadline": "2027-01-31",
    "deadline_text": "",
    "type": "Nachwuchsbands",
-   "genres": ["Rock", "Metal"],
+   "genres": [
+    "Rock",
+    "Metal"
+   ],
    "place": "Weiden i. d. OPf.",
    "venue": "",
    "dist": null,
@@ -485,7 +542,7 @@
    "terms": "",
    "note": "Automatisch übernommen, bitte prüfen.",
    "source_url": "https://www.onetz.de/oberpfalz/weiden-oberpfalz/weiden-tobt-2027-buehne-frei-fuer-nachwuchsbands-id5589029.html",
-   "last_checked": "2026-12-15",
+   "last_checked": "2026-12-16",
    "confidence": "unchecked"
   },
   {
@@ -500,7 +557,10 @@
    "deadline": null,
    "deadline_text": "",
    "type": "Bandcontest",
-   "genres": ["Rock", "Metal"],
+   "genres": [
+    "Rock",
+    "Metal"
+   ],
    "place": "Haar",
    "venue": "",
    "dist": null,
@@ -512,7 +572,7 @@
    "terms": "",
    "note": "Automatisch übernommen, bitte prüfen.",
    "source_url": "https://www.haarer-echo.de/15/11/2026/bandcontest-route-66/",
-   "last_checked": "2026-12-15",
+   "last_checked": "2026-12-16",
    "confidence": "unchecked"
   },
   {
@@ -527,7 +587,10 @@
    "deadline": null,
    "deadline_text": "",
    "type": "Bandcontest um Festivalslot",
-   "genres": ["Rock", "Metal"],
+   "genres": [
+    "Rock",
+    "Metal"
+   ],
    "place": "Österreich",
    "venue": "",
    "dist": null,
@@ -539,7 +602,7 @@
    "terms": "",
    "note": "Automatisch übernommen, bitte prüfen.",
    "source_url": "https://www.festivalplaner.de/news/nova-rock-festival-bandcontest-startet",
-   "last_checked": "2026-12-15",
+   "last_checked": "2026-12-16",
    "confidence": "unchecked"
   },
   {
@@ -554,7 +617,10 @@
    "deadline": null,
    "deadline_text": "",
    "type": "Bandcontest",
-   "genres": ["Rock", "Metal"],
+   "genres": [
+    "Rock",
+    "Metal"
+   ],
    "place": "",
    "venue": "",
    "dist": null,
@@ -566,7 +632,7 @@
    "terms": "",
    "note": "Automatisch übernommen, bitte prüfen.",
    "source_url": "https://www.wacken-foundation.com/artikel/rock-hard-festival-bandcontest-new-kids-in-the-pott",
-   "last_checked": "2026-12-15",
+   "last_checked": "2026-12-16",
    "confidence": "unchecked"
   },
   {
@@ -581,7 +647,10 @@
    "deadline": null,
    "deadline_text": "",
    "type": "",
-   "genres": ["Rock", "Metal"],
+   "genres": [
+    "Rock",
+    "Metal"
+   ],
    "place": "München-Giesing",
    "venue": "",
    "dist": null,
@@ -593,7 +662,7 @@
    "terms": "",
    "note": "Automatisch übernommen, bitte prüfen.",
    "source_url": "https://soundcheck-in.de/bewerbung",
-   "last_checked": "2026-12-15",
+   "last_checked": "2026-12-16",
    "confidence": "unchecked"
   },
   {
@@ -608,7 +677,10 @@
    "deadline": null,
    "deadline_text": "",
    "type": "Open Air",
-   "genres": ["Rock", "Metal"],
+   "genres": [
+    "Rock",
+    "Metal"
+   ],
    "place": "",
    "venue": "",
    "dist": null,
@@ -620,7 +692,7 @@
    "terms": "",
    "note": "Automatisch übernommen, bitte prüfen.",
    "source_url": "https://www.rock-for-tolerance.de/open-air/bandbewerbungen/",
-   "last_checked": "2026-12-15",
+   "last_checked": "2026-12-16",
    "confidence": "unchecked"
   },
   {
@@ -635,7 +707,10 @@
    "deadline": null,
    "deadline_text": "",
    "type": "Open Air",
-   "genres": ["Rock", "Metal"],
+   "genres": [
+    "Rock",
+    "Metal"
+   ],
    "place": "Flörsheim",
    "venue": "",
    "dist": null,
@@ -647,7 +722,7 @@
    "terms": "",
    "note": "Automatisch übernommen, bitte prüfen.",
    "source_url": "https://floersheimer-openair.de/kontakt/bandbewerbung/",
-   "last_checked": "2026-12-15",
+   "last_checked": "2026-12-16",
    "confidence": "unchecked"
   },
   {
@@ -662,7 +737,10 @@
    "deadline": null,
    "deadline_text": "",
    "type": "",
-   "genres": ["Rock", "Metal"],
+   "genres": [
+    "Rock",
+    "Metal"
+   ],
    "place": "",
    "venue": "",
    "dist": null,
@@ -674,7 +752,7 @@
    "terms": "",
    "note": "Automatisch übernommen, bitte prüfen.",
    "source_url": "https://rock-dievillage.de/bandbewerbung/",
-   "last_checked": "2026-12-15",
+   "last_checked": "2026-12-16",
    "confidence": "unchecked"
   },
   {
@@ -689,7 +767,10 @@
    "deadline": null,
    "deadline_text": "",
    "type": "Festival",
-   "genres": ["Rock", "Metal"],
+   "genres": [
+    "Rock",
+    "Metal"
+   ],
    "place": "",
    "venue": "",
    "dist": null,
@@ -701,7 +782,217 @@
    "terms": "",
    "note": "Automatisch übernommen, bitte prüfen.",
    "source_url": "https://www.sinner-rock.de/bewerbung/",
-   "last_checked": "2026-12-15",
+   "last_checked": "2026-12-16",
+   "confidence": "unchecked"
+  },
+  {
+   "id": "local-heroes-bayern",
+   "cat": "prio1",
+   "name": "Local Heroes Bayern",
+   "status": "open",
+   "status_text": "Offen",
+   "date_text": "",
+   "event_date": null,
+   "event_end": null,
+   "deadline": "2026-12-26",
+   "deadline_text": "",
+   "type": "",
+   "genres": [
+    "Rock",
+    "Metal"
+   ],
+   "place": "",
+   "venue": "",
+   "dist": null,
+   "region": "Bayern",
+   "apply": "Bandbewerbung über Website",
+   "apply_url": "https://www.local-heroes.de/veranstalter/bayern",
+   "contact_email": "",
+   "contact_name": "",
+   "terms": "",
+   "note": "Automatisch übernommen, bitte prüfen.",
+   "source_url": "https://www.local-heroes.de/veranstalter/bayern",
+   "last_checked": "2026-12-16",
+   "confidence": "unchecked"
+  },
+  {
+   "id": "metalheadz-open-air",
+   "cat": "prio2",
+   "name": "Metalheadz Open Air",
+   "status": "open",
+   "status_text": "Offen",
+   "date_text": "",
+   "event_date": null,
+   "event_end": null,
+   "deadline": null,
+   "deadline_text": "",
+   "type": "",
+   "genres": [
+    "Rock",
+    "Metal"
+   ],
+   "place": "",
+   "venue": "",
+   "dist": null,
+   "region": "Bayern",
+   "apply": "Bandbewerbung über Website",
+   "apply_url": "https://bavarian-metalheadz.de/metalheadz-open-air/",
+   "contact_email": "",
+   "contact_name": "",
+   "terms": "",
+   "note": "Automatisch übernommen, bitte prüfen.",
+   "source_url": "https://bavarian-metalheadz.de/metalheadz-open-air/",
+   "last_checked": "2026-12-16",
+   "confidence": "unchecked"
+  },
+  {
+   "id": "kulturspektakel-gauting",
+   "cat": "prio1",
+   "name": "Kulturspektakel Gauting",
+   "status": "open",
+   "status_text": "Offen",
+   "date_text": "",
+   "event_date": null,
+   "event_end": null,
+   "deadline": "2027-01-08",
+   "deadline_text": "",
+   "type": "",
+   "genres": [
+    "Rock",
+    "Metal"
+   ],
+   "place": "",
+   "venue": "",
+   "dist": null,
+   "region": "Oberbayern/Gauting",
+   "apply": "Bandbewerbung über Website",
+   "apply_url": "https://www.iseshimaart.com/de/post/kulturspektakel-gauting-band-solo-bewerbung-2027-de",
+   "contact_email": "",
+   "contact_name": "",
+   "terms": "",
+   "note": "Automatisch übernommen, bitte prüfen.",
+   "source_url": "https://www.iseshimaart.com/de/post/kulturspektakel-gauting-band-solo-bewerbung-2027-de",
+   "last_checked": "2026-12-16",
+   "confidence": "unchecked"
+  },
+  {
+   "id": "bewerbung-noch-offen-neuer-bandcontest-spotlight-beast-startet-in-liesing-liesing",
+   "cat": "prio3",
+   "name": "Bewerbung noch offen: Neuer Bandcontest „Spotlight Beast“ startet in Liesing - Liesing",
+   "status": "open",
+   "status_text": "Offen",
+   "date_text": "",
+   "event_date": null,
+   "event_end": null,
+   "deadline": null,
+   "deadline_text": "",
+   "type": "",
+   "genres": [
+    "Rock",
+    "Metal"
+   ],
+   "place": "",
+   "venue": "",
+   "dist": null,
+   "region": "Unbekannt",
+   "apply": "Bandbewerbung über Website",
+   "apply_url": "https://www.meinbezirk.at/liesing/c-freizeit/neuer-bandcontest-spotlight-beast-startet-in-liesing_a8107099",
+   "contact_email": "",
+   "contact_name": "",
+   "terms": "",
+   "note": "Automatisch übernommen, bitte prüfen.",
+   "source_url": "https://www.meinbezirk.at/liesing/c-freizeit/neuer-bandcontest-spotlight-beast-startet-in-liesing_a8107099",
+   "last_checked": "2026-12-16",
+   "confidence": "unchecked"
+  },
+  {
+   "id": "vorsprung-online-jetzt-bewerben-newcomer-bandcontest-nidderrock-2026",
+   "cat": "prio3",
+   "name": "Vorsprung Online – Jetzt bewerben: Newcomer Bandcontest \"NidderRock\" 2026",
+   "status": "open",
+   "status_text": "Offen",
+   "date_text": "",
+   "event_date": null,
+   "event_end": null,
+   "deadline": null,
+   "deadline_text": "",
+   "type": "",
+   "genres": [
+    "Rock",
+    "Metal"
+   ],
+   "place": "",
+   "venue": "",
+   "dist": null,
+   "region": "Unbekannt",
+   "apply": "Bandbewerbung über Website",
+   "apply_url": "https://vorsprung-online.de/musik/jetzt-bewerben-newcomer-bandcontest-nidderrock-2026.html",
+   "contact_email": "",
+   "contact_name": "",
+   "terms": "",
+   "note": "Automatisch übernommen, bitte prüfen.",
+   "source_url": "https://vorsprung-online.de/musik/jetzt-bewerben-newcomer-bandcontest-nidderrock-2026.html",
+   "last_checked": "2026-12-16",
+   "confidence": "unchecked"
+  },
+  {
+   "id": "bandbewerbung-2026-rodarock-festival",
+   "cat": "prio3",
+   "name": "Bandbewerbung 2026 - RODAROCK Festival",
+   "status": "open",
+   "status_text": "Offen",
+   "date_text": "",
+   "event_date": null,
+   "event_end": null,
+   "deadline": null,
+   "deadline_text": "",
+   "type": "",
+   "genres": [
+    "Rock",
+    "Metal"
+   ],
+   "place": "",
+   "venue": "",
+   "dist": null,
+   "region": "Unbekannt",
+   "apply": "Bandbewerbung über Website",
+   "apply_url": "https://rodarock.de/bandbewerbung-2026/",
+   "contact_email": "",
+   "contact_name": "",
+   "terms": "",
+   "note": "Automatisch übernommen, bitte prüfen.",
+   "source_url": "https://rodarock.de/bandbewerbung-2026/",
+   "last_checked": "2026-12-16",
+   "confidence": "unchecked"
+  },
+  {
+   "id": "bandbewerbung-burning-lake-festival",
+   "cat": "prio3",
+   "name": "Bandbewerbung – Burning Lake Festival",
+   "status": "open",
+   "status_text": "Offen",
+   "date_text": "",
+   "event_date": null,
+   "event_end": null,
+   "deadline": null,
+   "deadline_text": "",
+   "type": "",
+   "genres": [
+    "Rock",
+    "Metal"
+   ],
+   "place": "",
+   "venue": "",
+   "dist": null,
+   "region": "Unbekannt",
+   "apply": "Bandbewerbung über Website",
+   "apply_url": "https://burning-lake.de/bandbewerbung/",
+   "contact_email": "",
+   "contact_name": "",
+   "terms": "",
+   "note": "Automatisch übernommen, bitte prüfen.",
+   "source_url": "https://burning-lake.de/bandbewerbung/",
+   "last_checked": "2026-12-16",
    "confidence": "unchecked"
   }
  ]
