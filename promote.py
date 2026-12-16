@@ -70,7 +70,7 @@ def main():
     events_data = load(EVENTS_FILE, [])
     target = events_data["events"] if isinstance(events_data, dict) else events_data
 
-        seen = set()
+    seen = set()
     cleaned = []
     for e in target:
         k = norm(e.get("source_url") or e.get("apply_url"))
