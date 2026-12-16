@@ -418,6 +418,18 @@
       "notes": "Websuche-Fund. Bitte manuell prüfen."
     },
     {
+      "title": "Gesucht: Oberfrankens Band des Jahres",
+      "date": null,
+      "location": null,
+      "region": "Unbekannt",
+      "priority": 3,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": null,
+      "source": "https://www.wiesentbote.de/2026/09/06/gesucht-oberfrankens-band-des-jahres/",
+      "notes": "Websuche-Fund. Bitte manuell prüfen."
+    },
+    {
       "title": "Doiboch Open Air",
       "date": null,
       "location": null,
@@ -452,18 +464,6 @@
       "deadline": null,
       "source": "https://www.iseshimaart.com/de/blog/tags/bandbewerbung",
       "notes": "Automatisch gefundener Link. Bitte manuell prüfen."
-    },
-    {
-      "title": "Gesucht: Oberfrankens Band des Jahres",
-      "date": null,
-      "location": null,
-      "region": "Unbekannt",
-      "priority": 3,
-      "genre": "Rock / Metal / junge Bands",
-      "status": "offen",
-      "deadline": null,
-      "source": "https://www.wiesentbote.de/2026/09/06/gesucht-oberfrankens-band-des-jahres/",
-      "notes": "Websuche-Fund. Bitte manuell prüfen."
     }
   ]
 }
