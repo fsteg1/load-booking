@@ -218,6 +218,8 @@ def main():
     for e in old_events:
         if e.get("notes", "").startswith("Automatisch gefundener Link"):
             continue
+        if is_blocked(e.get("source")):
+            continue
         k = norm(e.get("source"))
         if k and k in by_source:
             continue
@@ -238,6 +240,8 @@ def main():
                 old["deadline"] = result["deadline"]
                 old["status"] = result["status"]
     for result in research_web():
+        if is_blocked(result["source"]):
+            continue
         k = norm(result["source"])
         if k not in by_source:
             events.append(result)
