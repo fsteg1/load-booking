@@ -200,9 +200,14 @@ def research_web():
                 "notes": "Websuche-Fund. Bitte manuell prüfen."
             })
     return results
+NEWS_HOSTS = {"meinbezirk.at", "sueddeutsche.de", "vorsprung-online.de"}
+
 def norm(url):
     u = urlparse((url or "").strip().lower())
-    return u.netloc.removeprefix("www.") + u.path.rstrip("/")
+    host = u.netloc.removeprefix("www.")
+    if host in NEWS_HOSTS:
+        return host + u.path.rstrip("/")
+    return host
 def main():
     sources = load_json(SOURCES_FILE, [])
     data = load_json(DATA_FILE, {"updated": None, "events": []})
