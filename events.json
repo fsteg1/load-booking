@@ -727,36 +727,6 @@
    "confidence": "unchecked"
   },
   {
-   "id": "band-bewerbung-sinner-rock-festival",
-   "cat": "prio3",
-   "name": "Sinner Rock Festival",
-   "status": "closed",
-   "status_text": "Offen",
-   "date_text": "",
-   "event_date": null,
-   "event_end": null,
-   "deadline": null,
-   "deadline_text": "",
-   "type": "Festival",
-   "genres": [
-    "Rock",
-    "Metal"
-   ],
-   "place": "",
-   "venue": "",
-   "dist": null,
-   "region": "Unbekannt",
-   "apply": "Bandbewerbung über Website",
-   "apply_url": "https://www.sinner-rock.de/bewerbung/",
-   "contact_email": "",
-   "contact_name": "",
-   "terms": "",
-   "note": "Automatisch übernommen, bitte prüfen.",
-   "source_url": "https://www.sinner-rock.de/bewerbung/",
-   "last_checked": "2026-12-16",
-   "confidence": "unchecked"
-  },
-  {
    "id": "local-heroes-bayern",
    "cat": "prio1",
    "name": "Local Heroes Bayern",
