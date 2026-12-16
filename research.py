@@ -2,6 +2,7 @@ import json
 import os
 import re
 from datetime import datetime, timezone, date
+from urllib.parse import urlparse
 from urllib.request import urlopen, Request
 from urllib.parse import urljoin, urldefrag, urlparse, urlencode
 from html.parser import HTMLParser
@@ -199,32 +200,36 @@ def research_web():
                 "notes": "Websuche-Fund. Bitte manuell prüfen."
             })
     return results
+def norm(url):
+    u = urlparse((url or "").strip().lower())
+    return u.netloc.removeprefix("www.") + u.path.rstrip("/")
 def main():
     sources = load_json(SOURCES_FILE, [])
     data = load_json(DATA_FILE, {"updated": None, "events": []})
     old_events = data.get("events", [])
-    known = {e.get("source") for e in old_events if e.get("source")}
+    known = {norm(e.get("source")) for e in old_events if e.get("source")}
     events = [e for e in old_events if not e.get("notes", "").startswith("Automatisch gefundener Link")]
 
-    by_source = {e.get("source"): e for e in events if e.get("source")}
+    by_source = {norm(e.get("source")): e for e in events if e.get("source")}
     new_findings = []
-
     for source in sources:
         for result in research_source(source):
-            old = by_source.get(result["source"])
+            k = norm(result["source"])
+            old = by_source.get(k)
             if old is None:
                 events.append(result)
-                by_source[result["source"]] = result
-                if result["source"] not in known:
+                by_source[k] = result
+                if k not in known:
                     new_findings.append(result)
             elif result["notes"].startswith("Bewerbungsseite"):
                 old["deadline"] = result["deadline"]
                 old["status"] = result["status"]
     for result in research_web():
-        if result["source"] not in by_source:
+        k = norm(result["source"])
+        if k not in by_source:
             events.append(result)
-            by_source[result["source"]] = result
-            if result["source"] not in known:
+            by_source[k] = result
+            if k not in known:
                 new_findings.append(result)
     data["updated"] = datetime.now(timezone.utc).date().isoformat()
     data["events"] = events
