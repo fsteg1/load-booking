@@ -34,6 +34,7 @@ fetch('events.json?t=' + Date.now())
       note: e.note || ''
     }));
     DATA = dedupe(DATA);
+    alert('Roh: ' + (d.events || []).length + ' / nach Prüfung: ' + DATA.length + '\n' + DATA.filter(x => /gauting|hohenkammer/i.test(x.name)).map(x => x.cat + ' | ' + x.id + ' | ' + x.name).join('\n'));
 
     const t = document.querySelector('.tab.active');
     if (t) t.click();
