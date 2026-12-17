@@ -1,3 +1,23 @@
+const STOP = new Set(['festival','open','air','bandwettbewerb','bewerbung','band',
+  'solo','kulturfestival','jugendfestival','contest','rock','sommer']);
+const tok = e => new Set(((e.name || '').toLowerCase().match(/[a-zäöüß]{4,}/g) || [])
+  .filter(w => !STOP.has(w)));
+const sc = e => (e.confidence === 'verified' ? 10 : 0) +
+  ['event_date','date_text','place','venue','type','contact_email'].filter(k => e[k]).length;
+const same = (a, b) => {
+  if (a.cat !== b.cat) return false;
+  const tb = tok(b);
+  if (![...tok(a)].some(w => tb.has(w))) return false;
+  if (a.event_date && b.event_date && a.event_date.slice(0,4) !== b.event_date.slice(0,4)) return false;
+  return true;
+};
+const dedupe = list => {
+  const kept = [];
+  [...list].sort((a, b) => sc(b) - sc(a)).forEach(e => {
+    if (!kept.some(k => same(e, k))) kept.push(e);
+  });
+  return list.filter(e => kept.includes(e));
+};
 fetch('events.json?t=' + Date.now())
   .then(r => r.json())
   .then(d => {
@@ -13,6 +33,7 @@ fetch('events.json?t=' + Date.now())
       terms: e.terms || '',
       note: e.note || ''
     }));
+    DATA = dedupe(DATA);
 
     const t = document.querySelector('.tab.active');
     if (t) t.click();
