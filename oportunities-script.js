@@ -1,4 +1,5 @@
 (function () {
+  document.documentElement.style.outline = '10px solid yellow';
   const bar = m => document.body.insertAdjacentHTML('afterbegin',
     '<div style="position:fixed;top:0;left:0;right:0;z-index:99999;background:#22d3ee;color:#000;padding:8px;font-weight:bold">' + m + '</div>');
   bar('Skript läuft');
