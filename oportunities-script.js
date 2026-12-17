@@ -1,4 +1,4 @@
-alert('Skript startet');
+document.body.insertAdjacentHTML('afterbegin','<div style="background:#22d3ee;color:#000;padding:8px;font-weight:bold">Skript läuft</div>');
 const STOP = new Set(['festival','open','air','bandwettbewerb','bewerbung','band',
   'solo','kulturfestival','jugendfestival','contest','rock','sommer']);
 const tok = e => new Set(((e.name || '').toLowerCase().match(/[a-zäöüß]{4,}/g) || [])
