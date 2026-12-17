@@ -350,6 +350,7 @@ function applySet(b,m){
     const json = await res.json();
     if (!json || !Array.isArray(json.events)) return;
 
+    DATA.length = 0;
     const existing = new Set(DATA.map(x => x.id).filter(Boolean));
 
     DATA.length = 0; existing.clear();
