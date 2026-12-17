@@ -356,6 +356,9 @@ function applySet(b,m){
     DATA.length = 0; existing.clear();
     json.events.forEach(ev => {
       if (!ev || !ev.name) return;
+      const heute = new Date().toISOString().slice(0, 10);
+      if (!['open','ongoing','tba','needs_review'].includes(ev.status)) return;
+      if (ev.deadline && ev.deadline < heute) return;
       if (ev.id && existing.has(ev.id)) return;
 
       DATA.push({
