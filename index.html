@@ -469,6 +469,7 @@ fetch('events.json?t='+Date.now())
       terms:e.terms||'',
       note:e.note||''
     }));
+    if(typeof dedupe==='function') DATA=dedupe(DATA);
     const t=document.querySelector('.tab.active');
     if(t) t.click();
   })
