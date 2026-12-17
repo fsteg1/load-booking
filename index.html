@@ -354,12 +354,26 @@ function applySet(b,m){
     const existing = new Set(DATA.map(x => x.id).filter(Boolean));
 
     DATA.length = 0; existing.clear();
+    const _stop = new Set(['festival','open','air','bandwettbewerb','bewerbung','band','solo','kulturfestival','jugendfestival','contest','rock','sommer','jugendzentrum','jugendzentren','jugendkulturzentrum','kulturzentrum','jugendtreff']);
+    const _tok = e => new Set(((e.name || '').toLowerCase().match(/[a-zäöüß]{4,}/g) || []).filter(w => !_stop.has(w)));
+    const _kept = [];
+    const _same = (a, b) => {
+      if (a.cat !== b.cat) return false;
+      if (a.place && b.place && a.place.toLowerCase() !== b.place.toLowerCase()) return false;
+      const tb = _tok(b);
+      if (![..._tok(a)].some(w => tb.has(w))) return false;
+      if (a.event_date && b.event_date && a.event_date.slice(0, 4) !== b.event_date.slice(0, 4)) return false;
+      return true;
+    };
+    
     json.events.forEach(ev => {
       if (!ev || !ev.name) return;
       const heute = new Date().toISOString().slice(0, 10);
       if (!['open','ongoing','tba','needs_review'].includes(ev.status)) return;
       if (ev.deadline && ev.deadline < heute) return;
       if (ev.id && existing.has(ev.id)) return;
+      if (_kept.some(k => _same(ev, k))) return;
+      _kept.push(ev);
 
       DATA.push({
         id: ev.id || '',
