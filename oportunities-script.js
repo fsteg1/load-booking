@@ -1,1 +1,1 @@
-document.documentElement.style.outline = '10px solid yellow';
+document.body.insertAdjacentHTML('beforeend','<div style="position:fixed;top:120px;left:0;right:0;z-index:99999;background:yellow;color:#000;padding:20px;font-size:22px;font-weight:bold">SKRIPT LÄUFT</div>');
