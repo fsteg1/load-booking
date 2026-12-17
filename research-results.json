@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "events": [
     {
       "title": "Tollwood München",
@@ -400,6 +400,18 @@
       "deadline": "2027-01-08",
       "source": "https://www.iseshimaart.com/de/post/kulturspektakel-gauting-band-solo-bewerbung-2027-de",
       "notes": "Bewerbungsseite erkannt. Bitte manuell prüfen."
+    },
+    {
+      "title": "Soundcheck in Giesing - der Bandcontest der LHS München - Bewerbungsfrist noch bis 15. März! - Nachrichten München",
+      "date": null,
+      "location": null,
+      "region": "Unbekannt",
+      "priority": 3,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": null,
+      "source": "https://www.nachrichten-muenchen.com/soundcheck-in-giesing-der-bandcontest-der-lhs-muenchen-bewerbungsfrist-noch-bis-15-maerz/223088/",
+      "notes": "Websuche-Fund. Bitte manuell prüfen."
     }
   ]
 }
