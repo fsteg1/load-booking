@@ -352,6 +352,7 @@ function applySet(b,m){
 
     const existing = new Set(DATA.map(x => x.id).filter(Boolean));
 
+    DATA.length = 0; existing.clear();
     json.events.forEach(ev => {
       if (!ev || !ev.name) return;
       if (ev.id && existing.has(ev.id)) return;
