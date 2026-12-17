@@ -1,6 +1,37 @@
 import json
 import os
 import re
+
+STOP = {"festival", "open", "air", "bandwettbewerb", "bewerbung", "band",
+        "solo", "kulturfestival", "jugendfestival", "contest", "der", "die",
+        "das", "und", "für", "in", "am", "im", "von", "rock", "sommer",
+        "2026", "2027", "2028"}
+
+def name_tokens(e):
+    words = re.findall(r"[a-zäöüß]{4,}", (e.get("name") or "").lower())
+    return {w for w in words if w not in STOP}
+
+def score(e):
+    s = 10 if e.get("confidence") == "verified" else 0
+    s += sum(1 for k in ("event_date", "date_text", "place", "venue",
+                         "type", "contact_email") if e.get(k))
+    return s
+
+def same_event(a, b):
+    if a.get("cat") != b.get("cat"):
+        return False
+    if not (name_tokens(a) & name_tokens(b)):
+        return False
+    da, db = a.get("event_date"), b.get("event_date")
+    return not (da and db and da[:4] != db[:4])
+
+def dedupe(events):
+    kept = []
+    for e in sorted(events, key=score, reverse=True):
+        if not any(same_event(e, k) for k in kept):
+            kept.append(e)
+    order = {id(e): i for i, e in enumerate(events)}
+    return sorted(kept, key=lambda e: order[id(e)])
 from urllib.parse import urlparse
 from datetime import date
 
@@ -114,6 +145,16 @@ def main():
         by_url[url] = new
         added += 1
 
+  
+        by_url[url] = new
+        added += 1
+
+    before = len(target)
+    target[:] = dedupe(target)
+    removed = before - len(target)
+
+    save(EVENTS_FILE, events_data)
+    print(f"{added} neu, {updated} Fristen aktualisiert, {removed} Dubletten entfernt")
     save(EVENTS_FILE, events_data)
     print(f"{added} neu, {updated} Fristen aktualisiert")
 
