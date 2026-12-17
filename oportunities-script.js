@@ -1,3 +1,4 @@
+alert('Skript startet');
 const STOP = new Set(['festival','open','air','bandwettbewerb','bewerbung','band',
   'solo','kulturfestival','jugendfestival','contest','rock','sommer']);
 const tok = e => new Set(((e.name || '').toLowerCase().match(/[a-zäöüß]{4,}/g) || [])
