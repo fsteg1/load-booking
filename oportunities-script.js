@@ -39,4 +39,4 @@ fetch('events.json?t=' + Date.now())
     const t = document.querySelector('.tab.active');
     if (t) t.click();
   })
-  .catch(err => console.log('events.json Fehler', err));
+    .catch(err => alert('Fehler: ' + err));
