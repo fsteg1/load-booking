@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "events": [
     {
       "title": "Tollwood München",
@@ -365,6 +365,18 @@
       "notes": "Websuche-Fund. Bitte manuell prüfen."
     },
     {
+      "title": "M’era Luna Newcomer Wettbewerb 2026: Jetzt bewerben und die Main Stage eröffnen",
+      "date": null,
+      "location": null,
+      "region": "Unbekannt",
+      "priority": 3,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": null,
+      "source": "https://www.mindbreed.de/news/mera-luna-newcomer-wettbewerb-2026-jetzt-bewerben-und-die-main-stage-eroeffnen/",
+      "notes": "Websuche-Fund. Bitte manuell prüfen."
+    },
+    {
       "title": "Kulturspektakel Gauting",
       "date": null,
       "location": null,
@@ -377,7 +389,7 @@
       "notes": "Bewerbungsseite erkannt. Bitte manuell prüfen."
     },
     {
-      "title": "M’era Luna Newcomer Wettbewerb 2026: Jetzt bewerben und die Main Stage eröffnen",
+      "title": "Soundcheck in Giesing - der Bandcontest der LHS München - Bewerbungsfrist noch bis 15. März! - Nachrichten München",
       "date": null,
       "location": null,
       "region": "Unbekannt",
@@ -385,7 +397,31 @@
       "genre": "Rock / Metal / junge Bands",
       "status": "offen",
       "deadline": null,
-      "source": "https://www.mindbreed.de/news/mera-luna-newcomer-wettbewerb-2026-jetzt-bewerben-und-die-main-stage-eroeffnen/",
+      "source": "https://www.nachrichten-muenchen.com/soundcheck-in-giesing-der-bandcontest-der-lhs-muenchen-bewerbungsfrist-noch-bis-15-maerz/223088/",
+      "notes": "Websuche-Fund. Bitte manuell prüfen."
+    },
+    {
+      "title": "Slots 4 Locals 2027: Bands aus Niederbayern gesucht",
+      "date": null,
+      "location": null,
+      "region": "Unbekannt",
+      "priority": 3,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": null,
+      "source": "https://www.waidler.com/berichte/34509.slots-4-locals-2027-bewerbungsphase-fuer-regionale-bands-startet.html",
+      "notes": "Websuche-Fund. Bitte manuell prüfen."
+    },
+    {
+      "title": "„Slots 4 Locals“ Newcomer-Festival-Förderung – Pop-Musik Niederbayern",
+      "date": null,
+      "location": null,
+      "region": "Unbekannt",
+      "priority": 3,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": null,
+      "source": "https://www.pop-info-niederbayern.de/2026/08/07/slots-4-locals/",
       "notes": "Websuche-Fund. Bitte manuell prüfen."
     }
   ]
