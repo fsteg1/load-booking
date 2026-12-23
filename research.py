@@ -6,7 +6,7 @@ from urllib.parse import urlparse
 from urllib.request import urlopen, Request
 from urllib.parse import urljoin, urldefrag, urlparse, urlencode
 from html.parser import HTMLParser
-SKIP_HOSTS = {"iseshimaart.com"}
+SKIP_HOSTS = {"iseshimaart.com","kufsteinunlimited.at"}
 
 def is_blocked(url):
     host = urlparse(url or "").netloc.lower().removeprefix("www.")
