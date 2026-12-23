@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "events": [
     {
       "title": "Tollwood München",
@@ -233,18 +233,6 @@
       "notes": "Bewerbungsseite erkannt. Bitte manuell prüfen."
     },
     {
-      "title": "Kulturspektakel Gauting",
-      "date": null,
-      "location": null,
-      "region": "Oberbayern/Gauting",
-      "priority": 1,
-      "genre": "Rock / Metal / junge Bands",
-      "status": "offen",
-      "deadline": "2027-01-08",
-      "source": "https://www.iseshimaart.com/de/post/kulturspektakel-gauting-band-solo-bewerbung-2027-de",
-      "notes": "Bewerbungsseite erkannt. Bitte manuell prüfen."
-    },
-    {
       "title": "Zwei Nachwuchsbands können beim „Rock and More\"-Festival auftreten",
       "date": null,
       "location": null,
@@ -386,6 +374,42 @@
       "status": "offen",
       "deadline": null,
       "source": "https://kulturfluter.de/bandbewerbung-rumo-tripot-festival-neuenrade-kuentrop/",
+      "notes": "Websuche-Fund. Bitte manuell prüfen."
+    },
+    {
+      "title": "Kulturspektakel Gauting",
+      "date": null,
+      "location": null,
+      "region": "Oberbayern/Gauting",
+      "priority": 1,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": "2027-01-08",
+      "source": "https://www.iseshimaart.com/de/post/kulturspektakel-gauting-band-solo-bewerbung-2027-de",
+      "notes": "Bewerbungsseite erkannt. Bitte manuell prüfen."
+    },
+    {
+      "title": "Soundcheck in Giesing - der Bandcontest der LHS München - Bewerbungsfrist noch bis 15. März! - Nachrichten München",
+      "date": null,
+      "location": null,
+      "region": "Unbekannt",
+      "priority": 3,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": null,
+      "source": "https://www.nachrichten-muenchen.com/soundcheck-in-giesing-der-bandcontest-der-lhs-muenchen-bewerbungsfrist-noch-bis-15-maerz/223088/",
+      "notes": "Websuche-Fund. Bitte manuell prüfen."
+    },
+    {
+      "title": "M’era Luna Newcomer Wettbewerb 2026: Jetzt bewerben und die Main Stage eröffnen",
+      "date": null,
+      "location": null,
+      "region": "Unbekannt",
+      "priority": 3,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": null,
+      "source": "https://www.mindbreed.de/news/mera-luna-newcomer-wettbewerb-2026-jetzt-bewerben-und-die-main-stage-eroeffnen/",
       "notes": "Websuche-Fund. Bitte manuell prüfen."
     }
   ]
