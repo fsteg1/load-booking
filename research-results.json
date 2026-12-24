@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "events": [
     {
       "title": "Tollwood München",
@@ -376,18 +376,6 @@
       "notes": "Websuche-Fund. Bitte manuell prüfen."
     },
     {
-      "title": "Kulturspektakel Gauting",
-      "date": null,
-      "location": null,
-      "region": "Oberbayern/Gauting",
-      "priority": 1,
-      "genre": "Rock / Metal / junge Bands",
-      "status": "offen",
-      "deadline": "2027-01-08",
-      "source": "https://www.iseshimaart.com/de/post/kulturspektakel-gauting-band-solo-bewerbung-2027-de",
-      "notes": "Bewerbungsseite erkannt. Bitte manuell prüfen."
-    },
-    {
       "title": "Soundcheck in Giesing - der Bandcontest der LHS München - Bewerbungsfrist noch bis 15. März! - Nachrichten München",
       "date": null,
       "location": null,
@@ -409,6 +397,42 @@
       "status": "offen",
       "deadline": null,
       "source": "https://www.mindbreed.de/news/mera-luna-newcomer-wettbewerb-2026-jetzt-bewerben-und-die-main-stage-eroeffnen/",
+      "notes": "Websuche-Fund. Bitte manuell prüfen."
+    },
+    {
+      "title": "Kulturspektakel Gauting",
+      "date": null,
+      "location": null,
+      "region": "Oberbayern/Gauting",
+      "priority": 1,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": "2027-01-08",
+      "source": "https://www.iseshimaart.com/de/post/kulturspektakel-gauting-band-solo-bewerbung-2027-de",
+      "notes": "Bewerbungsseite erkannt. Bitte manuell prüfen."
+    },
+    {
+      "title": "Plattdeutscher Pop, Rock, Hip Hop oder Reggae: Bandcontest Plattsounds | CELLEHEUTE.DE | Vor Ort",
+      "date": null,
+      "location": null,
+      "region": "Unbekannt",
+      "priority": 3,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": null,
+      "source": "https://www.celleheute.de/post/plattdeutscher-pop-rock-hip-hop-oder-reggae-bandcontest-plattsounds",
+      "notes": "Websuche-Fund. Bitte manuell prüfen."
+    },
+    {
+      "title": "Hannover: Bandcontest für Nachwuchsbands zur IdeenExpo – radio aktiv",
+      "date": null,
+      "location": null,
+      "region": "Unbekannt",
+      "priority": 3,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": null,
+      "source": "https://www.radio-aktiv.de/2026/03/24/hannover-bandcontest-fuer-nachwuchsbands-zur-ideenexpo/",
       "notes": "Websuche-Fund. Bitte manuell prüfen."
     }
   ]
