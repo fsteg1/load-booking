@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "events": [
     {
       "title": "Tollwood München",
@@ -434,6 +434,18 @@
       "deadline": "2027-01-08",
       "source": "https://www.iseshimaart.com/de/post/kulturspektakel-gauting-band-solo-bewerbung-2027-de",
       "notes": "Bewerbungsseite erkannt. Bitte manuell prüfen."
+    },
+    {
+      "title": "Newcomer am METAL HAMMER PARADISE: Rivers Collide",
+      "date": null,
+      "location": null,
+      "region": "Unbekannt",
+      "priority": 3,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": null,
+      "source": "https://www.metal-hammer.de/band-contest-spielt-am-metal-hammer-paradise-2548149/",
+      "notes": "Websuche-Fund. Bitte manuell prüfen."
     }
   ]
 }
