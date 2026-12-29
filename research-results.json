@@ -433,7 +433,8 @@
       "status": "offen",
       "deadline": null,
       "source": "https://www.metal-hammer.de/band-contest-spielt-am-metal-hammer-paradise-2548149/",
-      "notes": "Websuche-Fund. Bitte manuell prüfen."
+      "notes": "Websuche-Fund. Bitte manuell prüfen.",
+      "approved": true
     },
     {
       "title": "Der Ruf der großen Bühne | Walsroder Zeitung",
