@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updated": "2026-12-18",
+ "updated": "2026-12-29",
  "events": [
   {
    "id": "hohenkammer-openair-2027",
@@ -30,7 +30,7 @@
    "terms": "Nicht öffentlich angegeben.",
    "note": "Direkt im Landkreis Freising. Website: 2026 Fokus auf regionale Nachwuchs-Acts; nicht berücksichtigte Bewerbungen werden ggf. für 2027 vorgemerkt.",
    "source_url": "https://hohenkammer-openair.de/bandbewerbung/",
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-29",
    "confidence": "verified"
   },
   {
@@ -61,7 +61,7 @@
    "terms": "Ehrenamtliches, von Jugendlichen organisiertes Festival; Konditionen nicht öffentlich.",
    "note": "Lkr. Starnberg: Zuordnung Prio 1 noch zu bestätigen.",
    "source_url": "https://www.kulturspektakel.de/booking/band",
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-29",
    "confidence": "verified"
   },
   {
@@ -91,7 +91,7 @@
    "terms": "Über 20.000 Besucher.",
    "note": "Datum 2027 auf der Website noch nicht bestätigt (dort steht die Ausgabe 2026).",
    "source_url": "https://www.oben-air.de",
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-29",
    "confidence": "unchecked"
   },
   {
@@ -151,7 +151,7 @@
    "terms": "Youth Stage: keine Gage. Main Stage: Auswahl durch junges Festivalteam.",
    "note": "Wichtigste Jugendfestival-Chance im Lkr. Dachau.",
    "source_url": "https://www.57festival.de/mitmachen/",
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-29",
    "confidence": "unchecked"
   },
   {
@@ -271,7 +271,7 @@
    "terms": "",
    "note": "Gage, Spielzeit, Technik vorab klären.",
    "source_url": "https://www.bayreuth.de/buergerfest-2027-jetzt-bewerben-und-mitgestalten/",
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-29",
    "confidence": "verified"
   },
   {
@@ -332,33 +332,6 @@
    "note": "Automatisch übernommen, bitte prüfen.",
    "source_url": "https://sound-of-the-forest.de/booking/",
    "last_checked": "2026-12-29",
-   "confidence": "unchecked"
-  },
-  {
-   "id": "open-see-contest-2027",
-   "cat": "prio3",
-   "name": "Open See Contest 2027",
-   "status": "open",
-   "status_text": "Offen",
-   "date_text": "Termine TBA",
-   "event_date": null,
-   "event_end": null,
-   "deadline": "2027-01-10",
-   "deadline_text": "",
-   "type": "Nachwuchscontest",
-   "genres": [],
-   "place": "Konstanz, Baden-Württemberg",
-   "venue": "Festivalgelände Konstanz",
-   "dist": 300,
-   "region": "Baden-Württemberg",
-   "apply": "Song-Einreichung",
-   "apply_url": "",
-   "contact_email": "",
-   "contact_name": "",
-   "terms": "Vier Festivalauftritte; Konditionen nicht öffentlich.",
-   "note": "Bewerbungslink vor Abgabe verifizieren.",
-   "source_url": "",
-   "last_checked": "2026-12-21",
    "confidence": "unchecked"
   },
   {
