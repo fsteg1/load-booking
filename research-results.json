@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "events": [
     {
       "title": "Tollwood München",
@@ -436,6 +436,18 @@
       "notes": "Websuche-Fund. Bitte manuell prüfen."
     },
     {
+      "title": "Der Ruf der großen Bühne | Walsroder Zeitung",
+      "date": null,
+      "location": null,
+      "region": "Unbekannt",
+      "priority": 3,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": null,
+      "source": "https://www.wz-net.de/walsrode/ruf-grossen-buehne-id289845.html",
+      "notes": "Websuche-Fund. Bitte manuell prüfen."
+    },
+    {
       "title": "Kulturspektakel Gauting",
       "date": null,
       "location": null,
@@ -448,7 +460,7 @@
       "notes": "Bewerbungsseite erkannt. Bitte manuell prüfen."
     },
     {
-      "title": "Der Ruf der großen Bühne | Walsroder Zeitung",
+      "title": "BANDS ON STAGE: Nachwuchsbands rocken die Bühne – GeniZation im Interview  - envia Corporate Blog",
       "date": null,
       "location": null,
       "region": "Unbekannt",
@@ -456,7 +468,7 @@
       "genre": "Rock / Metal / junge Bands",
       "status": "offen",
       "deadline": null,
-      "source": "https://www.wz-net.de/walsrode/ruf-grossen-buehne-id289845.html",
+      "source": "https://blog.enviam.de/bands-on-stage-der-contest-fuer-nachwuchstalente/",
       "notes": "Websuche-Fund. Bitte manuell prüfen."
     }
   ]
