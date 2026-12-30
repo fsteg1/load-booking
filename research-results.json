@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "events": [
     {
       "title": "Tollwood München",
@@ -449,6 +449,18 @@
       "notes": "Websuche-Fund. Bitte manuell prüfen."
     },
     {
+      "title": "BANDS ON STAGE: Nachwuchsbands rocken die Bühne – GeniZation im Interview  - envia Corporate Blog",
+      "date": null,
+      "location": null,
+      "region": "Unbekannt",
+      "priority": 3,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": null,
+      "source": "https://blog.enviam.de/bands-on-stage-der-contest-fuer-nachwuchstalente/",
+      "notes": "Websuche-Fund. Bitte manuell prüfen."
+    },
+    {
       "title": "Kulturspektakel Gauting",
       "date": null,
       "location": null,
@@ -461,7 +473,7 @@
       "notes": "Bewerbungsseite erkannt. Bitte manuell prüfen."
     },
     {
-      "title": "BANDS ON STAGE: Nachwuchsbands rocken die Bühne – GeniZation im Interview  - envia Corporate Blog",
+      "title": "Rock Hard Festival 2026: Dein Metalwochenende im Ruhrpott | Teufel Blog",
       "date": null,
       "location": null,
       "region": "Unbekannt",
@@ -469,7 +481,7 @@
       "genre": "Rock / Metal / junge Bands",
       "status": "offen",
       "deadline": null,
-      "source": "https://blog.enviam.de/bands-on-stage-der-contest-fuer-nachwuchstalente/",
+      "source": "https://blog.teufel.de/rock-hard-festival/",
       "notes": "Websuche-Fund. Bitte manuell prüfen."
     }
   ]
