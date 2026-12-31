@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "events": [
     {
       "title": "Tollwood München",
@@ -461,18 +461,6 @@
       "notes": "Websuche-Fund. Bitte manuell prüfen."
     },
     {
-      "title": "Kulturspektakel Gauting",
-      "date": null,
-      "location": null,
-      "region": "Oberbayern/Gauting",
-      "priority": 1,
-      "genre": "Rock / Metal / junge Bands",
-      "status": "offen",
-      "deadline": "2027-01-08",
-      "source": "https://www.iseshimaart.com/de/post/kulturspektakel-gauting-band-solo-bewerbung-2027-de",
-      "notes": "Bewerbungsseite erkannt. Bitte manuell prüfen."
-    },
-    {
       "title": "Rock Hard Festival 2026: Dein Metalwochenende im Ruhrpott | Teufel Blog",
       "date": null,
       "location": null,
@@ -483,6 +471,18 @@
       "deadline": null,
       "source": "https://blog.teufel.de/rock-hard-festival/",
       "notes": "Websuche-Fund. Bitte manuell prüfen."
+    },
+    {
+      "title": "Kulturspektakel Gauting",
+      "date": null,
+      "location": null,
+      "region": "Oberbayern/Gauting",
+      "priority": 1,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": "2027-01-08",
+      "source": "https://www.iseshimaart.com/de/post/kulturspektakel-gauting-band-solo-bewerbung-2027-de",
+      "notes": "Bewerbungsseite erkannt. Bitte manuell prüfen."
     }
   ]
 }
