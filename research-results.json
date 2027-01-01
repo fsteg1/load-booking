@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "events": [
     {
       "title": "Tollwood München",
@@ -483,6 +483,54 @@
       "deadline": "2027-01-08",
       "source": "https://www.iseshimaart.com/de/post/kulturspektakel-gauting-band-solo-bewerbung-2027-de",
       "notes": "Bewerbungsseite erkannt. Bitte manuell prüfen."
+    },
+    {
+      "title": "Best of Bands Bandcontest Husum 2026 — Nachwuchs-Battle im Speicher",
+      "date": null,
+      "location": null,
+      "region": "Unbekannt",
+      "priority": 3,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": null,
+      "source": "https://www.festivalsindeutschland.de/festival/speicher-best-of-bands-husum",
+      "notes": "Websuche-Fund. Bitte manuell prüfen."
+    },
+    {
+      "title": "Bandcontests 2027: Die besten Bandwettbewerbe in Deutschland | BANDUP",
+      "date": null,
+      "location": null,
+      "region": "Unbekannt",
+      "priority": 3,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": null,
+      "source": "https://bandup.blog/musikblog/die-4-beliebtesten-bandcontests-in-deutschland",
+      "notes": "Websuche-Fund. Bitte manuell prüfen."
+    },
+    {
+      "title": "SPH Music Masters – Wikipedia",
+      "date": null,
+      "location": null,
+      "region": "Unbekannt",
+      "priority": 3,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": null,
+      "source": "https://de.wikipedia.org/wiki/SPH_Music_Masters",
+      "notes": "Websuche-Fund. Bitte manuell prüfen."
+    },
+    {
+      "title": "Nachwuchsbands gesucht: Rookie Rock-Festival feiert Premiere in Laer | Alles Detten",
+      "date": null,
+      "location": null,
+      "region": "Unbekannt",
+      "priority": 3,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": null,
+      "source": "https://allesdetten.de/116807-2/",
+      "notes": "Websuche-Fund. Bitte manuell prüfen."
     }
   ]
 }
