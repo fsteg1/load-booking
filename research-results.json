@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "events": [
     {
       "title": "Tollwood München",
@@ -473,18 +473,6 @@
       "notes": "Websuche-Fund. Bitte manuell prüfen."
     },
     {
-      "title": "Kulturspektakel Gauting",
-      "date": null,
-      "location": null,
-      "region": "Oberbayern/Gauting",
-      "priority": 1,
-      "genre": "Rock / Metal / junge Bands",
-      "status": "offen",
-      "deadline": "2027-01-08",
-      "source": "https://www.iseshimaart.com/de/post/kulturspektakel-gauting-band-solo-bewerbung-2027-de",
-      "notes": "Bewerbungsseite erkannt. Bitte manuell prüfen."
-    },
-    {
       "title": "Best of Bands Bandcontest Husum 2026 — Nachwuchs-Battle im Speicher",
       "date": null,
       "location": null,
@@ -530,6 +518,30 @@
       "status": "offen",
       "deadline": null,
       "source": "https://allesdetten.de/116807-2/",
+      "notes": "Websuche-Fund. Bitte manuell prüfen."
+    },
+    {
+      "title": "Kulturspektakel Gauting",
+      "date": null,
+      "location": null,
+      "region": "Oberbayern/Gauting",
+      "priority": 1,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": "2027-01-08",
+      "source": "https://www.iseshimaart.com/de/post/kulturspektakel-gauting-band-solo-bewerbung-2027-de",
+      "notes": "Bewerbungsseite erkannt. Bitte manuell prüfen."
+    },
+    {
+      "title": "Bandbewerbungen für 2027 - Dong Open Air 2027",
+      "date": null,
+      "location": null,
+      "region": "Unbekannt",
+      "priority": 3,
+      "genre": "Rock / Metal / junge Bands",
+      "status": "offen",
+      "deadline": null,
+      "source": "https://www.dongopenair.de/bandbewerbungen-fuer-2027/",
       "notes": "Websuche-Fund. Bitte manuell prüfen."
     }
   ]
